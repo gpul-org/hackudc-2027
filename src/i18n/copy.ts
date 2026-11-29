@@ -329,7 +329,7 @@ export const copy: Record<Locale, Copy> = {
     },
     legalContents: "En esta página",
     homeDescription:
-      "HackUDC: hackathon de software libre de 36 horas en A Coruña, organizado por GPUL y hecho posible gracias a sus patrocinadores. Del 26 al 28 de febrero de 2027. Inscripciones abiertas.",
+      "HackUDC: hackathon de software libre de 36 horas en A Coruña, organizado por GPUL y hecho posible gracias a sus patrocinadores. Del 26 al 28 de febrero de 2027. Inscripciones cerradas. Puedes apuntarte a la lista de espera para cubrir bajas.",
     primaryPhotoAlt:
       "Foto de grupo de participantes y organización de HackUDC 2026 en el auditorio de la FIC.",
     organizationIntro:
@@ -350,11 +350,12 @@ export const copy: Record<Locale, Copy> = {
     edition: "5ª EDICIÓN",
     title: "Hackea el futuro desde Galicia.",
     eventDates: "26–28 de febrero de 2027",
-    signup: "Inscríbete",
+    signup: "Apúntate a la reserva",
     login: "Entrar en hackOS",
-    signupShort: "Inscríbete",
+    signupShort: "Apúntate a la reserva",
     sponsor: "Patrocinar",
-    marquee: "INSCRIPCIONES ABIERTAS · ÚNETE AHORA · HACKUDC27 · ",
+    marquee:
+      "FULL HOUSE · HABÉIS LLENADO LA CASA <3 · GRACIAS POR VENIR A SOÑAR CON NOSOTROS · NOS VEMOS EN EL PRIMER COMMIT · HACKUDC27 · ",
     seagullAlert: {
       eyebrow: "Emilia V16",
       title: "Quedan pocas plazas.",
@@ -483,6 +484,10 @@ export const copy: Record<Locale, Copy> = {
       [
         "¿Qué puedo crear y qué tengo que llevar?",
         "Puedes crear cualquier proyecto relacionado con la tecnología, siempre que lo publiques bajo una licencia libre. Trae un documento oficial válido, tu portátil y cargador, ropa cómoda y cualquier hardware que quieras usar.",
+      ],
+      [
+        "¿Puedo apuntarme todavía?",
+        "Las inscripciones están cerradas. Puedes apuntarte a la lista de espera en hackOS para optar a una plaza si hay bajas.",
       ],
       [
         "¿Quién puede participar?",
@@ -732,7 +737,7 @@ export const copy: Record<Locale, Copy> = {
     },
     legalContents: "On this page",
     homeDescription:
-      "HackUDC: a free-software hackathon in A Coruña. Organized by GPUL and made possible by its sponsors. 36 hours of building. 26–28 February 2027. Registration is open.",
+      "HackUDC: a free-software hackathon in A Coruña. Organized by GPUL and made possible by its sponsors. 36 hours of building. 26–28 February 2027. Registration is closed. Join the waitlist for spots that open up if someone cancels.",
     primaryPhotoAlt:
       "Group photo of HackUDC 2026 participants and organizers in the FIC auditorium.",
     organizationIntro:
@@ -753,11 +758,12 @@ export const copy: Record<Locale, Copy> = {
     edition: "5TH EDITION",
     title: "Hack the future from Galicia.",
     eventDates: "26–28 February 2027",
-    signup: "Register",
+    signup: "Join the waitlist",
     login: "Log in to hackOS",
-    signupShort: "Register",
+    signupShort: "Join the waitlist",
     sponsor: "Sponsor",
-    marquee: "REGISTRATION OPEN · JOIN US · HACKUDC27 · ",
+    marquee:
+      "FULL HOUSE · YOU FILLED THE HOUSE <3 · THANKS FOR COMING TO DREAM WITH US · SEE YOU AT THE FIRST COMMIT · HACKUDC27 · ",
     seagullAlert: {
       eyebrow: "Emilia V16",
       title: "Spots are running out.",
@@ -885,6 +891,10 @@ export const copy: Record<Locale, Copy> = {
       [
         "What can I create and what should I bring?",
         "You can create any technology-related project, as long as you publish it under a free licence. Bring a valid government-issued ID, your laptop and charger, comfortable clothes and any hardware you want to use.",
+      ],
+      [
+        "Can I still sign up?",
+        "Registration is closed. You can join the waitlist in hackOS for a spot if someone cancels.",
       ],
       [
         "Who can participate?",
@@ -1145,7 +1155,7 @@ export const copy: Record<Locale, Copy> = {
     },
     legalContents: "Nesta páxina",
     homeDescription:
-      "HackUDC: hackathon de software libre de 36 horas na Coruña, organizado por GPUL e feito posible grazas aos seus patrocinadores. Do 26 ao 28 de febreiro de 2027. Inscricións abertas.",
+      "HackUDC: hackathon de software libre de 36 horas na Coruña, organizado por GPUL e feito posible grazas aos seus patrocinadores. Do 26 ao 28 de febreiro de 2027. Inscricións pechadas. Podes apuntarte á lista de agarda para cubrir baixas.",
     primaryPhotoAlt:
       "Foto de grupo de participantes e organización de HackUDC 2026 no auditorio da FIC.",
     organizationIntro:
@@ -1166,11 +1176,12 @@ export const copy: Record<Locale, Copy> = {
     edition: "5ª EDICIÓN",
     title: "Hackea o futuro desde Galicia.",
     eventDates: "26–28 de febreiro de 2027",
-    signup: "Inscríbete",
+    signup: "Apúntate á reserva",
     login: "Entrar en hackOS",
-    signupShort: "Inscríbete",
+    signupShort: "Apúntate á reserva",
     sponsor: "Patrocinar",
-    marquee: "INSCRICIÓNS ABERTAS · ÚNETE AGORA · HACKUDC27 · ",
+    marquee:
+      "FULL HOUSE · ENCHÉSTEDES A CASA <3 · GRAZAS POR VIR SOÑAR CONNOSCO · VÉMONOS NO PRIMEIRO COMMIT · HACKUDC27 · ",
     seagullAlert: {
       eyebrow: "Emilia V16",
       title: "Quedan poucas prazas.",
@@ -1299,6 +1310,10 @@ export const copy: Record<Locale, Copy> = {
       [
         "Que podo crear e que teño que levar?",
         "Podes crear calquera proxecto relacionado coa tecnoloxía, sempre que o publiques baixo unha licenza libre. Trae un documento oficial válido, o teu portátil e cargador, roupa cómoda e calquera hardware que queiras usar.",
+      ],
+      [
+        "Aínda me podo apuntar?",
+        "As inscricións están pechadas. Podes apuntarte á lista de agarda en hackOS para optar a unha praza se hai baixas.",
       ],
       [
         "Quen pode participar?",

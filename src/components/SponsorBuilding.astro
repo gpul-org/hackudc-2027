@@ -58,7 +58,10 @@ const userSlots = Array.from({ length: 6 });
             loading="lazy"
             decoding="async"
           />
-          <div class="absolute inset-0 z-1" data-sponsor-admin-content />
+          <div
+            class="absolute inset-x-[14%] inset-y-[19%] z-1"
+            data-sponsor-admin-content
+          />
         </div>
       ))}
       {[1, 2].map((row) => (
@@ -274,8 +277,8 @@ const userSlots = Array.from({ length: 6 });
 
   [data-sponsor-admin-content] :global(a),
   [data-sponsor-admin-content] :global(.sponsor-mark) {
-    padding: 18% 17% 27%;
-    transform: translateY(-14%);
+    grid-template-rows: minmax(0, 1fr);
+    padding: 0;
   }
 
   [data-sponsor-user-slot] :global(a),
