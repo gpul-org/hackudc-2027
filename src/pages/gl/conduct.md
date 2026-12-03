@@ -12,7 +12,19 @@ HackUDC adopta o código de conduta de Major League Hacking (MLH), aplicable a t
 
 [Ler o código de conduta oficial de MLH](https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md).
 
-Podes comunicar unha incidencia directamente a MLH en [incidents@mlh.io](mailto:incidents@mlh.io) ou no teléfono de atención para Europa: [+44 333 038 5995](tel:+443330385995).
+## Como denunciar ante GPUL
+
+Podes comunicar calquera incidente ou vulneración do código de conduta escribindo a [hackudc@gpul.org](mailto:hackudc@gpul.org). Este correo xeral chega a toda a organización. Se non te sentes cómodo ou cómoda con iso, ou a túa denuncia é sobre algún membro da organización, podes contactar individualmente con calquera dos seguintes representantes de GPUL:
+
+- Paula Taibo: [@p_taibo](https://t.me/p_taibo) en Telegram, [paula.taibo@gpul.org](mailto:paula.taibo@gpul.org)
+- Miguel López: [@migueldeoleiros](https://t.me/migueldeoleiros) en Telegram, [migueldeoleiros@gpul.org](mailto:migueldeoleiros@gpul.org)
+- Daniel Callero: [@danicallero](https://t.me/danicallero) en Telegram, [daniel.callero@gpul.org](mailto:daniel.callero@gpul.org)
+
+Se atopas un comportamento inadecuado nalgún perfil dentro da plataforma de xestión do evento, ou un proxecto inadecuado, tamén podes denuncialo directamente coa opción de denunciar da plataforma.
+
+Sexa cal sexa a canle de denuncia que escollas, minimizarase ao máximo a difusión da identidade da persoa denunciante. Se queres permanecer anónimo ou anónima, recomendámosche utilizar un servizo de correo electrónico temporal.
+
+Todo isto sen prexuízo de que poidas contactar con MLH se non te sentes cómodo ou cómoda contactando con calquera dos puntos de contacto de GPUL establecidos neste código de conduta, en [incidents@mlh.io](mailto:incidents@mlh.io) ou no teléfono de atención para Europa: [+44 333 038 5995](tel:+443330385995).
 
 ## Código de conduta de MLH
 

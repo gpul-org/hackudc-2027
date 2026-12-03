@@ -12,7 +12,19 @@ HackUDC adopts the Major League Hacking (MLH) Code of Conduct, which applies to 
 
 [Read the official MLH Code of Conduct](https://github.com/MLH/mlh-policies/blob/main/code-of-conduct.md).
 
-You can report an incident directly to MLH at [incidents@mlh.io](mailto:incidents@mlh.io) or through the Europe reporting line: [+44 333 038 5995](tel:+443330385995).
+## Reporting to GPUL
+
+You can report any incident or breach of the code of conduct by writing to [hackudc@gpul.org](mailto:hackudc@gpul.org). This general address reaches the whole organizing team. If you are not comfortable with that, or your report concerns a member of the organization, you can individually contact any of the following GPUL representatives:
+
+- Paula Taibo: [@p_taibo](https://t.me/p_taibo) on Telegram, [paula.taibo@gpul.org](mailto:paula.taibo@gpul.org)
+- Miguel López: [@migueldeoleiros](https://t.me/migueldeoleiros) on Telegram, [migueldeoleiros@gpul.org](mailto:migueldeoleiros@gpul.org)
+- Daniel Callero: [@danicallero](https://t.me/danicallero) on Telegram, [daniel.callero@gpul.org](mailto:daniel.callero@gpul.org)
+
+If you come across inappropriate behaviour on a profile within the event management platform, or an inappropriate project, you can also report it directly using the platform's report option.
+
+Whichever reporting channel you choose, disclosure of the reporter's identity will be kept to the absolute minimum. If you wish to remain anonymous, we recommend using a temporary email service.
+
+All of this is without prejudice to contacting MLH if you do not feel comfortable contacting any of the GPUL points of contact listed in this code of conduct, at [incidents@mlh.io](mailto:incidents@mlh.io) or through the Europe reporting line: [+44 333 038 5995](tel:+443330385995).
 
 ## MLH Code of Conduct
 
