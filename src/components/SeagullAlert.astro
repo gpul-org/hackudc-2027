@@ -133,26 +133,6 @@ const t = copy[Astro.props.locale].seagullAlert;
     }
   }
 
-  @keyframes seagull-alert-pop {
-    0% {
-      opacity: 0;
-      transform: translateY(40%) scale(0.6) rotate(-6deg);
-    }
-    45% {
-      opacity: 1;
-      transform: translateY(-6%) scale(1.08) rotate(3deg);
-    }
-    65% {
-      transform: translateY(2%) scale(0.97) rotate(-1.5deg);
-    }
-    82% {
-      transform: translateY(-1%) scale(1.01) rotate(0.5deg);
-    }
-    100% {
-      transform: none;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     dialog[open],
     dialog[open] [data-seagull-logo],

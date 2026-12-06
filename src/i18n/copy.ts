@@ -137,6 +137,12 @@ export type Copy = {
   galleryPause: string;
   galleryPlay: string;
   galleryPhotos: [string, string][];
+  emiliaEasterEgg: {
+    trigger: string;
+    title: string;
+    body: string;
+    dismiss: string;
+  };
   footer: string;
   developedBy: string;
   manifestoCta: string;
@@ -557,6 +563,12 @@ export const copy: Record<Locale, Copy> = {
         "Foto de grupo de HackUDC en el auditorio, con participantes y personas con camisetas amarillas saludando a la cámara.",
       ],
     ],
+    emiliaEasterEgg: {
+      trigger: "Tocar a Emilia",
+      title: "¡No molestes a Emilia!",
+      body: "Emilia V16 activada · Baliza de emergencia encendida",
+      dismiss: "Pulsa para cerrar",
+    },
     footer: "Cinco años iluminando el camino.",
     developedBy: "Web desarrollada por",
     manifestoCta: "Leer el manifiesto",
@@ -964,6 +976,12 @@ export const copy: Record<Locale, Copy> = {
         "A HackUDC group photo in the auditorium, with participants and people in yellow T-shirts waving at the camera.",
       ],
     ],
+    emiliaEasterEgg: {
+      trigger: "Tap Emilia",
+      title: "Don’t bother Emilia!",
+      body: "Emilia V16 activated · Emergency beacon on",
+      dismiss: "Tap to close",
+    },
     footer: "Five years beaming the way.",
     developedBy: "Website developed by",
     manifestoCta: "Read the manifesto",
@@ -1383,6 +1401,12 @@ export const copy: Record<Locale, Copy> = {
         "Foto de grupo de HackUDC no auditorio, con participantes e persoas con camisetas amarelas saudando á cámara.",
       ],
     ],
+    emiliaEasterEgg: {
+      trigger: "Tocar a Emilia",
+      title: "Non molestes a Emilia!",
+      body: "Emilia V16 activada · Baliza de emerxencia acesa",
+      dismiss: "Preme para pechar",
+    },
     footer: "Cinco anos iluminando o camiño.",
     developedBy: "Web desenvolvida por",
     manifestoCta: "Ler o manifesto",

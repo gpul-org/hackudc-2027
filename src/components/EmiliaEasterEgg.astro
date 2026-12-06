@@ -1,0 +1,253 @@
+---
+import { Image } from "astro:assets";
+import assetEmiliaFooter from "@/assets/scene/emilia-footer.webp";
+import assetBeacon from "@/assets/scene/gaviota-baliza.webp?url";
+import assetBeaconStill from "@/assets/scene/gaviota-baliza-still.webp?url";
+import { copy, type Locale } from "@/i18n/copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = copy[Astro.props.locale].emiliaEasterEgg;
+const angerMarks = [1, 2, 3];
+---
+
+<div class="pointer-events-none absolute right-[-3.5rem] bottom-full z-10 translate-y-4">
+  <div data-emilia-mascot>
+    <Image
+      class="block h-[clamp(6rem,18vw,12rem)] w-auto max-w-none select-none"
+      src={assetEmiliaFooter}
+      widths={[240, 480]}
+      sizes="(min-width: 1067px) 226px, (min-width: 534px) 21.2vw, 113px"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <div data-emilia-anger-marks aria-hidden="true">
+      {angerMarks.map(() => (
+        <span data-emilia-anger-mark hidden>
+          💢
+        </span>
+      ))}
+    </div>
+  </div>
+  <!-- The illustration has transparent padding to the right of Emilia. -->
+  <button
+    type="button"
+    class="pointer-events-auto absolute inset-y-0 left-0 w-2/5 min-w-11 cursor-pointer rounded-lg"
+    aria-label={t.trigger}
+    aria-haspopup="dialog"
+    aria-controls="emilia-easter-egg"
+    data-emilia-trigger
+  ></button>
+</div>
+
+<dialog
+  id="emilia-easter-egg"
+  class="group m-0 h-dvh max-h-none w-full max-w-none cursor-pointer overflow-y-auto bg-black p-0 text-cream backdrop:bg-transparent"
+  aria-labelledby="emilia-easter-egg-title"
+  aria-describedby="emilia-easter-egg-body"
+  data-emilia-dialog
+>
+  <div class="grid min-h-full content-center justify-items-center gap-2 px-5 py-5 text-center">
+    <img
+      class="h-auto"
+      data-emilia-beacon
+      data-animated-src={assetBeacon}
+      data-still-src={assetBeaconStill}
+      alt=""
+      width="560"
+      height="760"
+    />
+    <h2
+      id="emilia-easter-egg-title"
+      class="text-2xl font-extrabold text-balance text-yellow uppercase group-open:animate-hero-logo group-open:[animation-delay:220ms] motion-reduce:group-open:animate-none sm:text-4xl lg:text-5xl"
+    >
+      {t.title}
+    </h2>
+    <p
+      id="emilia-easter-egg-body"
+      class="text-sm text-balance text-cream/85 group-open:animate-hero-enter group-open:[animation-delay:340ms] motion-reduce:group-open:animate-none sm:text-base"
+    >
+      {t.body}
+    </p>
+    <button
+      type="button"
+      class="min-h-11 cursor-pointer rounded px-4 text-sm text-cream/70 hover:text-cream group-open:animate-hero-enter group-open:[animation-delay:420ms] motion-reduce:group-open:animate-none"
+    >
+      {t.dismiss}
+    </button>
+  </div>
+</dialog>
+
+<style>
+  [data-emilia-anger-marks] {
+    position: absolute;
+    top: 0;
+    left: 30%;
+    font-size: clamp(0.875rem, 1.65vw, 1.375rem);
+    line-height: 1;
+  }
+
+  [data-emilia-anger-mark] {
+    position: absolute;
+    width: 1em;
+    text-align: center;
+    transform: translate(-10%, -55%) rotate(16deg);
+  }
+
+  [data-emilia-anger-mark]:nth-child(2) {
+    transform: translate(-115%, -105%) scale(0.84) rotate(-8deg);
+  }
+
+  [data-emilia-anger-mark]:nth-child(3) {
+    transform: translate(-215%, -52%) scale(0.73) rotate(-20deg);
+  }
+
+  :global(html:has([data-emilia-dialog][open])) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+      animation: emilia-enter 200ms var(--ease-out) both;
+    }
+
+    dialog[open] [data-emilia-beacon] {
+      transform-origin: 50% 100%;
+      animation: seagull-alert-pop 700ms ease-out 60ms both;
+    }
+  }
+
+  @keyframes emilia-enter {
+    from {
+      background-color: transparent;
+    }
+  }
+
+  [data-emilia-beacon] {
+    width: min(100%, calc(64dvh * 560 / 760), calc(36rem * 560 / 760));
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent,
+        var(--color-ink) 18% 82%,
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-ink) 8% 94%,
+        transparent
+      );
+    mask-composite: intersect;
+  }
+
+  @media (max-height: 30rem) {
+    [data-emilia-beacon] {
+      width: min(100%, calc(50dvh * 560 / 760));
+    }
+  }
+</style>
+
+<script>
+  let pageController: AbortController | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    pageController?.abort();
+    pageController = new AbortController();
+    const { signal } = pageController;
+    const trigger = document.querySelector<HTMLButtonElement>(
+      "[data-emilia-trigger]",
+    );
+    const dialog = document.querySelector<HTMLDialogElement>(
+      "[data-emilia-dialog]",
+    );
+    const beacon = dialog?.querySelector<HTMLImageElement>(
+      "[data-emilia-beacon]",
+    );
+    const mascot = document.querySelector<HTMLElement>("[data-emilia-mascot]");
+    if (!trigger || !dialog || !beacon || !mascot) return;
+
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const angerMarks = mascot.querySelectorAll<HTMLElement>(
+      "[data-emilia-anger-mark]",
+    );
+    let clicks = 0;
+    let jump: Animation | undefined;
+    let openTimer: number | undefined;
+
+    function updateBeacon() {
+      if (!dialog?.open || !beacon) return;
+      const src = motionPreference.matches
+        ? beacon.dataset.stillSrc
+        : beacon.dataset.animatedSrc;
+      if (src) beacon.src = src;
+    }
+
+    trigger.addEventListener(
+      "click",
+      () => {
+        if (dialog.open || openTimer !== undefined) return;
+
+        angerMarks[clicks].hidden = false;
+        clicks += 1;
+        jump?.cancel();
+        if (!motionPreference.matches) {
+          jump = mascot.animate(
+            [
+              { transform: "none" },
+              { transform: "translateY(-9%) rotate(-5deg)", offset: 0.4 },
+              { transform: "none" },
+            ],
+            { duration: 300, easing: "ease-in-out" },
+          );
+        }
+        if (clicks < angerMarks.length) return;
+
+        openTimer = window.setTimeout(() => {
+          angerMarks.forEach((mark) => {
+            mark.hidden = true;
+          });
+          clicks = 0;
+          openTimer = undefined;
+          if (!dialog.isConnected) return;
+          dialog.showModal();
+          updateBeacon();
+        }, 500);
+      },
+      { signal },
+    );
+
+    dialog.addEventListener("click", () => dialog.close(), { signal });
+    dialog.addEventListener(
+      "close",
+      () => {
+        if (!dialog.open) beacon.removeAttribute("src");
+      },
+      { signal },
+    );
+    motionPreference.addEventListener(
+      "change",
+      () => {
+        if (motionPreference.matches) jump?.cancel();
+        updateBeacon();
+      },
+      { signal },
+    );
+    signal.addEventListener(
+      "abort",
+      () => {
+        window.clearTimeout(openTimer);
+        jump?.cancel();
+        angerMarks.forEach((mark) => {
+          mark.hidden = true;
+        });
+      },
+      { once: true },
+    );
+  });
+</script>
