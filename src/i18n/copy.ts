@@ -140,9 +140,9 @@ export type Copy = {
   emiliaEasterEgg: {
     trigger: string;
     title: string;
-    body: string;
     dismiss: string;
   };
+  previousEditions: string;
   footer: string;
   developedBy: string;
   manifestoCta: string;
@@ -566,9 +566,9 @@ export const copy: Record<Locale, Copy> = {
     emiliaEasterEgg: {
       trigger: "Tocar a Emilia",
       title: "¡No molestes a Emilia!",
-      body: "Emilia V16 activada · Baliza de emergencia encendida",
       dismiss: "Pulsa para cerrar",
     },
+    previousEditions: "Ediciones anteriores",
     footer: "Cinco años iluminando el camino.",
     developedBy: "Web desarrollada por",
     manifestoCta: "Leer el manifiesto",
@@ -976,9 +976,9 @@ export const copy: Record<Locale, Copy> = {
     emiliaEasterEgg: {
       trigger: "Tap Emilia",
       title: "Don’t bother Emilia!",
-      body: "Emilia V16 activated · Emergency beacon on",
       dismiss: "Tap to close",
     },
+    previousEditions: "Previous editions",
     footer: "Five years beaming the way.",
     developedBy: "Website developed by",
     manifestoCta: "Read the manifesto",
@@ -1401,9 +1401,9 @@ export const copy: Record<Locale, Copy> = {
     emiliaEasterEgg: {
       trigger: "Tocar a Emilia",
       title: "Non molestes a Emilia!",
-      body: "Emilia V16 activada · Baliza de emerxencia acesa",
       dismiss: "Preme para pechar",
     },
+    previousEditions: "Edicións anteriores",
     footer: "Cinco anos iluminando o camiño.",
     developedBy: "Web desenvolvida por",
     manifestoCta: "Ler o manifesto",

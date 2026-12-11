@@ -20,6 +20,7 @@ import HowTo from "@/components/HowTo.astro";
 import Sponsors from "@/components/Sponsors.astro";
 import Gallery from "@/components/Gallery.astro";
 import Faq from "@/components/Faq.astro";
+import PreviousEditions from "@/components/PreviousEditions.astro";
 
 interface Props {
   locale: Locale;
@@ -44,8 +45,9 @@ const localeUrls: Record<Locale, string> = {
     <HowTo locale={locale} />
     <Sponsors locale={locale} />
     <Faq locale={locale} />
-    <!-- Photo gallery closes the page before the footer. -->
+    <!-- The gallery and past editions close the page before the footer. -->
     <Gallery locale={locale} />
+    <PreviousEditions locale={locale} />
   </main>
 
   <SiteFooter locale={locale} />

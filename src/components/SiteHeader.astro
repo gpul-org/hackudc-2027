@@ -154,9 +154,23 @@ const languageOption =
         context.fillRect(0, 0, 1, 1);
       }
       const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+      // Photos have no background colour to sample, so check them by position.
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const overPhoto = Array.from(
+        document.querySelectorAll("[data-gallery-photo] img"),
+      ).some((photo) => {
+        const box = photo.getBoundingClientRect();
+        return (
+          centerX >= box.left &&
+          centerX <= box.right &&
+          centerY >= box.top &&
+          centerY <= box.bottom
+        );
+      });
       login.toggleAttribute(
         "data-dark-background",
-        r * 0.2126 + g * 0.7152 + b * 0.0722 < 140,
+        overPhoto || r * 0.2126 + g * 0.7152 + b * 0.0722 < 140,
       );
     };
     const scheduleOutline = () => {

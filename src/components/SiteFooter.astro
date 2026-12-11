@@ -49,15 +49,17 @@ const socials = [
 >
   <EmiliaEasterEgg locale={locale} />
   <div class="flex flex-col items-start gap-8 border-b border-cream/30 pb-8 sm:flex-row sm:items-center sm:justify-between">
-    <Image
-      class="w-full max-w-[80vw] sm:max-w-[min(50vw,26rem)]"
-      src={assetLogoCream}
-      alt="HackUDC27"
-      width="1003"
-      height="153"
-      loading="lazy"
-      decoding="async"
-    />
+    <a class="block w-full max-w-[80vw] sm:max-w-[min(50vw,26rem)]" href="#top">
+      <Image
+        class="w-full"
+        src={assetLogoCream}
+        alt="HackUDC27"
+        width="1003"
+        height="153"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
     <p class="max-w-60 font-serif text-base leading-[1.15] sm:max-w-80 sm:text-right lg:text-2xl">
       {t.footer}
     </p>
