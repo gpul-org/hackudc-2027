@@ -3,12 +3,12 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { Image } from "astro:assets";
 import assetLogoMobileNavy from "@/assets/brand/logo-mobile-navy.svg?url";
 import assetLogoNavy from "@/assets/brand/logo-navy.svg?url";
-import assetButtonPrimary from "@/assets/scene/button-primary.svg?url";
 import assetButtonSecondary from "@/assets/scene/button-secondary.svg?url";
 import assetCompassBg from "@/assets/scene/compass_bg.svg?url";
 import assetGaviotaAlasAbajo from "@/assets/scene/gaviota-alas-abajo.svg?url";
 import assetGaviotaAlasArriba from "@/assets/scene/gaviota-alas-arriba.svg?url";
 import assetMascot from "@/assets/scene/mascot.svg?url";
+import assetSoldOutBanner from "@/assets/scene/sold-out-banner.svg?url";
 import { copy, type Locale } from "@/i18n/copy";
 
 interface Props {
@@ -79,33 +79,23 @@ const heroButton =
       <p class="mt-5 animate-hero-enter text-sm font-black tracking-wide text-ink [animation-delay:260ms] motion-reduce:animate-none sm:mt-7 sm:text-base">
         {t.eventDates}
       </p>
+      <p class="sr-only">{t.signupShort}</p>
     </div>
 
     <div
-      class="mt-8 grid w-[min(84vw,28rem)] grid-cols-4 items-center gap-x-3 gap-y-2 sm:mt-10 sm:gap-x-4 sm:gap-y-3 lg:mt-14 lg:flex lg:w-auto lg:gap-6"
+      class="mt-8 grid w-[min(84vw,28rem)] grid-cols-2 items-center gap-x-3 gap-y-4 sm:mt-10 sm:gap-x-4 lg:mt-10 lg:flex lg:w-auto lg:gap-6"
       id="signup"
     >
       <a
-        style={`background-image: url(${assetButtonPrimary})`}
-        class={`${heroButton} col-span-2 col-start-2 lg:order-2 text-cream [animation-delay:390ms]`}
-        href="https://os.hackudc.com/signup?next=%2Fmy-applications%2F1"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="px-3 leading-tight text-balance lg:text-sm xl:text-base">
-          {t.signupShort}
-        </span>
-      </a>
-      <a
         style={`background-image: url(${assetButtonSecondary})`}
-        class={`${heroButton} col-span-2 lg:order-1 text-blue [animation-delay:460ms]`}
+        class={`${heroButton} text-blue [animation-delay:460ms] lg:order-1`}
         href={mentorsPageUrl}
       >
         {t.mentors.label}
       </a>
       <a
         style={`background-image: url(${assetButtonSecondary})`}
-        class={`${heroButton} col-span-2 lg:order-3 text-blue [animation-delay:530ms]`}
+        class={`${heroButton} text-blue [animation-delay:530ms] lg:order-3`}
         href={sponsorPageUrl}
       >
         {t.sponsor}
@@ -118,7 +108,7 @@ const heroButton =
     class="relative z-1 -mx-5 mt-2 min-h-40 flex-1 self-stretch"
     aria-hidden="true"
   >
-    <div class="absolute top-[26%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:500ms] motion-reduce:animate-none sm:top-[38%] lg:text-lg">
+    <div class="absolute top-[45%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:500ms] motion-reduce:animate-none sm:top-[52%] lg:text-lg">
       <div class="flex w-max animate-ticker motion-reduce:animate-none">
         <span class="shrink-0 whitespace-nowrap">{t.marquee.repeat(2)}</span>
         <span class="shrink-0 whitespace-nowrap" aria-hidden="true">
@@ -141,14 +131,24 @@ const heroButton =
         decoding="async"
       />
     </a>
-    <Image
-      class="absolute bottom-0 left-1/2 z-2 aspect-1123/501 h-full max-h-(--building) w-auto max-w-(--building) -translate-x-1/2 animate-hero-scene object-cover object-top [animation-delay:100ms] motion-reduce:animate-none"
-      src={assetCompassBg}
-      alt=""
-      width="1123"
-      height="1121"
-      loading="eager"
-    />
+    <div class="absolute bottom-0 left-1/2 z-2 aspect-1123/501 h-full max-h-(--building) w-auto max-w-(--building) -translate-x-1/2 animate-hero-scene [animation-delay:100ms] motion-reduce:animate-none">
+      <Image
+        class="h-full w-full object-cover object-top"
+        src={assetCompassBg}
+        alt=""
+        width="1123"
+        height="1121"
+        loading="eager"
+      />
+      <div
+        class="absolute top-[8%] left-1/2 grid aspect-3/1 w-[58%] -translate-x-1/2 place-content-center @container bg-contain bg-center bg-no-repeat px-5 pb-1 text-red"
+        style={`background-image: url(${assetSoldOutBanner})`}
+      >
+        <span class="sold-out-text inline-flex items-baseline gap-[0.18em] leading-none whitespace-nowrap uppercase">
+          <strong class="font-bold">Sold out</strong>
+        </span>
+      </div>
+    </div>
     <div class="absolute inset-x-0 bottom-0 z-3 h-[clamp(14rem,34svh,26rem)] bg-linear-to-b from-transparent to-cream"></div>
   </div>
 </section>
@@ -197,6 +197,20 @@ const heroButton =
 </script>
 
 <style>
+  @font-face {
+    font-family: "Roboto banner";
+    src: url("../assets/fonts/roboto-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+  }
+
+  .sold-out-text {
+    font-family: "Roboto banner", sans-serif;
+    font-size: 11cqw;
+    transform: translateY(-12%);
+  }
+
   .hero-gull {
     aspect-ratio: 430.29 / 395.3;
   }
