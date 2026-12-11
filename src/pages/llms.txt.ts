@@ -16,7 +16,7 @@ ${t.organizationFaq.map(([question, answer]) => `### ${question}\n\n${answer.rep
 
 ## HackUDC 2027
 
-${t.faq[0][1]} ${t.signupShort}: https://os.hackudc.com/signup?next=%2Fmy-applications%2F1
+${t.faq[0][1]} ${t.signupShort}.
 
 ## Official sources
 
