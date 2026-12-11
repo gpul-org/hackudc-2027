@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import castelao from "@/assets/editions/castelao.webp";
+import arsenio from "@/assets/editions/arsenio.webp";
+import manuel from "@/assets/editions/manuel.webp";
+import rosalia from "@/assets/editions/rosalia.webp";
+import { copy, type Locale } from "@/i18n/copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = copy[Astro.props.locale];
+const editions = [
+  { year: 2023, image: rosalia },
+  { year: 2024, image: manuel },
+  { year: 2025, image: arsenio },
+  { year: 2026, image: castelao },
+];
+---
+
+<section
+  id="previous-editions"
+  aria-labelledby="previous-editions-title"
+  class="bg-blue pt-16 pb-4 lg:pb-6"
+>
+  <div class="page-wrap">
+    <h2 id="previous-editions-title" class="display-heading text-center">
+      {t.previousEditions}
+    </h2>
+    <ul class="mx-auto mt-18 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-8 sm:mt-24 sm:grid-cols-4 sm:gap-8 lg:mt-36">
+      {editions.map(({ year, image }) => (
+        <li>
+          <a
+            href={`https://hackudc${year}.gpul.org`}
+            class="group flex h-full flex-col items-center gap-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
+            aria-label={`HackUDC ${year}`}
+          >
+            <div class="flex h-20 w-full items-end justify-center sm:h-24">
+              <Image
+                src={image}
+                alt=""
+                widths={[320, 640, 1000]}
+                sizes="(min-width: 640px) 112px, 36vw"
+                class="edition-character max-h-full w-full max-w-28 object-contain object-bottom motion-reduce:animate-none"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <span class="small-link flex min-h-11 items-center text-sm tabular-nums underline decoration-1 underline-offset-4 group-hover:text-red">
+              {year}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    a:hover .edition-character,
+    a:focus-visible .edition-character {
+      animation: edition-dance 1s steps(1, end) infinite;
+    }
+  }
+
+  @keyframes edition-dance {
+    0%,
+    100% {
+      rotate: -3deg;
+    }
+    50% {
+      rotate: 3deg;
+    }
+  }
+</style>
