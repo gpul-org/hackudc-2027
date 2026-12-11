@@ -47,12 +47,19 @@ const angerMarks = [1, 2, 3];
   id="emilia-easter-egg"
   class="group m-0 h-dvh max-h-none w-full max-w-none cursor-pointer overflow-y-auto bg-black p-0 text-cream backdrop:bg-transparent"
   aria-labelledby="emilia-easter-egg-title"
-  aria-describedby="emilia-easter-egg-body"
   data-emilia-dialog
 >
-  <div class="grid min-h-full content-center justify-items-center gap-2 px-5 py-5 text-center">
+  <div
+    class="relative grid min-h-full content-center justify-items-center gap-2 px-5 py-5 text-center"
+    data-emilia-scene
+  >
+    <div
+      class="pointer-events-none absolute inset-0"
+      aria-hidden="true"
+      data-emilia-glow
+    ></div>
     <img
-      class="h-auto"
+      class="relative h-auto"
       data-emilia-beacon
       data-animated-src={assetBeacon}
       data-still-src={assetBeaconStill}
@@ -62,19 +69,13 @@ const angerMarks = [1, 2, 3];
     />
     <h2
       id="emilia-easter-egg-title"
-      class="text-2xl font-extrabold text-balance text-yellow uppercase group-open:animate-hero-logo group-open:[animation-delay:220ms] motion-reduce:group-open:animate-none sm:text-4xl lg:text-5xl"
+      class="relative text-2xl font-extrabold text-balance text-yellow uppercase group-open:animate-hero-logo group-open:[animation-delay:220ms] motion-reduce:group-open:animate-none sm:text-4xl lg:text-5xl"
     >
       {t.title}
     </h2>
-    <p
-      id="emilia-easter-egg-body"
-      class="text-sm text-balance text-cream/85 group-open:animate-hero-enter group-open:[animation-delay:340ms] motion-reduce:group-open:animate-none sm:text-base"
-    >
-      {t.body}
-    </p>
     <button
       type="button"
-      class="min-h-11 cursor-pointer rounded px-4 text-sm text-cream/70 hover:text-cream group-open:animate-hero-enter group-open:[animation-delay:420ms] motion-reduce:group-open:animate-none"
+      class="mt-2 min-h-11 cursor-pointer rounded-full border border-cream/30 bg-cream/10 px-5 text-sm text-cream/80 transition-colors hover:bg-cream/20 hover:text-cream group-open:animate-hero-enter group-open:[animation-delay:420ms] motion-reduce:group-open:animate-none"
     >
       {t.dismiss}
     </button>
@@ -117,6 +118,48 @@ const angerMarks = [1, 2, 3];
     dialog[open] [data-emilia-beacon] {
       transform-origin: 50% 100%;
       animation: seagull-alert-pop 700ms ease-out 60ms both;
+    }
+  }
+
+  [data-emilia-glow] {
+    background: radial-gradient(
+      ellipse at 50% 100%,
+      color-mix(in srgb, var(--color-red) 25%, transparent),
+      transparent 60%
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-emilia-glow] {
+      animation: emilia-pulse 1.4s ease-in-out infinite alternate;
+    }
+
+    dialog[open] [data-emilia-beacon] {
+      animation:
+        seagull-alert-pop 700ms ease-out 60ms both,
+        emilia-fume 2.4s ease-in-out 800ms infinite;
+    }
+  }
+
+  @keyframes emilia-pulse {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes emilia-fume {
+    0%,
+    100% {
+      transform: none;
+    }
+    25% {
+      transform: translateX(-0.6%) rotate(-0.8deg);
+    }
+    75% {
+      transform: translateX(0.6%) rotate(0.8deg);
     }
   }
 
@@ -215,6 +258,8 @@ const angerMarks = [1, 2, 3];
           clicks = 0;
           openTimer = undefined;
           if (!dialog.isConnected) return;
+          guardRect = trigger.getBoundingClientRect();
+          guardUntil = performance.now() + 700;
           dialog.showModal();
           updateBeacon();
         }, 500);
@@ -222,7 +267,29 @@ const angerMarks = [1, 2, 3];
       { signal },
     );
 
-    dialog.addEventListener("click", () => dialog.close(), { signal });
+    // Rapid taps on Emilia would otherwise land on the freshly opened dialog
+    // (it covers the trigger) and close it immediately.
+    let guardUntil = 0;
+    let guardRect: DOMRect | undefined;
+    dialog.addEventListener(
+      "click",
+      (event) => {
+        const now = performance.now();
+        const r = guardRect;
+        const onEmilia =
+          r &&
+          event.clientX >= r.left - 16 &&
+          event.clientX <= r.right + 16 &&
+          event.clientY >= r.top - 16 &&
+          event.clientY <= r.bottom + 16;
+        if (now < guardUntil && onEmilia) {
+          guardUntil = now + 700;
+          return;
+        }
+        dialog.close();
+      },
+      { signal },
+    );
     dialog.addEventListener(
       "close",
       () => {
