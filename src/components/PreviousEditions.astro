@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import frame from "@/assets/editions/frame.svg?url";
 import castelao from "@/assets/editions/castelao.webp";
 import arsenio from "@/assets/editions/arsenio.webp";
 import manuel from "@/assets/editions/manuel.webp";
@@ -22,32 +23,33 @@ const editions = [
 <section
   id="previous-editions"
   aria-labelledby="previous-editions-title"
-  class="bg-blue pt-16 pb-4 lg:pb-6"
+  class="bg-blue pt-16 pb-24 lg:pb-6"
 >
   <div class="page-wrap">
     <h2 id="previous-editions-title" class="display-heading text-center">
       {t.previousEditions}
     </h2>
-    <ul class="mx-auto mt-18 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-8 sm:mt-24 sm:grid-cols-4 sm:gap-8 lg:mt-36">
+    <ul class="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-8 sm:mt-14 sm:grid-cols-4 sm:gap-8 lg:mt-20">
       {editions.map(({ year, image }) => (
         <li>
           <a
             href={`https://hackudc${year}.gpul.org`}
-            class="group flex h-full flex-col items-center gap-3 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
+            class="relative block aspect-[1550/1850] bg-contain bg-no-repeat [container-type:inline-size] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"
+            style={{ backgroundImage: `url(${frame})` }}
             aria-label={`HackUDC ${year}`}
           >
-            <div class="flex h-20 w-full items-end justify-center sm:h-24">
+            <div class="absolute left-[19%] right-[21%] top-[15%] bottom-[17%] overflow-hidden">
               <Image
                 src={image}
                 alt=""
                 widths={[320, 640, 1000]}
-                sizes="(min-width: 640px) 112px, 36vw"
-                class="edition-character max-h-full w-full max-w-28 object-contain object-bottom motion-reduce:animate-none"
+                sizes="(min-width: 640px) 136px, 28vw"
+                class="edition-character h-full w-full object-contain motion-reduce:animate-none"
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <span class="small-link flex min-h-11 items-center text-sm tabular-nums underline decoration-1 underline-offset-4 group-hover:text-red">
+            <span class="absolute top-[89%] left-[47.5%] -translate-1/2 font-serif text-[8cqw] leading-none text-cream">
               {year}
             </span>
           </a>
