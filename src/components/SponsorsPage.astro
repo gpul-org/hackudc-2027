@@ -65,6 +65,7 @@ const content = {
     sizeL: "Grande",
     sizeXL: "Más grande",
     taxes: "Impuestos y premios de los retos no incluidos en el precio.",
+    soldOut: "Agotado",
   },
   en: {
     back: "Back to HackUDC",
@@ -113,6 +114,7 @@ const content = {
     sizeL: "Large",
     sizeXL: "Extra large",
     taxes: "Taxes and challenge prizes are not included in the price.",
+    soldOut: "Sold out",
   },
   gl: {
     back: "Volver a HackUDC",
@@ -161,6 +163,7 @@ const content = {
     sizeL: "Grande",
     sizeXL: "Máis grande",
     taxes: "Os impostos e os premios dos retos non están incluídos no prezo.",
+    soldOut: "Esgotado",
   },
 } as const;
 const t = content[locale];
@@ -171,6 +174,7 @@ const packages = [
   {
     name: "</root>",
     price: "7.000€",
+    soldOut: true,
     summary: siteCopy.sponsorPackageSummaries[0][1],
     highlights: siteCopy.sponsorPackageHighlights[0][1],
     details: [
@@ -314,9 +318,23 @@ const features = [
     </h2>
     <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {packages.map((pkg) => (
-        <article class="flex flex-col border-2 border-ink p-6">
+        <article class="group relative flex flex-col border-2 border-ink p-6">
+          {pkg.soldOut && (
+            <span class="absolute -top-4 right-4 inline-flex rotate-3 items-center gap-2 rounded-full border-2 border-ink bg-red px-4 py-1.5 text-xs font-black tracking-widest text-cream uppercase shadow-[3px_3px_0_var(--color-ink)] transition duration-200 ease-out group-hover:-rotate-2 motion-reduce:transition-none">
+              <span class="relative flex size-2" aria-hidden="true">
+                <span class="absolute inline-flex size-full animate-ping rounded-full bg-cream opacity-75 motion-reduce:animate-none" />
+                <span class="relative inline-flex size-2 rounded-full bg-cream" />
+              </span>
+              {t.soldOut}
+            </span>
+          )}
           <h3 class="font-serif text-3xl">{pkg.name}</h3>
-          <p class="mt-4 text-4xl font-black tabular-nums text-red">
+          <p
+            class:list={[
+              "mt-4 text-4xl font-black tabular-nums text-red",
+              pkg.soldOut && "line-through decoration-ink decoration-4",
+            ]}
+          >
             {pkg.price}
           </p>
           <p class="mt-6 min-h-24 text-pretty leading-snug text-ink/70">
