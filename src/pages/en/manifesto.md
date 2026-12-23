@@ -12,15 +12,15 @@ HackUDC was born because we had taken part in hackathons elsewhere and missed ha
 
 HackUDC is designed, above all, for the student who does not yet know they can do these things. For anyone who has never published a project, does not know anyone in this world, or thinks they are not ready to take part. We want them to come anyway. We want HackUDC to be a place to try, make mistakes, meet people, and discover that you do not need to feel ready before you start building things.
 
-This manifesto sets out the principles we want to preserve from one edition to the next. It is neither a rulebook nor an organising manual. It is a reference for deciding what kind of event we want to build and what we do not want to lose along the way.
+This manifesto sets out the principles we want to preserve from one edition to the next. It is neither a rulebook nor an organizing manual. It is a reference for deciding what kind of event we want to build and what we do not want to lose along the way.
 
-It is also a living document. HackUDC will change with the people who organise it and the community that grows around it. This manifesto may change too. What matters is that those changes are deliberate and that what it says remains true of the event.
+It is also a living document. HackUDC will change with the people who organize it and the community that grows around it. This manifesto may change too. What matters is that those changes are deliberate and that what it says remains true of the event.
 
-## HackUDC is organised by students
+## HackUDC is organized by students
 
-Each edition of HackUDC is organised by a team of students within GPUL.
+Each edition of HackUDC is organized by a team of students within GPUL.
 
-People who have already been part of the team can share their experience, explain past decisions, and help when needed. But every new edition belongs to the people who take on the responsibility of organising it.
+People who have already been part of the team can share their experience, explain past decisions, and help when needed. But every new edition belongs to the people who take on the responsibility of organizing it.
 
 We do not want one edition to be a copy of the previous one. We want each team to understand why HackUDC exists, learn from what has already been done, and have the freedom to improve it.
 
@@ -38,15 +38,15 @@ Building something matters. Being able to open it up, share it, and let others l
 
 ## We need to know what happens beyond us
 
-HackUDC exists because people before us went elsewhere, took part in other hackathons, and came back wanting to organise one in A Coruña. We want to keep that curiosity.
+HackUDC exists because people before us went elsewhere, took part in other hackathons, and came back wanting to organize one in A Coruña. We want to keep that curiosity.
 
-An event that only looks at itself ends up repeating itself. That is why we believe the people who organise HackUDC should know other hackathons, communities, and initiatives; talk to the people behind them; and learn from what they do well.
+An event that only looks at itself ends up repeating itself. That is why we believe the people who organize HackUDC should know other hackathons, communities, and initiatives; talk to the people behind them; and learn from what they do well.
 
 We want the same for participants. If someone comes to HackUDC and then feels encouraged to attend another hackathon, contribute to a project, join a community, or start something of their own, HackUDC will have achieved a large part of its purpose.
 
 ## Sponsors make the event possible
 
-Sponsors are an important part of HackUDC. Their support makes many of the things we offer possible, helps keep the event accessible, and brings companies, projects, and experienced people closer to participants. We want them to be part of the event and find value in it, but HackUDC is not organised around a company’s interests.
+Sponsors are an important part of HackUDC. Their support makes many of the things we offer possible, helps keep the event accessible, and brings companies, projects, and experienced people closer to participants. We want them to be part of the event and find value in it, but HackUDC is not organized around a company’s interests.
 
 We do not change the event’s principles to secure sponsorship, nor do we turn participants into the product we offer sponsors. We seek collaborations where everyone gains something valuable without losing sight of who HackUDC is for.
 
@@ -70,7 +70,7 @@ That growth should also show what a community of students can build when it has 
 
 The number of attendees matters because it represents how many people we reach, but it does not tell the whole story. We want to grow and reach more people every time, as long as we can do so without losing what makes HackUDC special.
 
-We want taking part in HackUDC to open paths: finding a first job, discovering a community, feeling encouraged to attend other events, or realising you want to start something of your own. That is the impact we seek, and an important part of how we know the event worked.
+We want taking part in HackUDC to open paths: finding a first job, discovering a community, feeling encouraged to attend other events, or realizing you want to start something of your own. That is the impact we seek, and an important part of how we know the event worked.
 
 But we want that impact to go beyond each participant and each edition.
 

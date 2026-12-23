@@ -22,9 +22,9 @@ const content = {
     back: "Volver a HackUDC",
     backShort: "Volver",
     kicker: "Patrocinio · HackUDC 2027",
-    title: "Construyamos el futuro tecnológico de Galicia.",
+    title: "Patrocina 36 horas de software libre en A Coruña.",
     intro:
-      "En nuestra quinta edición reuniremos a 500 hackers durante 36 horas en la Facultad de Informática de A Coruña.",
+      "Del 26 al 28 de febrero de 2027 reuniremos a 500 hackers en la Facultad de Informática de A Coruña. Será nuestra quinta edición.",
     download: "Descargar dossier completo",
     downloadNote: "PDF · Paquetes de patrocinio 2027",
     stats: "HackUDC en cifras",
@@ -66,14 +66,15 @@ const content = {
     sizeXL: "Más grande",
     taxes: "Impuestos y premios de los retos no incluidos en el precio.",
     soldOut: "Agotado",
+    inKind: "En especie",
   },
   en: {
     back: "Back to HackUDC",
     backShort: "Back",
     kicker: "Sponsorship · HackUDC 2027",
-    title: "Let’s build Galicia’s tech future.",
+    title: "Sponsor 36 hours of open source in A Coruña.",
     intro:
-      "For our fifth edition, we will bring 500 hackers together for 36 hours at the Faculty of Computer Science in A Coruña.",
+      "On February 26–28, 2027, we will bring 500 hackers together at the Faculty of Computer Science in A Coruña. It will be our fifth edition.",
     download: "Download the full deck",
     downloadNote: "PDF · 2027 sponsorship packages",
     stats: "HackUDC by the numbers",
@@ -87,7 +88,7 @@ const content = {
     reasons: [
       [
         "Brand and community",
-        "Put your company at the heart of Galicia’s tech community through stands, talks, workshops and direct interaction.",
+        "Put your company at the heart of Galicia’s tech community through booths, talks, workshops and direct interaction.",
       ],
       [
         "Recruiting",
@@ -101,7 +102,7 @@ const content = {
     packages: "Sponsorship packages",
     tickets: "Event tickets with meals",
     challenge: "Propose a challenge",
-    stand: "Stand at the event",
+    stand: "Booth at the event",
     cv: "Access to hacker CVs",
     website: "Logo on the website",
     signage: "Logo on event signage",
@@ -115,14 +116,15 @@ const content = {
     sizeXL: "Extra large",
     taxes: "Taxes and challenge prizes are not included in the price.",
     soldOut: "Sold out",
+    inKind: "In-kind",
   },
   gl: {
     back: "Volver a HackUDC",
     backShort: "Volver",
     kicker: "Patrocinio · HackUDC 2027",
-    title: "Construamos o futuro tecnolóxico de Galicia.",
+    title: "Patrocina 36 horas de software libre na Coruña.",
     intro:
-      "Na nosa quinta edición reuniremos 500 hackers durante 36 horas na Facultade de Informática da Coruña.",
+      "Do 26 ao 28 de febreiro de 2027 reuniremos 500 hackers na Facultade de Informática da Coruña. Será a nosa quinta edición.",
     download: "Descargar o dossier completo",
     downloadNote: "PDF · Paquetes de patrocinio 2027",
     stats: "HackUDC en cifras",
@@ -164,6 +166,7 @@ const content = {
     sizeXL: "Máis grande",
     taxes: "Os impostos e os premios dos retos non están incluídos no prezo.",
     soldOut: "Esgotado",
+    inKind: "En especie",
   },
 } as const;
 const t = content[locale];
@@ -205,7 +208,7 @@ const packages = [
   },
   {
     name: "</collab>",
-    price: "In-kind",
+    price: t.inKind,
     summary: siteCopy.sponsorPackageSummaries[3][1],
     highlights: siteCopy.sponsorPackageHighlights[3][1],
     details: [no, no, no, no, t.sizeS, no, t.yes, no, no],
@@ -237,7 +240,7 @@ const features = [
     <p class="eyebrow text-sm text-red">{t.kicker}</p>
     <div class="mt-6 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
       <div>
-        <h1 id="sponsors-title" class="display-heading max-w-[11ch]">
+        <h1 id="sponsors-title" class="display-heading max-w-[14ch]">
           {t.title}
         </h1>
         <p class="mt-8 max-w-xl text-pretty text-lg leading-snug sm:text-xl">
@@ -337,7 +340,7 @@ const features = [
           >
             {pkg.price}
           </p>
-          <p class="mt-6 min-h-24 text-pretty leading-snug text-ink/70">
+          <p class="mt-6 text-pretty md:min-h-24 leading-snug text-ink/70">
             {pkg.summary}
           </p>
           <ul class="mt-8 space-y-2 border-t border-ink/20 pt-5 text-sm font-bold">
@@ -397,17 +400,12 @@ const features = [
           {siteCopy.sponsorContactBody}
         </p>
       </div>
-      <button
+      <a
         class="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-black text-cream transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-red"
-        type="button"
-        data-copy-email="hackudc@gpul.org"
-        data-copy-label={siteCopy.sponsorCopyEmail}
-        data-copied-label={siteCopy.sponsorEmailCopied}
+        href="mailto:hackudc@gpul.org"
       >
-        <span data-copy-label aria-live="polite">
-          {siteCopy.sponsorCopyEmail}
-        </span>
-      </button>
+        {siteCopy.sponsorWriteEmail}
+      </a>
     </aside>
   </section>
 </main>
@@ -462,6 +460,8 @@ const features = [
               }, 2000);
             } catch (error) {
               console.error("Unable to copy sponsor email", error);
+              // Clipboard blocked: open the mail app instead of doing nothing.
+              window.location.href = `mailto:${email}`;
             }
           },
           { signal },

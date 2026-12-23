@@ -20,7 +20,7 @@ You can report any incident or breach of the code of conduct by writing to [hack
 - Miguel López: [@migueldeoleiros](https://t.me/migueldeoleiros) on Telegram, [migueldeoleiros@gpul.org](mailto:migueldeoleiros@gpul.org)
 - Daniel Callero: [@danicallero](https://t.me/danicallero) on Telegram, [daniel.callero@gpul.org](mailto:daniel.callero@gpul.org)
 
-If you come across inappropriate behaviour on a profile within the event management platform, or an inappropriate project, you can also report it directly using the platform's report option.
+If you come across inappropriate behavior on a profile within the event management platform, or an inappropriate project, you can also report it directly using the platform's report option.
 
 Whichever reporting channel you choose, disclosure of the reporter's identity will be kept to the absolute minimum. If you wish to remain anonymous, we recommend using a temporary email service.
 
@@ -54,21 +54,21 @@ If you feel uncomfortable or think there may be a potential violation of the cod
 
 By sending information to the general reporting line, your report will go to our incident response team members.
 
-- North America General Reporting - +1 409 202 6060, incidents@mlh.io
-- Canada General Reporting - +1 343 453 4532, incidents@mlh.io
-- UK General Reporting - +44 800 808 5675, incidents@mlh.io
-- Europe General Reporting - +44 333 038 5995, incidents@mlh.io
-- Asia-Pacific General Reporting - +91 000 80004 02492, incidents@mlh.io
-- India General Reporting - 000 80004 02492, incidents@mlh.io
+- North America General Reporting - [+1 409 202 6060](tel:+14092026060), [incidents@mlh.io](mailto:incidents@mlh.io)
+- Canada General Reporting - [+1 343 453 4532](tel:+13434534532), [incidents@mlh.io](mailto:incidents@mlh.io)
+- UK General Reporting - [+44 800 808 5675](tel:+448008085675), [incidents@mlh.io](mailto:incidents@mlh.io)
+- Europe General Reporting - [+44 333 038 5995](tel:+443330385995), [incidents@mlh.io](mailto:incidents@mlh.io)
+- Asia-Pacific General Reporting - [+91 000 80004 02492](tel:+910008000402492), [incidents@mlh.io](mailto:incidents@mlh.io)
+- India General Reporting - 000 80004 02492, [incidents@mlh.io](mailto:incidents@mlh.io)
 
 ## Special Incidents
 
 If you are uncomfortable reporting your situation to one or more of these people or need to contact any of them directly in case of emergency, direct contact details are listed below.
 
-- Mary Siebert - +1 (516) 362-1835, mary@mlh.io
-- Swift - +1 (347) 220-8667, swift@mlh.io
+- Mary Siebert - [+1 (516) 362-1835](tel:+15163621835), [mary@mlh.io](mailto:mary@mlh.io)
+- Swift - [+1 (347) 220-8667](tel:+13472208667), [swift@mlh.io](mailto:swift@mlh.io)
 
-MLH reserves the right to revise, make exceptions to, or otherwise amend these policies in whole or in part. If you have any questions regarding these policies, please contact MLH by e-mail at incidents@mlh.io.
+MLH reserves the right to revise, make exceptions to, or otherwise amend these policies in whole or in part. If you have any questions regarding these policies, please contact MLH by e-mail at [incidents@mlh.io](mailto:incidents@mlh.io).
 
 This document was last updated on:
 April 16th 2026

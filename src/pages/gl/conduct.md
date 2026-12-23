@@ -48,7 +48,7 @@ Se estás sufrindo acoso, observas que outra persoa o sofre ou tes calquera outr
 
 Os representantes de MLH poden axudar a contactar coa seguridade do campus ou coas forzas de seguridade locais, facilitar acompañamento ou ofrecer outra axuda para que quen sufra acoso se sinta seguro durante o evento. Valoramos a túa asistencia.
 
-Agardamos que as persoas participantes cumpran estas normas en todas as sedes da hackathon, nos encontros sociais relacionados con ela, no transporte proporcionado pola hackathon e nas interaccións en liña relacionadas co evento.
+Agardamos que as persoas participantes cumpran estas normas en todas as sedes do hackathon, nos encontros sociais relacionados con el, no transporte proporcionado polo hackathon e nas interaccións en liña relacionadas co evento.
 
 ## Procedementos de denuncia
 

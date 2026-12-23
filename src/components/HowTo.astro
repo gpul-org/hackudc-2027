@@ -21,16 +21,21 @@ const steps = t.steps.map(([number, title, body], index) => ({
   body,
   image: images[index],
 }));
+// Each line of a step leaves at once, upwards or downwards depending on the
+// scroll direction, and the next step's lines come in one after another.
+const stepLine =
+  "pinned:invisible pinned:translate-y-6 pinned:opacity-0 pinned:transition-[opacity,translate,visibility] pinned:duration-150 pinned:ease-out pinned:group-data-past/step:-translate-y-6 pinned:group-data-active/step:visible pinned:group-data-active/step:translate-y-0 pinned:group-data-active/step:opacity-100 pinned:group-data-active/step:duration-500 pinned:group-data-active/step:delay-[calc(100ms+var(--line,0)*60ms)]";
 const total = String(steps.length).padStart(2, "0");
 ---
 
 <!-- When everything fits on screen, the script sets `data-pinned`: the section
-     grows to about one screen of scroll per step, the stage sticks for one
-     screen and the steps stack in place. Otherwise everything stays in normal
-     flow. -->
+     grows, the stage sticks and the steps stack in place, each showing for an
+     equal share of the scroll. The rose and the progress bars follow the
+     scroll; the text and photo change on their own once a step begins, so the
+     page can rest anywhere. Otherwise everything stays in normal flow. -->
 <section
   id="steps"
-  class="bg-cream pinned:h-[200svh] lg:pinned:h-[260svh]"
+  class="bg-cream pinned:h-[220svh] lg:pinned:h-[260svh]"
   aria-labelledby="steps-title"
   data-steps
 >
@@ -58,13 +63,14 @@ const total = String(steps.length).padStart(2, "0");
         <div class="h-(--photo) flex-none sm:hidden" aria-hidden="true" />
         <div
           class="pointer-events-none absolute inset-x-0 top-0 h-(--photo) overflow-hidden sm:hidden"
+          data-dark-surface
           aria-hidden="true"
         >
           {steps.map(({ image }, index) => (
             <Image
-              class="absolute inset-0 h-full w-full object-cover mask-[linear-gradient(to_bottom,var(--color-ink)_45%,transparent)]"
+              class="absolute inset-0 h-full w-full object-cover opacity-0 scale-108 transition-[opacity,scale] duration-600 ease-out data-active:opacity-100 data-active:scale-100 motion-reduce:transition-none mask-[linear-gradient(to_bottom,var(--color-ink)_45%,transparent)]"
               data-step-photo
-              style={`opacity: ${index === 0 ? 1 : 0}`}
+              data-active={index === 0 ? "" : undefined}
               src={image}
               widths={[400, 800, 1200]}
               sizes="100vw"
@@ -97,29 +103,34 @@ const total = String(steps.length).padStart(2, "0");
 
         <div
           data-steps-panel
+          data-dark-surface
           class="relative flex flex-col justify-center self-stretch overflow-clip bg-ink px-6 pt-7 pb-7 text-cream max-sm:bg-transparent sm:flex-1 sm:self-center sm:py-6 sm:pl-[calc(var(--rose)/2+1.5rem)] sm:pinned:min-h-[calc(var(--rose)*0.8)] lg:p-10 lg:pl-[calc(var(--rose)/2+2.5rem)]"
         >
           <div class="grid gap-8">
             {steps.map(({ number, title, body, image }) => (
               <article
-                class="max-sm:text-center pinned:[grid-area:1/1]"
+                class="group/step max-sm:text-center pinned:[grid-area:1/1]"
                 data-step
               >
                 <div class="relative z-1 sm:w-[55%] lg:w-1/2">
-                  <p class="eyebrow text-yellow">
+                  <p class={`eyebrow text-yellow ${stepLine}`}>
                     {number} <span class="text-cream/40">/ {total}</span>
                   </p>
-                  <h3 class="mt-4 font-serif text-3xl leading-tight max-[30rem]:text-[clamp(1.5rem,7vw,2rem)] max-[30rem]:wrap-anywhere lg:text-4xl">
+                  <h3
+                    class={`mt-4 font-serif text-3xl leading-tight max-[30rem]:text-[clamp(1.5rem,7vw,2rem)] max-[30rem]:wrap-anywhere lg:text-4xl ${stepLine} [--line:1]`}
+                  >
                     {title}
                   </h3>
-                  <p class="mt-5 max-w-sm text-base leading-relaxed max-sm:mx-auto max-[30rem]:mt-4 lg:text-lg">
+                  <p
+                    class={`mt-5 max-w-sm text-base leading-relaxed max-sm:mx-auto max-[30rem]:mt-4 lg:text-lg ${stepLine} [--line:2]`}
+                  >
                     {body}
                   </p>
                 </div>
                 <!-- In the pinned side-by-side layout, the photo fades in from the panel's
                      ink and swaps with its step. -->
                 <Image
-                  class="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-2/5 object-cover mask-[linear-gradient(to_right,transparent,var(--color-ink)_70%)] sm:pinned:block lg:w-[45%]"
+                  class="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-2/5 object-cover pinned:scale-108 pinned:opacity-0 pinned:transition-[opacity,scale] pinned:duration-600 pinned:ease-out pinned:group-data-active/step:scale-100 pinned:group-data-active/step:opacity-100 mask-[linear-gradient(to_right,transparent,var(--color-ink)_70%)] sm:pinned:block lg:w-[45%]"
                   src={image}
                   widths={[400, 800, 1200]}
                   sizes="(min-width: 1024px) 500px, 40vw"
@@ -139,10 +150,12 @@ const total = String(steps.length).padStart(2, "0");
             aria-hidden="true"
           >
             {steps.map(() => (
-              <span
-                class="h-0.75 w-8 bg-cream opacity-25 data-active:bg-yellow data-active:opacity-100"
-                data-step-marker
-              />
+              <span class="h-0.75 w-8 bg-cream/25">
+                <span
+                  class="block h-full origin-left bg-yellow"
+                  data-step-marker
+                />
+              </span>
             ))}
           </div>
         </div>
@@ -201,25 +214,23 @@ const total = String(steps.length).padStart(2, "0");
 
 <script>
   // Each step turns the rose one eighth, so a point of the star lands on the
-  // panel's arrow. It only turns while the text crossfades, between 0.3 and
-  // 0.7 of the way to the next step, and holds still otherwise.
+  // panel's arrow halfway through it.
   const STEP_ANGLE = 45;
-  const TURN_START = 0.3;
-  const TURN_END = 0.7;
   const ROSE_SCALE = 1.2;
+  // How long the rose takes to catch up with the scroll, in ms. Smooths out
+  // mouse wheel notches without touching the scroll itself.
+  const FOLLOW_MS = 110;
 
   const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
-  function roseAngle(position: number) {
-    const step = Math.floor(position);
-    const t = clamp01((position - step - TURN_START) / (TURN_END - TURN_START));
-    // Smoothstep, so each turn eases in and out of its locked angle.
-    return (step + t * t * (3 - 2 * t)) * STEP_ANGLE;
+  function roseAngle(position: number, count: number) {
+    const turn = Math.min(count - 1, Math.max(0, position - 0.5));
+    const step = Math.floor(turn);
+    const t = turn - step;
+    // Never quite stops, but lingers while a point faces the arrow.
+    const eased = t * t * (3 - 2 * t);
+    return (step + t * 0.35 + eased * 0.65) * STEP_ANGLE;
   }
-
-  // Crossfade matches the rose turn window (0.3–0.7) for more scroll per step.
-  const stepOpacity = (distance: number) =>
-    clamp01((TURN_END - distance) / (TURN_END - TURN_START));
 
   document.addEventListener("astro:page-load", () => {
     const section = document.querySelector<HTMLElement>("[data-steps]");
@@ -240,7 +251,9 @@ const total = String(steps.length).padStart(2, "0");
     const controller = new AbortController();
     const { signal } = controller;
     let frame = 0;
-    let settleTimer = 0;
+    let lastTime = 0;
+    // Position the rose and bars are drawn at; it trails the scroll.
+    let shown: number | undefined;
     let pinned = false;
     let touch: {
       id: number;
@@ -260,22 +273,6 @@ const total = String(steps.length).padStart(2, "0");
     const scrollProgress = () =>
       clamp01(-section.getBoundingClientRect().top / scrollDistance());
 
-    const settleStep = () => {
-      if (!pinned || touch?.dragging) return;
-
-      const offset = -section.getBoundingClientRect().top;
-      const distance = scrollDistance();
-      // Leave the rest of the page free to scroll past the first and last steps.
-      if (offset <= 0 || offset >= distance) return;
-
-      const stepDistance = distance / (steps.length - 1);
-      const correction =
-        Math.round(offset / stepDistance) * stepDistance - offset;
-      if (Math.abs(correction) > 1) {
-        window.scrollBy({ top: correction, behavior: "smooth" });
-      }
-    };
-
     // Pins on trial and measures: if the tallest step (they all keep their
     // box while stacked) pushes the panel past the row, the screen is too
     // short and the steps go back to normal flow instead of being cut off.
@@ -289,33 +286,45 @@ const total = String(steps.length).padStart(2, "0");
       section.toggleAttribute("data-pinned", pinned);
     };
 
-    const update = () => {
+    const update = (time: number) => {
       frame = 0;
 
-      const position = pinned ? scrollProgress() * (steps.length - 1) : 0;
-      const current = Math.round(position);
-      rose.style.transform = `scale(${wideLayout.matches ? ROSE_SCALE : 1}) rotate(${reducedMotion.matches ? 0 : roseAngle(position)}deg)`;
+      const target = pinned ? scrollProgress() * steps.length : 0;
+      const elapsed = Math.min(64, time - lastTime);
+      lastTime = time;
+      shown =
+        shown === undefined || !pinned
+          ? target
+          : shown + (target - shown) * (1 - Math.exp(-elapsed / FOLLOW_MS));
+      if (Math.abs(target - shown) < 0.002) shown = target;
+
+      const position = shown;
+      const current = Math.min(steps.length - 1, Math.floor(target));
+      rose.style.transform = `scale(${wideLayout.matches ? ROSE_SCALE : 1}) rotate(${roseAngle(position, steps.length)}deg)`;
 
       steps.forEach((step, index) => {
         const active = !pinned || index === current;
-        const opacity = pinned ? stepOpacity(Math.abs(position - index)) : 1;
-        step.style.opacity = pinned ? String(opacity) : "";
-        photos[index].style.opacity = String(
-          pinned ? opacity : index === 0 ? 1 : 0,
-        );
-        // A step stays painted until it has fully faded out, but only the
-        // current one is reachable by keyboard and assistive tech.
-        step.style.visibility = opacity > 0 ? "" : "hidden";
+        step.toggleAttribute("data-active", active);
+        step.toggleAttribute("data-past", index < current);
+        // Only the current step is reachable by keyboard and assistive tech.
         step.inert = !active;
-        markers[index]?.toggleAttribute("data-active", active);
+        photos[index].toggleAttribute("data-active", index === current);
+        markers[index].style.scale = pinned
+          ? `${clamp01(position - index)} 1`
+          : "";
       });
+
+      if (shown !== target) frame = requestAnimationFrame(update);
     };
 
     const requestUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (frame) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(update);
     };
     const remeasure = () => {
       touch = null;
+      shown = undefined;
       measure();
       requestUpdate();
     };
@@ -342,7 +351,7 @@ const total = String(steps.length).padStart(2, "0");
           minScroll: Math.min(scroll, start),
           maxScroll: Math.max(scroll, start + distance),
           // A swipe across half the card advances one step, like vertical scroll.
-          scrollPerPixel: distance / (steps.length - 1) / pixelsPerStep,
+          scrollPerPixel: distance / steps.length / pixelsPerStep,
         };
       },
       { signal },
@@ -374,46 +383,12 @@ const total = String(steps.length).padStart(2, "0");
     );
     const endTouch = (event: PointerEvent) => {
       if (event.pointerId !== touch?.id) return;
-      const wasDragging = touch.dragging;
       touch = null;
-      if (wasDragging) settleStep();
     };
     row.addEventListener("pointerup", endTouch, { signal });
     row.addEventListener("pointercancel", endTouch, { signal });
 
     window.addEventListener("scroll", requestUpdate, { passive: true, signal });
-    if ("onscrollend" in document) {
-      document.addEventListener("scrollend", settleStep, { signal });
-    } else {
-      // Older browsers need a quiet period after both touch input and momentum.
-      let fingerDown = false;
-      const scheduleSettle = () => {
-        clearTimeout(settleTimer);
-        if (pinned && !fingerDown) {
-          settleTimer = window.setTimeout(settleStep, 150);
-        }
-      };
-      const trackFingers = (event: TouchEvent) => {
-        fingerDown = event.touches.length > 0;
-        scheduleSettle();
-      };
-      window.addEventListener("scroll", scheduleSettle, {
-        passive: true,
-        signal,
-      });
-      window.addEventListener("touchstart", trackFingers, {
-        passive: true,
-        signal,
-      });
-      window.addEventListener("touchend", trackFingers, {
-        passive: true,
-        signal,
-      });
-      window.addEventListener("touchcancel", trackFingers, {
-        passive: true,
-        signal,
-      });
-    }
     window.addEventListener("resize", remeasure, { signal });
     reducedMotion.addEventListener("change", remeasure, { signal });
     // Web fonts change the text's height once they load.
@@ -423,11 +398,10 @@ const total = String(steps.length).padStart(2, "0");
       () => {
         controller.abort();
         cancelAnimationFrame(frame);
-        clearTimeout(settleTimer);
       },
       { once: true, signal },
     );
     measure();
-    update();
+    update(performance.now());
   });
 </script>

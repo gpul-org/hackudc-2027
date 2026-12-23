@@ -40,7 +40,7 @@ hackOS usa una cookie de sesión propia, imprescindible para identificarte y pro
 - **Datos alimentarios:** tu consentimiento explícito. Puedes retirarlo, aunque entonces quizá no podamos adaptar el catering.
 - **Seguridad y obligaciones legales:** nuestro interés legítimo en mantener hackOS seguro y las leyes que debemos cumplir.
 - **Informarte de actividades similares:** tu consentimiento cuando la ley lo exija, o nuestro interés legítimo cuando la ley lo permita. Puedes oponerte en cualquier momento.
-- **Fotos y vídeos identificables:** Al asistir presencialmente al evento, declaras que entiendes y consientes que la organización, representantes de los patrocinadores, otras personas participantes y cualquier otra entidad participante puedan tomar fotos y vídeos en los que puedas aparecer y utilizarlos con fines promocionales, en redes sociales, comerciales o de cualquier otro tipo.
+- **Fotos y vídeos identificables:** Durante el evento hacemos fotos y vídeos en los que puedes aparecer. Al asistir, nos autorizas a usarlos en nuestra web, en redes sociales, en medios de comunicación y en otros materiales sobre HackUDC. Si prefieres no salir, díselo a la organización o a quien esté haciendo las fotos: no te fotografiaremos directamente, aunque es posible que aparezcas de fondo en alguna imagen.
 - **Trabajar con patrocinadores y colaboradores:** el contrato o la colaboración que tenemos con ellos, o nuestro interés legítimo en los contactos profesionales que requiere.
 - **Compartir tu CV o solicitud con patrocinadores para oportunidades profesionales:** solo con tu permiso específico y voluntario.
 
@@ -97,4 +97,4 @@ Podemos actualizar esta política si cambian la ley o nuestra forma de trabajar.
 
 Para cualquier consulta sobre privacidad, escribe a [hackudc@gpul.org](mailto:hackudc@gpul.org).
 
-**Última revisión:** 17 de octubre de 2026.
+**Última revisión:** 23 de diciembre de 2026.

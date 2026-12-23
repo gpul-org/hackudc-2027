@@ -206,7 +206,8 @@ const buttonBase =
 <style>
   @media (prefers-reduced-motion: no-preference) {
     .mentor-crab {
-      animation: crab-tilt 1s steps(1, end) infinite;
+      /* Stops on its own: endless motion next to text needs a pause control. */
+      animation: crab-tilt 1s steps(1, end) 4;
     }
   }
 

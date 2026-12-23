@@ -37,7 +37,11 @@ const buttonClass =
         </h2>
       </div>
     </div>
-    <div class="gallery-viewport mt-10 lg:mt-14" data-gallery-viewport>
+    <div
+      class="gallery-viewport mt-10 lg:mt-14"
+      data-gallery-viewport
+      data-dark-surface
+    >
       <div id="gallery-photos" class="gallery-track" data-gallery-track>
         {photos.map(({ image, description }, index) => (
           <figure

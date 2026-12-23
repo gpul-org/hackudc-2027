@@ -95,8 +95,9 @@ const languageOption =
   </div>
 </header>
 
+<!-- Below `sm` it scrolls away with the header, so it never covers content. -->
 <a
-  class="fixed top-5 right-22 z-40 inline-flex h-9 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-extrabold tracking-wide text-ink transition-opacity hover:opacity-70 motion-reduce:transition-none sm:right-30 sm:px-4"
+  class="absolute top-5 right-22 z-40 inline-flex h-9 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-extrabold tracking-wide text-ink transition-opacity hover:opacity-70 motion-reduce:transition-none sm:fixed sm:right-30 sm:px-4"
   href="https://os.hackudc.com"
   aria-label={t.login}
   data-login
@@ -131,60 +132,38 @@ const languageOption =
     controller = new AbortController();
     const { signal } = controller;
     const login = document.querySelector<HTMLElement>("[data-login]");
-    let frame = 0;
-    const updateLoginOutline = () => {
-      frame = 0;
+    // Sections with a dark background mark themselves with `data-dark-surface`.
+    // Shrinking the observer's root to the link's centre tells when one passes
+    // behind it, with no work on scroll.
+    let surfaceObserver: IntersectionObserver | undefined;
+    const watchSurfaces = () => {
+      surfaceObserver?.disconnect();
       if (!login) return;
       const rect = login.getBoundingClientRect();
-      const layers = document.elementsFromPoint(
-        rect.left + rect.width / 2,
-        rect.top + rect.height / 2,
+      const x = Math.round(rect.left + rect.width / 2);
+      const y = Math.round(rect.top + rect.height / 2);
+      const { clientWidth, clientHeight } = document.documentElement;
+      const behind = new Set<Element>();
+      surfaceObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(({ target, isIntersecting }) =>
+            isIntersecting ? behind.add(target) : behind.delete(target),
+          );
+          login.toggleAttribute("data-dark-background", behind.size > 0);
+        },
+        {
+          rootMargin: `${-y}px ${x + 1 - clientWidth}px ${y + 1 - clientHeight}px ${-x}px`,
+        },
       );
-      const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 1;
-      const context = canvas.getContext("2d", { willReadFrequently: true });
-      if (!context) return;
-      context.fillStyle = getComputedStyle(
-        document.documentElement,
-      ).getPropertyValue("--color-cream");
-      context.fillRect(0, 0, 1, 1);
-      for (const layer of layers.reverse()) {
-        if (layer === login || login.contains(layer)) continue;
-        context.fillStyle = getComputedStyle(layer).backgroundColor;
-        context.fillRect(0, 0, 1, 1);
-      }
-      const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-      // Photos have no background colour to sample, so check them by position.
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const overPhoto = Array.from(
-        document.querySelectorAll("[data-gallery-photo] img"),
-      ).some((photo) => {
-        const box = photo.getBoundingClientRect();
-        return (
-          centerX >= box.left &&
-          centerX <= box.right &&
-          centerY >= box.top &&
-          centerY <= box.bottom
-        );
-      });
-      login.toggleAttribute(
-        "data-dark-background",
-        overPhoto || r * 0.2126 + g * 0.7152 + b * 0.0722 < 140,
-      );
+      document
+        .querySelectorAll("[data-dark-surface]")
+        .forEach((surface) => surfaceObserver?.observe(surface));
     };
-    const scheduleOutline = () => {
-      if (!frame) frame = requestAnimationFrame(updateLoginOutline);
-    };
-    window.addEventListener("scroll", scheduleOutline, {
-      signal,
-      passive: true,
-    });
-    window.addEventListener("resize", scheduleOutline, { signal });
-    signal.addEventListener("abort", () => cancelAnimationFrame(frame), {
+    window.addEventListener("resize", watchSurfaces, { signal });
+    signal.addEventListener("abort", () => surfaceObserver?.disconnect(), {
       once: true,
     });
-    updateLoginOutline();
+    watchSurfaces();
 
     const setOpen = (open: boolean) => {
       menu.toggleAttribute("data-open", open);

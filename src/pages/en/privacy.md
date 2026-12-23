@@ -27,11 +27,11 @@ Some things are always optional and asked for separately:
 - Allergies, intolerances and other dietary needs, with your explicit consent, so we can adapt the catering.
 - Sharing your CV or application with sponsors, and receiving optional communications.
 
-Most of this comes from you, or from members of your team or organization who are authorised to act for it, or is generated as you take part or use the platform. Forms mark which fields are required. Without the data a process needs, we can't complete it.
+Most of this comes from you, or from members of your team or organization who are authorized to act for it, or is generated as you take part or use the platform. Forms mark which fields are required. Without the data a process needs, we can't complete it.
 
 ### Cookies and local storage
 
-hackOS uses its own session cookie, which is essential to log you in and protect your account. It also stores preferences in your browser, such as language, theme, navigation state and whether you have dismissed the cookie notice. We don't use any of this for behavioural advertising or to sell information about your browsing.
+hackOS uses its own session cookie, which is essential to log you in and protect your account. It also stores preferences in your browser, such as language, theme, navigation state and whether you have dismissed the cookie notice. We don't use any of this for behavioral advertising or to sell information about your browsing.
 
 ### Why we use your data
 
@@ -40,7 +40,7 @@ hackOS uses its own session cookie, which is essential to log you in and protect
 - **Dietary information:** your explicit consent. You can withdraw it, though we may then be unable to adapt the catering to you.
 - **Security and legal obligations:** our legitimate interest in keeping hackOS secure, and the laws we must comply with.
 - **Telling you about similar activities:** your consent where the law requires it, or our legitimate interest where it allows. You can object at any time.
-- **Identifiable photos and videos:** By attending the event in person, you declare that you understand and consent to the organisers, sponsor representatives, other participants and any other participating entity taking photos and videos in which you may appear and using them for promotional purposes, on social media, for commercial purposes or for any other purpose.
+- **Identifiable photos and videos:** We take photos and videos during the event, and you may appear in them. By attending, you allow us to use them on our website, on social media, in the press and in other materials about HackUDC. If you would rather not appear, tell the organizers or whoever is taking the photos: we will not photograph you directly, although you may still show up in the background of some images.
 - **Working with sponsors and collaborators:** the contract or collaboration we have with them, or our legitimate interest in the business contacts it needs.
 - **Sharing your CV or application with sponsors for career opportunities:** only with your specific, voluntary permission.
 
@@ -56,7 +56,7 @@ We only share what is necessary, and only with:
 
 - public authorities, courts and law-enforcement bodies, where the law requires it;
 - **Expo,** if you enable push notifications. We send Expo Push Service your device's push token, the notification title and text, and the technical data needed to route it within the app. Expo acts as a processor delivering the message to your device's notification service;
-- sponsors or assessors, where needed for a process you are part of, or where you have expressly authorised us to share your application or CV;
+- sponsors or assessors, where needed for a process you are part of, or where you have expressly authorized us to share your application or CV;
 - advisers and auditors, where needed to meet legal obligations;
 - providers who need access to deliver services we have contracted, bound by the necessary processing and confidentiality agreements;
 - UDC, if you ask for participation accreditation for ECTS credits, with the identity and attendance data that process needs.
@@ -69,13 +69,13 @@ Push notifications may involve processing outside the European Economic Area, by
 
 ### How long we keep it, and closing your account
 
-We keep your data while your account or relationship with GPUL is active, and afterwards only for as long as needed to deal with possible legal liabilities. Then we delete or anonymise it.
+We keep your data while your account or relationship with GPUL is active, and afterwards only for as long as needed to deal with possible legal liabilities. Then we delete or anonymize it.
 
-You can start closing your account from the account settings (“Danger zone”). The server checks whether you have been accredited at the event. If you haven't, the account is fully deleted where possible. If you have, it is irreversibly anonymised instead.
+You can start closing your account from the account settings (“Danger zone”). The server checks whether you have been accredited at the event. If you haven't, the account is fully deleted where possible. If you have, it is irreversibly anonymized instead.
 
 If you ask for this while you are recorded as inside the venue, the request is held as a pending exit. Participation services stop, and your identity and dietary data are kept only for the short time staff need to record your exit, or until the recovery deadline expires. You can cancel before then.
 
-Anonymisation then revokes your access and removes direct identifiers, credentials, tickets, wallet authentication data, files and dietary information. It creates a new random anonymous participant record, with no lookup table or other way back to you. Only two things can remain: application answers that an authorised form administrator explicitly marked for anonymous audit in the form version you used, and verified venue-presence time generated by event operations. Everything else is removed. In a very small group, combinations of anonymous data could still point to someone, so we aggregate or suppress unusual combinations when publishing statistics. Once anonymised, we can't issue named proof of participation or ECTS documentation.
+Anonymization then revokes your access and removes direct identifiers, credentials, tickets, wallet authentication data, files and dietary information. It creates a new random anonymous participant record, with no lookup table or other way back to you. Only two things can remain: application answers that an authorized form administrator explicitly marked for anonymous audit in the form version you used, and verified venue-presence time generated by event operations. Everything else is removed. In a very small group, combinations of anonymous data could still point to someone, so we aggregate or suppress unusual combinations when publishing statistics. Once anonymized, we can't issue named proof of participation or ECTS documentation.
 
 Anything we are legally required to keep is held only for the legally applicable periods. Closing your account doesn't remove those obligations.
 
@@ -91,10 +91,10 @@ If you think we are breaking the law, you can complain to us or to the [Spanish 
 
 ### Security, changes and contact
 
-We use technical and organisational measures proportionate to the risk to protect data from loss, alteration, and unauthorised access or disclosure. No system is perfect, so if you spot a security problem, please tell us quickly at [hackudc@gpul.org](mailto:hackudc@gpul.org).
+We use technical and organizational measures proportionate to the risk to protect data from loss, alteration, and unauthorized access or disclosure. No system is perfect, so if you spot a security problem, please tell us quickly at [hackudc@gpul.org](mailto:hackudc@gpul.org).
 
 We may update this policy as the law or our setup changes. The current version is always on this page, and we will announce significant changes through other channels where appropriate.
 
 For any privacy question, email [hackudc@gpul.org](mailto:hackudc@gpul.org).
 
-**Last review:** October 17, 2026.
+**Last review:** December 23, 2026.

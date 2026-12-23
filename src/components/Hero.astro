@@ -27,13 +27,11 @@ const heroButton =
   id="top"
   aria-labelledby="hero-title"
 >
-  <div
+  <button
+    type="button"
     class="hero-gull absolute top-[8%] left-0 z-50 w-28 sm:w-32 lg:top-[7%] lg:w-36 cursor-pointer"
-    aria-hidden="true"
     id="hero-gull"
-    role="button"
-    tabindex="0"
-    aria-label="Gaviota"
+    aria-label={t.gullLabel}
   >
     <Image
       class="hero-gull__frame hero-gull__wings-up"
@@ -53,7 +51,7 @@ const heroButton =
       decoding="async"
       loading="eager"
     />
-  </div>
+  </button>
 
   <div class="relative z-2 flex flex-col items-center">
     <div class="relative flex flex-col items-center">
@@ -88,14 +86,14 @@ const heroButton =
     >
       <a
         style={`background-image: url(${assetButtonSecondary})`}
-        class={`${heroButton} text-blue [animation-delay:460ms] lg:order-1`}
+        class={`${heroButton} text-ink [animation-delay:460ms] lg:order-1`}
         href={mentorsPageUrl}
       >
         {t.mentors.label}
       </a>
       <a
         style={`background-image: url(${assetButtonSecondary})`}
-        class={`${heroButton} text-blue [animation-delay:530ms] lg:order-3`}
+        class={`${heroButton} text-ink [animation-delay:530ms] lg:order-3`}
         href={sponsorPageUrl}
       >
         {t.sponsor}
@@ -104,11 +102,11 @@ const heroButton =
   </div>
 
   {/* Fills the height left below the CTAs so the hero is always one viewport tall. */}
-  <div
-    class="relative z-1 -mx-5 mt-2 min-h-40 flex-1 self-stretch"
-    aria-hidden="true"
-  >
-    <div class="absolute top-[45%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:500ms] motion-reduce:animate-none sm:top-[52%] lg:text-lg">
+  <div class="relative z-1 -mx-5 mt-2 min-h-40 flex-1 self-stretch">
+    <div
+      aria-hidden="true"
+      class="absolute top-[45%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:500ms] motion-reduce:animate-none sm:top-[52%] lg:text-lg"
+    >
       <div class="flex w-max animate-ticker motion-reduce:animate-none">
         <span class="shrink-0 whitespace-nowrap">{t.marquee.repeat(2)}</span>
         <span class="shrink-0 whitespace-nowrap" aria-hidden="true">
@@ -131,7 +129,10 @@ const heroButton =
         decoding="async"
       />
     </a>
-    <div class="absolute bottom-0 left-1/2 z-2 aspect-1123/501 h-full max-h-(--building) w-auto max-w-(--building) -translate-x-1/2 animate-hero-scene [animation-delay:100ms] motion-reduce:animate-none">
+    <div
+      aria-hidden="true"
+      class="absolute bottom-0 left-1/2 z-2 aspect-1123/501 h-full max-h-(--building) w-auto max-w-(--building) -translate-x-1/2 animate-hero-scene [animation-delay:100ms] motion-reduce:animate-none"
+    >
       <Image
         class="h-full w-full object-cover object-top"
         src={assetCompassBg}
@@ -155,8 +156,6 @@ const heroButton =
 
 <script>
   import confetti from "canvas-confetti";
-
-  const gull = document.getElementById("hero-gull");
 
   function triggerConfetti() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -187,12 +186,10 @@ const heroButton =
     })();
   }
 
-  gull?.addEventListener("click", triggerConfetti);
-  gull?.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      triggerConfetti();
-    }
+  document.addEventListener("astro:page-load", () => {
+    document
+      .getElementById("hero-gull")
+      ?.addEventListener("click", triggerConfetti);
   });
 </script>
 

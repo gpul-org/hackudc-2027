@@ -198,9 +198,13 @@ const downloadClass =
             <div>
               <h3 class="font-serif text-2xl sm:text-3xl">{logo.title}</h3>
               <p class="mt-3 max-w-2xl leading-relaxed">{logo.description}</p>
-              <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              <!-- One swipeable row per shape on phones, instead of a very long stack. -->
+              <div class="mt-6 grid gap-x-6 gap-y-8 max-sm:-mx-1 max-sm:snap-x max-sm:auto-cols-[80%] max-sm:grid-flow-col max-sm:gap-x-4 max-sm:overflow-x-auto max-sm:px-1 max-sm:pt-1 max-sm:pb-3 sm:grid-cols-2 lg:grid-cols-3">
                 {colors.map((color) => (
-                  <article class="flex min-w-0 flex-col" data-logo-picker>
+                  <article
+                    class="flex min-w-0 snap-start scroll-ms-1 flex-col"
+                    data-logo-picker
+                  >
                     <div
                       class="flex h-44 items-center justify-center border border-ink/20 p-5"
                       data-logo-preview

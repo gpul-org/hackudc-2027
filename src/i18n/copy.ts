@@ -71,6 +71,7 @@ export type Copy = {
   ogImageAlt: string;
   nav: string[];
   edition: string;
+  gullLabel: string;
   title: string;
   eventDates: string;
   signup: string;
@@ -100,8 +101,8 @@ export type Copy = {
   videoPlay: string;
   videoSound: string;
   videoPause: string;
-  projectsEyebrow: string;
   // `{count}` is the number of projects submitted to Devpost.
+  projectsEyebrow: string;
   projectsTitle: string;
   projectsIntro: string;
   projectsList: string;
@@ -124,6 +125,7 @@ export type Copy = {
   ][];
   sponsorCopyEmail: string;
   sponsorEmailCopied: string;
+  sponsorWriteEmail: string;
   sponsorDetails: string;
   sponsorDetailsSummary: string;
   sponsorDetailsCaption: string;
@@ -162,10 +164,10 @@ export const copy: Record<Locale, Copy> = {
       meta: "Comparte tu experiencia como mentor o mentora en HackUDC 2027. Descubre el rol, la disponibilidad y cómo inscribirte.",
       title: "Tu ayuda puede ser el comienzo de una gran idea.",
       intro:
-        "Sé mentor o mentora en HackUDC 2027. Ayuda a los equipos a convertir sus ideas en algo tangible.",
+        "Sé mentor o mentora en HackUDC 2027. Ayuda a los equipos a convertir sus ideas en un prototipo que funcione.",
       cta: "Inscribirme como mentor",
       context: "26–28 de febrero de 2027 · Facultade de Informática · A Coruña",
-      roleTitle: "Una brújula para el equipo.",
+      roleTitle: "Resuelves dudas y ayudas a priorizar.",
       roleBody:
         "Un mentor escucha, resuelve dudas y ayuda a decidir el siguiente paso. Acompañas al equipo; el proyecto lo construyen ellos.",
       roleNote:
@@ -185,7 +187,7 @@ export const copy: Record<Locale, Copy> = {
           "Escucha, ofrece feedback y ayuda a preparar una presentación clara.",
         ],
       ],
-      whyTitle: "Tú también te llevas algo.",
+      whyTitle: "La comida y la camiseta corren de nuestra cuenta.",
       reasons: [
         [
           "Todas las comidas, incluidas",
@@ -196,8 +198,8 @@ export const copy: Record<Locale, Copy> = {
           "También te llevas la camiseta de esta edición y el kit de bienvenida de HackUDC.",
         ],
         [
-          "Una comunidad que comparte",
-          "Conoce a otros mentores, aprende de los equipos y comparte tu experiencia dentro y fuera del proyecto.",
+          "Conoces a otros mentores",
+          "También aprendes de los equipos y compartes tu experiencia más allá del proyecto.",
         ],
       ],
       faqTitle: "Antes de apuntarte",
@@ -354,6 +356,7 @@ export const copy: Record<Locale, Copy> = {
       "HackUDC 2027 en A Coruña, Galicia. Fachada acristalada con Emilia, un langostino y un cangrejo con GPUL en su portátil; distintivo oficial de MLH 2027.",
     nav: ["HackUDC", "Participa", "Patrocinadores", "Dudas"],
     edition: "5ª EDICIÓN",
+    gullLabel: "Lanzar confeti",
     title: "Hackea el futuro desde Galicia.",
     eventDates: "26–28 de febrero de 2027",
     signup: "Lista de espera cerrada",
@@ -373,14 +376,14 @@ export const copy: Record<Locale, Copy> = {
     aboutLabel: "HACK + MARATÓN",
     aboutTitle: "¿Qué es HackUDC?",
     aboutBody: [
-      "HackUDC es una hackathon de código abierto organizada por ",
+      "HackUDC es un hackathon de código abierto organizado por ",
       ". Construye un proyecto en 36 horas a partir de un reto patrocinado o crea algo original con un equipo de hasta cuatro hackers.",
     ],
     aboutDetail:
       "No hace falta sentirse preparado: ven a aprender, probar, conocer gente y compartir algo que pueda seguir creciendo después del evento.",
     statsTitle: "HackUDC en cifras",
     stats: [
-      ["500+", "participantes"],
+      ["500", "participantes"],
       ["36h", "de hacking"],
       // Restore once the prize pool is confirmed.
       // ["X€", "en premios"],
@@ -394,12 +397,12 @@ export const copy: Record<Locale, Copy> = {
     videoPause: "Pausar",
     projectsEyebrow: "Proyectos 2026",
     projectsTitle: "{count} proyectos en 36 horas.",
-    projectsIntro: "Estos fueron los premiados, pero hubo muchos más.",
+    projectsIntro: "Aquí tienes los premiados. El resto está en Devpost.",
     projectsList: "Proyectos premiados en HackUDC 2026",
     projectsTeam: "Equipo",
     projectsCode: "Código",
     projectsAll: "Ver todos en Devpost",
-    stepsTitle: "Tu próximo proyecto empieza aquí.",
+    stepsTitle: "Del equipo a la demo en cuatro pasos.",
     steps: [
       [
         "01",
@@ -466,6 +469,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     sponsorCopyEmail: "Copiar hackudc@gpul.org",
     sponsorEmailCopied: "Correo copiado",
+    sponsorWriteEmail: "Escribir a hackudc@gpul.org",
     sponsorDetails: "Comparar todas las prestaciones",
     sponsorDetailsSummary: "Consulta el detalle de cada paquete.",
     sponsorDetailsCaption:
@@ -586,10 +590,10 @@ export const copy: Record<Locale, Copy> = {
       meta: "Share your experience as a mentor at HackUDC 2027. Find out about the role, availability and how to apply.",
       title: "Your support could spark a great idea.",
       intro:
-        "Mentor at HackUDC 2027. Help teams turn their ideas into something tangible.",
+        "Mentor at HackUDC 2027. Help teams turn their ideas into a working prototype.",
       cta: "Apply as a mentor",
-      context: "26–28 February 2027 · Faculty of Computer Science · A Coruña",
-      roleTitle: "A compass for the team.",
+      context: "February 26–28, 2027 · Faculty of Computer Science · A Coruña",
+      roleTitle: "You answer questions and help set priorities.",
       roleBody:
         "Mentors listen, answer questions and help teams choose their next step. You guide the team; they build the project.",
       roleNote:
@@ -609,19 +613,19 @@ export const copy: Record<Locale, Copy> = {
           "Listen, offer feedback and help prepare a clear presentation.",
         ],
       ],
-      whyTitle: "You get something out of it too.",
+      whyTitle: "Your meals are on us.",
       reasons: [
         [
           "All meals included",
-          "Eat alongside participants, fellow mentors and the organisers throughout the event.",
+          "Eat alongside participants, fellow mentors and the organizers throughout the event.",
         ],
         [
           "T-shirt and welcome kit",
           "You also receive this edition’s T-shirt and the HackUDC welcome kit.",
         ],
         [
-          "A community that shares",
-          "Meet fellow mentors, learn from the teams and share your experience beyond the project.",
+          "You meet fellow mentors",
+          "You also learn from the teams and share your experience beyond the project.",
         ],
       ],
       faqTitle: "Before you apply",
@@ -632,7 +636,7 @@ export const copy: Record<Locale, Copy> = {
         ],
         [
           "What is included for mentors?",
-          "We provide a T-shirt, a welcome kit and all meals during the event. You’ll eat alongside participants, mentors and organisers. Mentoring is voluntary.",
+          "We provide a T-shirt, a welcome kit and all meals during the event. You’ll eat alongside participants, mentors and organizers. Mentoring is voluntary.",
         ],
         [
           "How do I apply?",
@@ -644,7 +648,7 @@ export const copy: Record<Locale, Copy> = {
       contact: "Ask a question",
     },
     brand: {
-      logoColor: "Logo colour",
+      logoColor: "Logo color",
       previewBackground: "Preview background",
       shapeDescriptions: [
         ["horizontal", "The general-use version."],
@@ -693,16 +697,16 @@ export const copy: Record<Locale, Copy> = {
         ["Leave space", "Keep the logo clear of text, edges and other logos."],
         [
           "Keep the logo intact",
-          "Preserve its proportions and use the colours in these files. Do not crop, rotate or add shadows.",
+          "Preserve its proportions and use the colors in these files. Do not crop, rotate or add shadows.",
         ],
         [
           "Check the background",
           "Use the combinations shown. On photographs, choose an even area where the whole logo is readable.",
         ],
       ],
-      colors: "Colours",
+      colors: "Colors",
       colorIntro:
-        "Use navy for text. White and sky blue can both be background colours, but use sky blue sparingly. Red adds emphasis; yellow is for small details. Reserve black for cases where navy does not fit.",
+        "Use navy for text. White and sky blue can both be background colors, but use sky blue sparingly. Red adds emphasis; yellow is for small details. Reserve black for cases where navy does not fit.",
       colorNames: ["Navy", "Cream", "Sky blue", "Red", "Yellow", "Black"],
       type: "Typography",
       fonts: [
@@ -711,18 +715,18 @@ export const copy: Record<Locale, Copy> = {
       ],
       voice: "Writing about HackUDC",
       voiceBody:
-        "Write HackUDC with this capitalisation. Explain what people can do and how to take part. “Form a team of up to four people” says more than “enjoy a unique experience”.",
+        "Write HackUDC with this capitalization. Explain what people can do and how to take part. “Form a team of up to four people” says more than “enjoy a unique experience”.",
       access: "A brand for everyone",
       accessBody:
-        "HackUDC is an event for everyone. Its brand should be too. Make text readable, use sufficient contrast and do not rely on colour alone. Check designs on mobile and add alt text to informative images. In digital media, support keyboard navigation and respect reduced-motion preferences.",
+        "HackUDC is an event for everyone. Its brand should be too. Make text readable, use sufficient contrast and do not rely on color alone. Check designs on mobile and add alt text to informative images. In digital media, support keyboard navigation and respect reduced-motion preferences.",
       whoTitle: "Who we are",
       whoIntro:
-        "HackUDC is a hackathon organised by the GPUL community and made possible by its sponsors. It takes place in spaces provided by the Faculty of Computer Science of the Universidade da Coruña. After taking part in hackathons elsewhere and seeing what people were building, we felt Galicia needed a place like that too. There is a lot of talent here waiting for a chance to show what it can do.",
+        "HackUDC is a hackathon organized by the GPUL community and made possible by its sponsors. It takes place in spaces provided by the Faculty of Computer Science of the Universidade da Coruña. After taking part in hackathons elsewhere and seeing what people were building, we felt Galicia needed a place like that too. There is a lot of talent here waiting for a chance to show what it can do.",
       whoBody:
         "We want HackUDC to help people learn, build their first projects and find a path into a career. GPUL is a free and open-source software association, and we believe progress is better made in community. That is why projects are published as free software: to share what we learn and let others continue the work. What starts here can lead to a community, a first job or something of your own, from Galicia.",
-      alternativeTitle: "Colour variations",
+      alternativeTitle: "Color variations",
       alternativeIntro:
-        "Lighter shades can be used for backgrounds; adjusted navy and red tones can be used in interfaces. Keep the original colours in logos.",
+        "Lighter shades can be used for backgrounds; adjusted navy and red tones can be used in interfaces. Keep the original colors in logos.",
       alternatives: [
         ["Sky blue · 35%", "For controls and selected areas."],
         ["Sky blue · 15%", "For secondary backgrounds."],
@@ -736,7 +740,7 @@ export const copy: Record<Locale, Copy> = {
       ],
       mixTitle: "How to mix them",
       mixBody:
-        "Mix the two colours in the proportions shown, or use the HEX code at 100% opacity. Adjust the ratio for other shades and check contrast. Keep logo colours unchanged.",
+        "Mix the two colors in the proportions shown, or use the HEX code at 100% opacity. Adjust the ratio for other shades and check contrast. Keep logo colors unchanged.",
       mixCss: "CSS example",
       recipes: [
         ["Sky blue", "35% sky blue + 65% cream"],
@@ -749,7 +753,7 @@ export const copy: Record<Locale, Copy> = {
     },
     legalContents: "On this page",
     homeDescription:
-      "HackUDC: a free-software hackathon in A Coruña. Organized by GPUL and made possible by its sponsors. 36 hours of building. 26–28 February 2027. Registration and the waitlist are closed.",
+      "HackUDC: a free-software hackathon in A Coruña. Organized by GPUL and made possible by its sponsors. 36 hours of building. February 26–28, 2027. Registration and the waitlist are closed.",
     primaryPhotoAlt:
       "Group photo of HackUDC 2026 participants and organizers in the FIC auditorium.",
     organizationIntro:
@@ -768,8 +772,9 @@ export const copy: Record<Locale, Copy> = {
       "HackUDC 2027 in A Coruña, Galicia. Glass-fronted gallery with Emilia, a shrimp and a crab with GPUL on its laptop; official MLH 2027 badge.",
     nav: ["HackUDC", "Take part", "Sponsors", "Questions"],
     edition: "5TH EDITION",
+    gullLabel: "Launch confetti",
     title: "Hack the future from Galicia.",
-    eventDates: "26–28 February 2027",
+    eventDates: "February 26–28, 2027",
     signup: "Waitlist closed",
     login: "Log in to hackOS",
     signupShort: "Waitlist closed",
@@ -779,7 +784,7 @@ export const copy: Record<Locale, Copy> = {
     seagullAlert: {
       eyebrow: "Emilia V16",
       title: "Spots are running out.",
-      body: "The beacon is on. If you want to be there from 26 to 28 February, secure your spot now. Remember to put some love into your application ;)",
+      body: "The beacon is on. If you want to be there from February 26 to 28, secure your spot now. Remember to put some love into your application ;)",
       cta: "Register now",
       dismiss: "Risk it",
       imageAlt: "Seagull with a flashing orange beacon on its head",
@@ -794,7 +799,7 @@ export const copy: Record<Locale, Copy> = {
       "You do not need to feel ready. Come to learn, try, meet people and share something that can keep growing after the event.",
     statsTitle: "HackUDC by the numbers",
     stats: [
-      ["500+", "participants"],
+      ["500", "participants"],
       ["36h", "of hacking"],
       // Restore once the prize pool is confirmed.
       // ["X€", "in prizes"],
@@ -808,12 +813,12 @@ export const copy: Record<Locale, Copy> = {
     videoPause: "Pause",
     projectsEyebrow: "2026 projects",
     projectsTitle: "{count} projects in 36 hours.",
-    projectsIntro: "These were the winners, but there were many more.",
+    projectsIntro: "Here are the winners. The rest are on Devpost.",
     projectsList: "Winning projects at HackUDC 2026",
     projectsTeam: "Team",
     projectsCode: "Code",
     projectsAll: "See all on Devpost",
-    stepsTitle: "Your next project starts here.",
+    stepsTitle: "From team to demo in four steps.",
     steps: [
       [
         "01",
@@ -858,7 +863,7 @@ export const copy: Record<Locale, Copy> = {
         "</root>",
         [
           "From 6 tickets",
-          "Large stand",
+          "Large booth",
           "2 h of talks",
           "Propose a challenge",
         ],
@@ -867,7 +872,7 @@ export const copy: Record<Locale, Copy> = {
         "</admin>",
         [
           "From 4 tickets",
-          "Standard stand",
+          "Standard booth",
           "1 h talk",
           "Option to propose a challenge",
         ],
@@ -880,6 +885,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     sponsorCopyEmail: "Copy hackudc@gpul.org",
     sponsorEmailCopied: "Email copied",
+    sponsorWriteEmail: "Email hackudc@gpul.org",
     sponsorDetails: "Compare every benefit",
     sponsorDetailsSummary: "See the detail for each package.",
     sponsorDetailsCaption: "Benefits included in each sponsorship package",
@@ -890,7 +896,7 @@ export const copy: Record<Locale, Copy> = {
     faq: [
       [
         "When does HackUDC take place?",
-        "HackUDC 2027 takes place on 26–28 February 2027.",
+        "HackUDC 2027 takes place February 26–28, 2027.",
       ],
       [
         "Where does it take place and where can I rest?",
@@ -902,7 +908,7 @@ export const copy: Record<Locale, Copy> = {
       ],
       [
         "What can I create and what should I bring?",
-        "You can create any technology-related project, as long as you publish it under a free licence. Bring a valid government-issued ID, your laptop and charger, comfortable clothes and any hardware you want to use.",
+        "You can create any technology-related project, as long as you publish it under a free license. Bring a valid government-issued ID, your laptop and charger, comfortable clothes and any hardware you want to use.",
       ],
       ["Can I still sign up?", "Registration and the waitlist are closed."],
       [
@@ -911,7 +917,7 @@ export const copy: Record<Locale, Copy> = {
       ],
       [
         "How do teams work?",
-        "You do not need to arrive with a team: we will organise an activity to help you meet people and form one. Teams can have up to four people, and you can change teams during the event.",
+        "You do not need to arrive with a team: we will organize an activity to help you meet people and form one. Teams can have up to four people, and you can change teams during the event.",
       ],
       [
         "Can I take part as a mentor?",
@@ -919,7 +925,7 @@ export const copy: Record<Locale, Copy> = {
       ],
       [
         "About ECTS credits",
-        "We will monitor attendance during the event. Afterwards, any participant who has submitted a project to GPUL and spent the minimum time at the faculty can download their participation certificate with verified attendance hours, without them, or with the list of activities they took part in. Each participant chooses the document that best helps them obtain recognition, which each university decides.\n\nIf you are an undergraduate student at **UDC**, under the [current regulations]({creditsPolicyUrl}) you can earn up to 1.5 ECTS credits for this edition, with a maximum of 3 ECTS accumulated: according to the criterion communicated to the organizers by the Vice-Rectorate, different editions count as the same activity. We will provide the Vice-Rectorate responsible for student affairs with the list of UDC participants and their attendance; credits are then added to your academic record through your faculty, following the UDC procedure.\n\nIf you are enrolled in the Computer Engineering or Artificial Intelligence degree at **USC**, your participation can be recognised with up to 2 ECTS through the [Aula Profesional]({uscAulaProfesionalUrl}). If you study at another university, its rules may allow different credit recognition or other benefits: submit your certificate there.",
+        "We will monitor attendance during the event. Afterward, any participant who has submitted a project to GPUL and spent the minimum time at the faculty can download their participation certificate with verified attendance hours, without them, or with the list of activities they took part in. Each participant chooses the document that best helps them obtain recognition, which each university decides.\n\nIf you are an undergraduate student at **UDC**, under the [current regulations]({creditsPolicyUrl}) you can earn up to 1.5 ECTS credits for this edition, with a maximum of 3 ECTS accumulated: according to the criterion communicated to the organizers by the Vice-Rectorate, different editions count as the same activity. We will provide the Vice-Rectorate responsible for student affairs with the list of UDC participants and their attendance; credits are then added to your academic record through your faculty, following the UDC procedure.\n\nIf you are enrolled in the Computer Engineering or Artificial Intelligence degree at **USC**, your participation can be recognized with up to 2 ECTS through the [Aula Profesional]({uscAulaProfesionalUrl}). If you study at another university, its rules may allow different credit recognition or other benefits: submit your certificate there.",
       ],
       [
         "What if I have other questions?",
@@ -996,11 +1002,11 @@ export const copy: Record<Locale, Copy> = {
       meta: "Comparte a túa experiencia como mentor ou mentora en HackUDC 2027. Descubre o rol, a dispoñibilidade e como inscribirte.",
       title: "A túa axuda pode ser o comezo dunha gran idea.",
       intro:
-        "Sé mentor ou mentora en HackUDC 2027. Axuda os equipos a converter as súas ideas en algo tanxible.",
+        "Sé mentor ou mentora en HackUDC 2027. Axuda os equipos a converter as súas ideas nun prototipo que funcione.",
       cta: "Inscribirme como mentor",
       context:
         "26–28 de febreiro de 2027 · Facultade de Informática · A Coruña",
-      roleTitle: "Un compás para o equipo.",
+      roleTitle: "Resolves dúbidas e axudas a priorizar.",
       roleBody:
         "Un mentor escoita, resolve dúbidas e axuda a decidir o seguinte paso. Acompañas o equipo; o proxecto constrúeno eles.",
       roleNote:
@@ -1020,7 +1026,7 @@ export const copy: Record<Locale, Copy> = {
           "Escoita, ofrece feedback e axuda a preparar unha presentación clara.",
         ],
       ],
-      whyTitle: "Ti tamén levas algo.",
+      whyTitle: "A comida e a camiseta corren pola nosa conta.",
       reasons: [
         [
           "Todas as comidas, incluídas",
@@ -1031,8 +1037,8 @@ export const copy: Record<Locale, Copy> = {
           "Tamén levas a camiseta desta edición e o kit de benvida de HackUDC.",
         ],
         [
-          "Unha comunidade que comparte",
-          "Coñece outros mentores, aprende dos equipos e comparte a túa experiencia dentro e fóra do proxecto.",
+          "Coñeces outros mentores",
+          "Tamén aprendes dos equipos e compartes a túa experiencia máis alá do proxecto.",
         ],
       ],
       faqTitle: "Antes de apuntarte",
@@ -1189,6 +1195,7 @@ export const copy: Record<Locale, Copy> = {
       "HackUDC 2027 na Coruña, Galicia. Fachada acristalada con Emilia, un lagostino e un cangrexo con GPUL no portátil; distintivo oficial de MLH 2027.",
     nav: ["HackUDC", "Participa", "Patrocinadores", "Dúbidas"],
     edition: "5ª EDICIÓN",
+    gullLabel: "Lanzar confeti",
     title: "Hackea o futuro desde Galicia.",
     eventDates: "26–28 de febreiro de 2027",
     signup: "Lista de agarda pechada",
@@ -1208,14 +1215,14 @@ export const copy: Record<Locale, Copy> = {
     aboutLabel: "HACK + MARATÓN",
     aboutTitle: "Que é HackUDC?",
     aboutBody: [
-      "HackUDC é unha hackathon de código aberto organizada por ",
+      "HackUDC é un hackathon de código aberto organizado por ",
       ". Constrúe un proxecto en 36 horas a partir dun reto patrocinado ou crea algo orixinal cun equipo de ata catro hackers.",
     ],
     aboutDetail:
       "Non tes que sentirte preparado. Ven aprender, probar, coñecer xente e compartir algo que poida seguir medrando despois do evento.",
     statsTitle: "HackUDC en cifras",
     stats: [
-      ["500+", "participantes"],
+      ["500", "participantes"],
       ["36h", "de hacking"],
       // Restore once the prize pool is confirmed.
       // ["X€", "en premios"],
@@ -1229,12 +1236,12 @@ export const copy: Record<Locale, Copy> = {
     videoPause: "Pausar",
     projectsEyebrow: "Proxectos 2026",
     projectsTitle: "{count} proxectos en 36 horas.",
-    projectsIntro: "Estes foron os premiados, mais houbo moitos máis.",
+    projectsIntro: "Aquí tes os premiados. O resto está en Devpost.",
     projectsList: "Proxectos premiados en HackUDC 2026",
     projectsTeam: "Equipo",
     projectsCode: "Código",
     projectsAll: "Ver todos en Devpost",
-    stepsTitle: "O teu próximo proxecto comeza aquí.",
+    stepsTitle: "Do equipo á demo en catro pasos.",
     steps: [
       [
         "01",
@@ -1301,6 +1308,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     sponsorCopyEmail: "Copiar hackudc@gpul.org",
     sponsorEmailCopied: "Correo copiado",
+    sponsorWriteEmail: "Escribir a hackudc@gpul.org",
     sponsorDetails: "Comparar todas as prestacións",
     sponsorDetailsSummary: "Consulta o detalle de cada paquete.",
     sponsorDetailsCaption:

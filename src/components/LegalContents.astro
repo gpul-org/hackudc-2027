@@ -104,14 +104,27 @@ const linkClass =
       "[data-legal-contents-scroll]",
     );
     let currentId: string | undefined;
+    // Section picked from the contents or the URL. It stays marked until the
+    // reader scrolls, since short closing sections never reach the top.
+    let chosenId: string | undefined;
 
     const update = () => {
       frame = 0;
+      // The reading line sits near the top and slides down over the last half
+      // screen, so every closing section gets its turn.
+      const range = window.innerHeight / 2;
+      const remaining =
+        document.documentElement.scrollHeight -
+        window.innerHeight -
+        window.scrollY;
+      const slide = Math.min(1, Math.max(0, 1 - remaining / range));
+      const line = 96 + slide * (window.innerHeight - 96);
       let current = headings[0];
       for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > 96) break;
+        if (heading.getBoundingClientRect().top > line) break;
         current = heading;
       }
+      current = headings.find(({ id }) => id === chosenId) ?? current;
       if (!current || current.id === currentId) return;
       currentId = current.id;
       links.forEach((link) => {
@@ -154,7 +167,9 @@ const linkClass =
           event.altKey
         )
           return;
-        const target = document.getElementById(link.dataset.legalSection ?? "");
+        chosenId = link.dataset.legalSection;
+        requestUpdate();
+        const target = document.getElementById(chosenId ?? "");
         if (mobile) mobile.open = false;
         if (target) {
           target.tabIndex = -1;
@@ -166,7 +181,31 @@ const linkClass =
 
     window.addEventListener("scroll", requestUpdate, { passive: true, signal });
     window.addEventListener("resize", requestUpdate, { signal });
-    window.addEventListener("hashchange", requestUpdate, { signal });
+    const chooseFromUrl = () => {
+      chosenId = decodeURIComponent(window.location.hash.slice(1)) || undefined;
+      requestUpdate();
+    };
+    window.addEventListener("hashchange", chooseFromUrl, { signal });
+    const release = () => {
+      chosenId = undefined;
+    };
+    window.addEventListener("wheel", release, { passive: true, signal });
+    window.addEventListener("touchmove", release, { passive: true, signal });
+    window.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (!contents.contains(event.target as Node)) release();
+      },
+      { signal },
+    );
+    window.addEventListener(
+      "keydown",
+      ({ key }) => {
+        if (/^(Arrow|Page|Home$|End$| $)/.test(key)) release();
+      },
+      { signal },
+    );
+    chooseFromUrl();
     update();
   });
 </script>

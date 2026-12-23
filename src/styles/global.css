@@ -109,6 +109,9 @@
 /* Paired with `data-reveal`, which the scroll observer in HomePage toggles. */
 @utility reveal {
   @apply translate-y-6 opacity-0 transition duration-700 ease-out data-visible:translate-y-0 data-visible:opacity-100;
+  @media (scripting: none) {
+    @apply translate-y-0 opacity-100;
+  }
 }
 
 @utility eyebrow {

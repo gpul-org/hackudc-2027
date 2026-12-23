@@ -46,6 +46,7 @@ const socials = [
   class="relative overflow-x-clip bg-ink px-[clamp(1.25rem,6vw,7rem)] pt-8 pb-5 text-cream"
   id="footer"
   data-site-footer
+  data-dark-surface
 >
   <EmiliaEasterEgg locale={locale} />
   <div class="flex flex-col items-start gap-8 border-b border-cream/30 pb-8 sm:flex-row sm:items-center sm:justify-between">
@@ -77,11 +78,11 @@ const socials = [
         GPUL
       </a>
     </span>
-    <ul class="flex gap-5">
+    <ul class="flex gap-4">
       {socials.map(({ label, href, icon: Icon }) => (
         <li>
           <a
-            class="block text-cream transition-colors hover:text-blue"
+            class="block p-0.5 text-cream transition-colors hover:text-blue"
             href={href}
             aria-label={label}
             title={label}
@@ -94,7 +95,7 @@ const socials = [
       ))}
     </ul>
     <a
-      class="small-link inline-flex items-center gap-1 text-cream sm:justify-self-end"
+      class="small-link inline-flex min-h-6 items-center gap-1 text-cream sm:justify-self-end"
       href="#top"
     >
       <ArrowUp class="size-3.5" aria-hidden="true" />
@@ -102,11 +103,14 @@ const socials = [
     </a>
   </div>
   <nav
-    class="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-cream/20 pt-4 text-xs"
+    class="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-cream/20 pt-4 text-xs"
     aria-label="Legal"
   >
     {legalLinks.map(({ label, href }) => (
-      <a class="small-link text-cream/80" href={href}>
+      <a
+        class="small-link inline-flex min-h-6 items-center text-cream/80"
+        href={href}
+      >
         {label}
       </a>
     ))}

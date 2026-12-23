@@ -66,7 +66,7 @@ Podemos modificar ou cancelar o evento por motivos xustificados e avisaremos as 
 
 ### Fotos e gravacións
 
-Ao asistir presencialmente ao evento, declaras que entendes e consentes que a organización, representantes dos patrocinadores, outras persoas participantes e calquera outra entidade participante poidan facer fotos e vídeos nos que poidas aparecer e utilizalos con fins promocionais, en redes sociais, comerciais ou de calquera outro tipo. Consulta a [política de privacidade]({privacyUrl}).
+Durante o evento facemos fotos e vídeos nos que podes aparecer. Ao asistir, autorízasnos a usalos na nosa web, en redes sociais, en medios de comunicación e noutros materiais sobre HackUDC. Se prefires non saír, dillo á organización ou a quen estea facendo as fotos: non te fotografaremos directamente, aínda que é posible que aparezas de fondo nalgunha imaxe. Consulta a [política de privacidade]({privacyUrl}).
 
 ### Código de conduta
 
@@ -133,4 +133,4 @@ Estes termos réxense pola lexislación española. As controversias someteranse 
 
 Dúbidas sobre estes termos? Escribe a [hackudc@gpul.org](mailto:hackudc@gpul.org).
 
-**Última revisión:** 17 de outubro de 2026.
+**Última revisión:** 23 de decembro de 2026.
