@@ -121,7 +121,11 @@ export type Copy = {
   sponsorPackageSummaries: [string, string][];
   sponsorPackageHighlights: [
     string,
-    [string, string, string] | [string, string, string, string],
+    (
+      | [string, string]
+      | [string, string, string]
+      | [string, string, string, string]
+    ),
   ][];
   sponsorCopyEmail: string;
   sponsorEmailCopied: string;
@@ -161,65 +165,65 @@ export const copy: Record<Locale, Copy> = {
     socialImage: { location: "A Coruña · Galicia" },
     mentors: {
       label: "Mentores",
-      meta: "Comparte tu experiencia como mentor o mentora en HackUDC 2027. Descubre el rol, la disponibilidad y cómo inscribirte.",
-      title: "Tu ayuda puede ser el comienzo de una gran idea.",
+      meta: "Ayuda a los equipos de HackUDC 2027 como mentor o mentora, del 26 al 28 de febrero en A Coruña. Horario flexible y comidas incluidas.",
+      title: "Ayuda a 500 hackers a sacar adelante su proyecto.",
       intro:
-        "Sé mentor o mentora en HackUDC 2027. Ayuda a los equipos a convertir sus ideas en un prototipo que funcione.",
+        "Buscamos mentores y mentoras que echen una mano a los equipos cuando se atasquen. El horario es flexible: tú nos dices cuándo puedes venir.",
       cta: "Inscribirme como mentor",
-      context: "26–28 de febrero de 2027 · Facultade de Informática · A Coruña",
+      context: "26–28 de febrero de 2027 · Facultad de Informática · A Coruña",
       roleTitle: "Resuelves dudas y ayudas a priorizar.",
       roleBody:
-        "Un mentor escucha, resuelve dudas y ayuda a decidir el siguiente paso. Acompañas al equipo; el proyecto lo construyen ellos.",
+        "El proyecto lo hace el equipo. Tú le ayudas a entender qué falla y a decidir por dónde seguir.",
       roleNote:
-        "No necesitas saberlo todo. Aporta tu experiencia en desarrollo, diseño, datos, hardware o producto.",
+        "No hace falta que sepas de todo. Nos sirve que controles un tema, ya sea desarrollo, diseño, datos, hardware o producto.",
       photoAlt: "Participantes de HackUDC conversando durante el evento",
       tasks: [
         [
-          "Desbloquear",
-          "Ayuda con un error, una API o una herramienta. Explica el camino para que el equipo pueda seguir.",
+          "Buscáis el fallo juntos",
+          "Puede estar en el código, en una API o en una herramienta. Explicas cómo se arregla para que el equipo pueda seguir por su cuenta.",
         ],
         [
-          "Dar foco",
-          "Ayuda a elegir qué construir primero y qué dejar fuera del prototipo.",
+          "Recortáis la idea para que dé tiempo",
+          "En 36 horas no cabe todo. Ayudas a elegir qué se construye primero y qué se queda fuera.",
         ],
         [
-          "Acompañar",
-          "Escucha, ofrece feedback y ayuda a preparar una presentación clara.",
+          "Preparáis la presentación",
+          "Escuchas cómo cuentan el proyecto y les dices qué no se entiende.",
         ],
       ],
       whyTitle: "La comida y la camiseta corren de nuestra cuenta.",
       reasons: [
         [
-          "Todas las comidas, incluidas",
-          "Comes con los participantes, los demás mentores y la organización durante todo el evento.",
+          "Todas las comidas del evento",
+          "Comes con los participantes, el resto de mentores y la organización.",
         ],
         [
           "Camiseta y kit de bienvenida",
-          "También te llevas la camiseta de esta edición y el kit de bienvenida de HackUDC.",
+          "La camiseta es la de la edición de 2027.",
         ],
         [
-          "Conoces a otros mentores",
-          "También aprendes de los equipos y compartes tu experiencia más allá del proyecto.",
+          "Unas 600 personas en la facultad",
+          "Además de los equipos, vas a conocer a otros mentores, a patrocinadores y a la organización.",
         ],
       ],
-      faqTitle: "Antes de apuntarte",
+      faqTitle: "Dudas sobre horario e inscripción",
       faq: [
         [
           "¿Cuánto tiempo tengo que dedicar?",
-          "La disponibilidad es flexible. Cuéntanos cuándo puedes venir y lo coordinamos contigo.",
+          "El que puedas. Nos dices en qué ratos vienes y lo organizamos contigo.",
         ],
         [
-          "¿Qué incluye participar como mentor?",
-          "Incluimos la camiseta, el kit de bienvenida y todas las comidas durante el evento. Comerás con participantes, mentores y organización. La colaboración como mentor es voluntaria.",
+          "¿Está pagado?",
+          "No, la colaboración es voluntaria. Nosotros ponemos todas las comidas, la camiseta y el kit de bienvenida.",
         ],
         [
           "¿Cómo me apunto?",
-          "Crea tu cuenta o inicia sesión en hackOS y completa la solicitud de mentores.",
+          "Crea una cuenta en hackOS, o entra con la tuya, y rellena la solicitud de mentores.",
         ],
       ],
-      contactTitle: "¿Te vienes como mentor?",
-      contactBody: "Cuéntanos qué sabes y cuándo puedes venir.",
-      contact: "Resolver una duda",
+      contactTitle: "Apúntate como mentor o mentora",
+      contactBody: "Cuéntanos de qué sabes y cuándo puedes venir.",
+      contact: "Tengo una duda",
     },
     brand: {
       logoColor: "Color del logo",
@@ -437,46 +441,54 @@ export const copy: Record<Locale, Copy> = {
       ["user", "</user>"],
     ],
     sponsorPackageSummaries: [
-      ["</root>", "La máxima presencia de marca y participación en el evento."],
-      ["</admin>", "Una presencia destacada para conectar con la comunidad."],
-      ["</user>", "Visibilidad y acceso a la experiencia HackUDC."],
-      ["</collab>", "Colaboración en especie para hacer posible el evento."],
+      ["</root>", "Tu logo va junto al de HackUDC siempre que sea posible."],
+      [
+        "</admin>",
+        "Incluye acceso a los CV de quienes den permiso y logo en la señalética.",
+      ],
+      ["</user>", "Incluye mención en redes y tu merchandising en las bolsas."],
+      ["</collab>", "Aportas productos o servicios en lugar de dinero."],
     ],
     sponsorPackageHighlights: [
       [
         "</root>",
         [
-          "Desde 6 entradas",
+          "Unas 6 entradas",
           "Stand grande",
-          "2 h de charlas",
-          "Proponer un reto",
+          "2 charlas o talleres de 1 h",
+          "Más de un reto",
         ],
       ],
       [
         "</admin>",
         [
-          "Desde 4 entradas",
-          "Stand regular",
-          "1 h de charla",
-          "Posibilidad de proponer reto",
+          "Unas 4 entradas",
+          "Stand mediano",
+          "Charla o taller de 1 h",
+          "Un reto",
         ],
       ],
-      ["</user>", ["Desde 2 entradas", "Logo regular", "30 min de charla"]],
       [
-        "</collab>",
-        ["Logo en la web", "Mención en redes", "Aportación en especie"],
+        "</user>",
+        [
+          "Unas 2 entradas",
+          "Logo mediano en la web",
+          "Charla o taller de 30 min",
+        ],
       ],
+      ["</collab>", ["Logo pequeño en la web", "Mención en redes"]],
     ],
     sponsorCopyEmail: "Copiar hackudc@gpul.org",
     sponsorEmailCopied: "Correo copiado",
     sponsorWriteEmail: "Escribir a hackudc@gpul.org",
-    sponsorDetails: "Comparar todas las prestaciones",
-    sponsorDetailsSummary: "Consulta el detalle de cada paquete.",
+    sponsorDetails: "Comparar los cuatro paquetes",
+    sponsorDetailsSummary:
+      "Tabla con entradas, stands, retos, logos y charlas.",
     sponsorDetailsCaption:
       "Prestaciones incluidas en cada paquete de patrocinio",
-    sponsorContactTitle: "¿Te interesa patrocinar?",
+    sponsorContactTitle: "Escríbenos para patrocinar",
     sponsorContactBody:
-      "Escríbenos si quieres patrocinar HackUDC o preparar una colaboración a medida.",
+      "Si no te encaja ninguno de los paquetes, preparamos una colaboración a medida.",
     faqTitle: "Sabemos que tienes dudas.",
     faq: [
       [
@@ -587,65 +599,62 @@ export const copy: Record<Locale, Copy> = {
     socialImage: { location: "A Coruña · Galicia" },
     mentors: {
       label: "Mentors",
-      meta: "Share your experience as a mentor at HackUDC 2027. Find out about the role, availability and how to apply.",
-      title: "Your support could spark a great idea.",
+      meta: "Help the teams at HackUDC 2027 as a mentor, February 26–28 in A Coruña. Flexible hours and all meals included.",
+      title: "Help 500 hackers get their projects working.",
       intro:
-        "Mentor at HackUDC 2027. Help teams turn their ideas into a working prototype.",
+        "We’re looking for mentors to lend teams a hand when they get stuck. Hours are flexible: you tell us when you can come.",
       cta: "Apply as a mentor",
       context: "February 26–28, 2027 · Faculty of Computer Science · A Coruña",
       roleTitle: "You answer questions and help set priorities.",
       roleBody:
-        "Mentors listen, answer questions and help teams choose their next step. You guide the team; they build the project.",
+        "The team builds the project. You help them work out what’s wrong and decide where to go next.",
       roleNote:
-        "You don’t need to know everything. Bring your experience in development, design, data, hardware or product.",
+        "You don’t need to know everything. Being good at one thing is enough, whether that’s development, design, data, hardware or product.",
       photoAlt: "HackUDC participants talking during the event",
       tasks: [
         [
-          "Unblock",
-          "Help with an error, an API or a tool. Explain the approach so the team can keep going.",
+          "You track down the bug together",
+          "It could be in the code, an API or a tool. You explain the fix so the team can carry on without you.",
         ],
         [
-          "Focus",
-          "Help decide what to build first and what to leave out of the prototype.",
+          "You trim the idea to fit the time",
+          "Not everything fits in 36 hours. You help choose what gets built first and what gets left out.",
         ],
         [
-          "Support",
-          "Listen, offer feedback and help prepare a clear presentation.",
+          "You help prepare the presentation",
+          "You listen to how they explain the project and point out what isn’t clear.",
         ],
       ],
       whyTitle: "Your meals are on us.",
       reasons: [
         [
-          "All meals included",
-          "Eat alongside participants, fellow mentors and the organizers throughout the event.",
+          "Every meal during the event",
+          "You eat with the participants, the other mentors and the organizers.",
         ],
+        ["T-shirt and welcome kit", "The T-shirt is the 2027 edition’s."],
         [
-          "T-shirt and welcome kit",
-          "You also receive this edition’s T-shirt and the HackUDC welcome kit.",
-        ],
-        [
-          "You meet fellow mentors",
-          "You also learn from the teams and share your experience beyond the project.",
+          "About 600 people in the building",
+          "Besides the teams, you’ll meet other mentors, sponsors and the organizers.",
         ],
       ],
-      faqTitle: "Before you apply",
+      faqTitle: "Questions about hours and applying",
       faq: [
         [
           "How much time do I need?",
-          "Availability is flexible. Tell us when you can come and we’ll coordinate with you.",
+          "As much as you can spare. Tell us when you can come and we’ll work it out with you.",
         ],
         [
-          "What is included for mentors?",
-          "We provide a T-shirt, a welcome kit and all meals during the event. You’ll eat alongside participants, mentors and organizers. Mentoring is voluntary.",
+          "Is it paid?",
+          "No, mentoring is voluntary. We cover all meals, the T-shirt and the welcome kit.",
         ],
         [
           "How do I apply?",
-          "Create an account or sign in to hackOS and complete the mentor application.",
+          "Create a hackOS account, or sign in to yours, and fill in the mentor application.",
         ],
       ],
-      contactTitle: "Joining us as a mentor?",
-      contactBody: "Tell us what you know and when you can come.",
-      contact: "Ask a question",
+      contactTitle: "Apply to be a mentor",
+      contactBody: "Tell us what you know about and when you can come.",
+      contact: "I have a question",
     },
     brand: {
       logoColor: "Logo color",
@@ -853,45 +862,53 @@ export const copy: Record<Locale, Copy> = {
       ["user", "</user>"],
     ],
     sponsorPackageSummaries: [
-      ["</root>", "Maximum brand presence and participation at the event."],
-      ["</admin>", "A prominent presence for connecting with the community."],
-      ["</user>", "Visibility and access to the HackUDC experience."],
-      ["</collab>", "In-kind collaboration to help make the event happen."],
+      ["</root>", "Your logo appears next to HackUDC’s whenever possible."],
+      [
+        "</admin>",
+        "Includes CVs from hackers who agree to share them, and your logo on event signage.",
+      ],
+      ["</user>", "Includes a social media mention and your swag in the bags."],
+      ["</collab>", "You contribute products or services instead of money."],
     ],
     sponsorPackageHighlights: [
       [
         "</root>",
         [
-          "From 6 tickets",
+          "About 6 tickets",
           "Large booth",
-          "2 h of talks",
-          "Propose a challenge",
+          "Two 1 h talks or workshops",
+          "More than one challenge",
         ],
       ],
       [
         "</admin>",
         [
-          "From 4 tickets",
-          "Standard booth",
-          "1 h talk",
-          "Option to propose a challenge",
+          "About 4 tickets",
+          "Medium booth",
+          "1 h talk or workshop",
+          "One challenge",
         ],
       ],
-      ["</user>", ["From 2 tickets", "Standard logo", "30 min talk"]],
       [
-        "</collab>",
-        ["Website logo", "Social media mention", "In-kind contribution"],
+        "</user>",
+        [
+          "About 2 tickets",
+          "Medium logo on the website",
+          "30 min talk or workshop",
+        ],
       ],
+      ["</collab>", ["Small logo on the website", "Social media mention"]],
     ],
     sponsorCopyEmail: "Copy hackudc@gpul.org",
     sponsorEmailCopied: "Email copied",
     sponsorWriteEmail: "Email hackudc@gpul.org",
-    sponsorDetails: "Compare every benefit",
-    sponsorDetailsSummary: "See the detail for each package.",
+    sponsorDetails: "Compare the four packages",
+    sponsorDetailsSummary:
+      "Table of tickets, booths, challenges, logos and talks.",
     sponsorDetailsCaption: "Benefits included in each sponsorship package",
-    sponsorContactTitle: "Interested in sponsoring?",
+    sponsorContactTitle: "Email us to become a sponsor",
     sponsorContactBody:
-      "Get in touch to sponsor HackUDC or put together a partnership that fits your needs.",
+      "If none of the packages fits, we can put together a custom one.",
     faqTitle: "We know you have questions.",
     faq: [
       [
@@ -999,66 +1016,63 @@ export const copy: Record<Locale, Copy> = {
     socialImage: { location: "A Coruña · Galicia" },
     mentors: {
       label: "Mentores",
-      meta: "Comparte a túa experiencia como mentor ou mentora en HackUDC 2027. Descubre o rol, a dispoñibilidade e como inscribirte.",
-      title: "A túa axuda pode ser o comezo dunha gran idea.",
+      meta: "Axuda os equipos de HackUDC 2027 como mentor ou mentora, do 26 ao 28 de febreiro na Coruña. Horario flexible e comidas incluídas.",
+      title: "Axuda 500 hackers a sacar adiante o seu proxecto.",
       intro:
-        "Sé mentor ou mentora en HackUDC 2027. Axuda os equipos a converter as súas ideas nun prototipo que funcione.",
+        "Buscamos mentores e mentoras que lles boten unha man aos equipos cando se atasquen. O horario é flexible: ti dísnos cando podes vir.",
       cta: "Inscribirme como mentor",
       context:
         "26–28 de febreiro de 2027 · Facultade de Informática · A Coruña",
       roleTitle: "Resolves dúbidas e axudas a priorizar.",
       roleBody:
-        "Un mentor escoita, resolve dúbidas e axuda a decidir o seguinte paso. Acompañas o equipo; o proxecto constrúeno eles.",
+        "O proxecto faino o equipo. Ti axúdaslle a entender que falla e a decidir por onde seguir.",
       roleNote:
-        "Non precisas sabelo todo. Achega a túa experiencia en desenvolvemento, deseño, datos, hardware ou produto.",
+        "Non fai falta que saibas de todo. Sérvenos que controles un tema, xa sexa desenvolvemento, deseño, datos, hardware ou produto.",
       photoAlt: "Participantes de HackUDC conversando durante o evento",
       tasks: [
         [
-          "Desbloquear",
-          "Axuda cun erro, unha API ou unha ferramenta. Explica o camiño para que o equipo poida seguir.",
+          "Buscades o fallo xuntos",
+          "Pode estar no código, nunha API ou nunha ferramenta. Explicas como se arranxa para que o equipo poida seguir pola súa conta.",
         ],
         [
-          "Dar foco",
-          "Axuda a escoller que construír primeiro e que deixar fóra do prototipo.",
+          "Recortades a idea para que dea tempo",
+          "En 36 horas non cabe todo. Axudas a escoller que se constrúe primeiro e que queda fóra.",
         ],
         [
-          "Acompañar",
-          "Escoita, ofrece feedback e axuda a preparar unha presentación clara.",
+          "Preparades a presentación",
+          "Escoitas como contan o proxecto e dislles que non se entende.",
         ],
       ],
       whyTitle: "A comida e a camiseta corren pola nosa conta.",
       reasons: [
         [
-          "Todas as comidas, incluídas",
-          "Comes cos participantes, os demais mentores e a organización durante todo o evento.",
+          "Todas as comidas do evento",
+          "Comes cos participantes, o resto de mentores e a organización.",
         ],
+        ["Camiseta e kit de benvida", "A camiseta é a da edición de 2027."],
         [
-          "Camiseta e kit de benvida",
-          "Tamén levas a camiseta desta edición e o kit de benvida de HackUDC.",
-        ],
-        [
-          "Coñeces outros mentores",
-          "Tamén aprendes dos equipos e compartes a túa experiencia máis alá do proxecto.",
+          "Unhas 600 persoas na facultade",
+          "Ademais dos equipos, vas coñecer outros mentores, patrocinadores e a organización.",
         ],
       ],
-      faqTitle: "Antes de apuntarte",
+      faqTitle: "Dúbidas sobre horario e inscrición",
       faq: [
         [
           "Canto tempo teño que dedicar?",
-          "A dispoñibilidade é flexible. Cóntanos cando podes vir e coordinámolo contigo.",
+          "O que poidas. Dísnos en que momentos vés e organizámolo contigo.",
         ],
         [
-          "Que inclúe participar como mentor?",
-          "Incluímos a camiseta, o kit de benvida e todas as comidas durante o evento. Comerás con participantes, mentores e organización. A colaboración como mentor é voluntaria.",
+          "Está pagado?",
+          "Non, a colaboración é voluntaria. Nós poñemos todas as comidas, a camiseta e o kit de benvida.",
         ],
         [
           "Como me apunto?",
-          "Crea a túa conta ou inicia sesión en hackOS e completa a solicitude de mentores.",
+          "Crea unha conta en hackOS, ou entra coa túa, e enche a solicitude de mentores.",
         ],
       ],
-      contactTitle: "Vés como mentor?",
-      contactBody: "Cóntanos que sabes e cando podes vir.",
-      contact: "Resolver unha dúbida",
+      contactTitle: "Apúntate como mentor ou mentora",
+      contactBody: "Cóntanos de que sabes e cando podes vir.",
+      contact: "Teño unha dúbida",
     },
     brand: {
       logoColor: "Cor do logo",
@@ -1276,46 +1290,57 @@ export const copy: Record<Locale, Copy> = {
       ["user", "</user>"],
     ],
     sponsorPackageSummaries: [
-      ["</root>", "A máxima presenza de marca e participación no evento."],
-      ["</admin>", "Unha presenza destacada para conectar coa comunidade."],
-      ["</user>", "Visibilidade e acceso á experiencia HackUDC."],
-      ["</collab>", "Colaboración en especie para facer posible o evento."],
+      [
+        "</root>",
+        "O teu logo vai xunto ao de HackUDC sempre que sexa posible.",
+      ],
+      [
+        "</admin>",
+        "Inclúe acceso aos CV de quen dea permiso e logo na sinalética.",
+      ],
+      ["</user>", "Inclúe mención en redes e o teu merchandising nas bolsas."],
+      ["</collab>", "Achegas produtos ou servizos en lugar de diñeiro."],
     ],
     sponsorPackageHighlights: [
       [
         "</root>",
         [
-          "Desde 6 entradas",
+          "Unhas 6 entradas",
           "Stand grande",
-          "2 h de charlas",
-          "Propoñer un reto",
+          "2 charlas ou obradoiros de 1 h",
+          "Máis dun reto",
         ],
       ],
       [
         "</admin>",
         [
-          "Desde 4 entradas",
-          "Stand normal",
-          "1 h de charla",
-          "Posibilidade de propoñer un reto",
+          "Unhas 4 entradas",
+          "Stand mediano",
+          "Charla ou obradoiro de 1 h",
+          "Un reto",
         ],
       ],
-      ["</user>", ["Desde 2 entradas", "Logo normal", "30 min de charla"]],
       [
-        "</collab>",
-        ["Logo na web", "Mención en redes", "Aportación en especie"],
+        "</user>",
+        [
+          "Unhas 2 entradas",
+          "Logo mediano na web",
+          "Charla ou obradoiro de 30 min",
+        ],
       ],
+      ["</collab>", ["Logo pequeno na web", "Mención en redes"]],
     ],
     sponsorCopyEmail: "Copiar hackudc@gpul.org",
     sponsorEmailCopied: "Correo copiado",
     sponsorWriteEmail: "Escribir a hackudc@gpul.org",
-    sponsorDetails: "Comparar todas as prestacións",
-    sponsorDetailsSummary: "Consulta o detalle de cada paquete.",
+    sponsorDetails: "Comparar os catro paquetes",
+    sponsorDetailsSummary:
+      "Táboa con entradas, stands, retos, logos e charlas.",
     sponsorDetailsCaption:
       "Prestacións incluídas en cada paquete de patrocinio",
-    sponsorContactTitle: "Interésache patrocinar?",
+    sponsorContactTitle: "Escríbenos para patrocinar",
     sponsorContactBody:
-      "Escríbenos se queres patrocinar HackUDC ou preparar unha colaboración á medida.",
+      "Se non che encaixa ningún dos paquetes, preparamos unha colaboración á medida.",
     faqTitle: "Sabemos que tes dúbidas.",
     faq: [
       [
