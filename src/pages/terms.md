@@ -66,7 +66,7 @@ Podemos modificar o cancelar el evento por motivos justificados y avisaremos a l
 
 ### Fotos y grabaciones
 
-Durante el evento hacemos fotos y vídeos en los que puedes aparecer. Al asistir, nos autorizas a usarlos en nuestra web, en redes sociales, en medios de comunicación y en otros materiales sobre HackUDC. Si prefieres no salir, díselo a la organización o a quien esté haciendo las fotos: no te fotografiaremos directamente, aunque es posible que aparezcas de fondo en alguna imagen. Consulta la [política de privacidad]({privacyUrl}).
+Durante el evento hacemos fotos y vídeos en los que puedes aparecer. Al asistir, autorizas a la organización, a nuestros patrocinadores y a nuestras entidades colaboradoras a usarlos en sus webs, en redes sociales, en medios de comunicación y en otros materiales sobre HackUDC. Si prefieres no salir, díselo a la organización o a quien esté haciendo las fotos: no te fotografiaremos directamente, aunque es posible que aparezcas de fondo en alguna imagen. Consulta la [política de privacidad]({privacyUrl}).
 
 ### Código de conducta
 

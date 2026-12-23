@@ -40,7 +40,7 @@ hackOS usa una cookie de sesión propia, imprescindible para identificarte y pro
 - **Datos alimentarios:** tu consentimiento explícito. Puedes retirarlo, aunque entonces quizá no podamos adaptar el catering.
 - **Seguridad y obligaciones legales:** nuestro interés legítimo en mantener hackOS seguro y las leyes que debemos cumplir.
 - **Informarte de actividades similares:** tu consentimiento cuando la ley lo exija, o nuestro interés legítimo cuando la ley lo permita. Puedes oponerte en cualquier momento.
-- **Fotos y vídeos identificables:** Durante el evento hacemos fotos y vídeos en los que puedes aparecer. Al asistir, nos autorizas a usarlos en nuestra web, en redes sociales, en medios de comunicación y en otros materiales sobre HackUDC. Si prefieres no salir, díselo a la organización o a quien esté haciendo las fotos: no te fotografiaremos directamente, aunque es posible que aparezcas de fondo en alguna imagen.
+- **Fotos y vídeos identificables:** Durante el evento hacemos fotos y vídeos en los que puedes aparecer. Al asistir, autorizas a la organización, a nuestros patrocinadores y a nuestras entidades colaboradoras a usarlos en sus webs, en redes sociales, en medios de comunicación y en otros materiales sobre HackUDC. Si prefieres no salir, díselo a la organización o a quien esté haciendo las fotos: no te fotografiaremos directamente, aunque es posible que aparezcas de fondo en alguna imagen.
 - **Trabajar con patrocinadores y colaboradores:** el contrato o la colaboración que tenemos con ellos, o nuestro interés legítimo en los contactos profesionales que requiere.
 - **Compartir tu CV o solicitud con patrocinadores para oportunidades profesionales:** solo con tu permiso específico y voluntario.
 
@@ -57,6 +57,7 @@ Solo compartimos lo necesario, y solo con:
 - autoridades públicas, juzgados y cuerpos de seguridad, cuando la ley lo exija;
 - **Expo,** si activas las notificaciones push. Enviamos a Expo Push Service el token push de tu dispositivo, el título y el texto de la notificación y los datos técnicos necesarios para dirigirla dentro de la app. Expo actúa como encargado del tratamiento para entregar el mensaje al servicio de notificaciones de tu dispositivo;
 - patrocinadores o evaluadores, cuando sea necesario para un trámite en el que participas o cuando nos hayas autorizado expresamente a compartir tu solicitud o CV;
+- patrocinadores y entidades colaboradoras, en el caso de las fotos y los vídeos del evento;
 - asesores y auditores, cuando sea necesario para cumplir obligaciones legales;
 - proveedores que necesiten acceso a los datos para prestar servicios que hemos contratado, con los acuerdos de tratamiento y confidencialidad necesarios;
 - la UDC, si solicitas la acreditación de participación para el reconocimiento de créditos ECTS, con los datos de identidad y asistencia que ese trámite requiere.

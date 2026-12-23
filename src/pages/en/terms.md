@@ -66,7 +66,7 @@ We may change or cancel the event for good reason, and we will let participants 
 
 ### Photos and recordings
 
-We take photos and videos during the event, and you may appear in them. By attending, you allow us to use them on our website, on social media, in the press and in other materials about HackUDC. If you would rather not appear, tell the organizers or whoever is taking the photos: we will not photograph you directly, although you may still show up in the background of some images. See the [privacy policy]({privacyUrl}).
+We take photos and videos during the event, and you may appear in them. By attending, you allow the organizers, our sponsors and our partners to use them on their websites, on social media, in the press and in other materials about HackUDC. If you would rather not appear, tell the organizers or whoever is taking the photos: we will not photograph you directly, although you may still show up in the background of some images. See the [privacy policy]({privacyUrl}).
 
 ### Code of conduct
 

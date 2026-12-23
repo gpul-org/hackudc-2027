@@ -40,7 +40,7 @@ hackOS uses its own session cookie, which is essential to log you in and protect
 - **Dietary information:** your explicit consent. You can withdraw it, though we may then be unable to adapt the catering to you.
 - **Security and legal obligations:** our legitimate interest in keeping hackOS secure, and the laws we must comply with.
 - **Telling you about similar activities:** your consent where the law requires it, or our legitimate interest where it allows. You can object at any time.
-- **Identifiable photos and videos:** We take photos and videos during the event, and you may appear in them. By attending, you allow us to use them on our website, on social media, in the press and in other materials about HackUDC. If you would rather not appear, tell the organizers or whoever is taking the photos: we will not photograph you directly, although you may still show up in the background of some images.
+- **Identifiable photos and videos:** We take photos and videos during the event, and you may appear in them. By attending, you allow the organizers, our sponsors and our partners to use them on their websites, on social media, in the press and in other materials about HackUDC. If you would rather not appear, tell the organizers or whoever is taking the photos: we will not photograph you directly, although you may still show up in the background of some images.
 - **Working with sponsors and collaborators:** the contract or collaboration we have with them, or our legitimate interest in the business contacts it needs.
 - **Sharing your CV or application with sponsors for career opportunities:** only with your specific, voluntary permission.
 
@@ -57,6 +57,7 @@ We only share what is necessary, and only with:
 - public authorities, courts and law-enforcement bodies, where the law requires it;
 - **Expo,** if you enable push notifications. We send Expo Push Service your device's push token, the notification title and text, and the technical data needed to route it within the app. Expo acts as a processor delivering the message to your device's notification service;
 - sponsors or assessors, where needed for a process you are part of, or where you have expressly authorized us to share your application or CV;
+- sponsors and partners, in the case of photos and videos from the event;
 - advisers and auditors, where needed to meet legal obligations;
 - providers who need access to deliver services we have contracted, bound by the necessary processing and confidentiality agreements;
 - UDC, if you ask for participation accreditation for ECTS credits, with the identity and attendance data that process needs.
