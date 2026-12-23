@@ -344,14 +344,11 @@ const features = [
     <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {packages.map((pkg) => (
         <article
-          class="reveal group relative flex flex-col border-2 border-ink p-6"
+          class="reveal relative flex flex-col border-2 border-ink p-6"
           data-reveal
         >
           {pkg.soldOut && (
-            <span class="absolute -top-4 right-4 inline-flex rotate-3 items-center gap-2 rounded-full border-2 border-ink bg-red px-4 py-1.5 text-xs font-black tracking-widest text-cream uppercase shadow-[3px_3px_0_var(--color-ink)] transition duration-200 ease-out group-hover:-rotate-2 motion-reduce:transition-none">
-              <span class="flex size-2" aria-hidden="true">
-                <span class="size-2 rounded-full bg-cream" />
-              </span>
+            <span class="absolute top-0 right-4 -translate-y-1/2 rounded-full border-2 border-ink bg-red py-1.5 ps-4 pe-[calc(1rem-0.1em)] text-xs font-black tracking-widest text-cream uppercase shadow-[3px_3px_0_var(--color-ink)]">
               {t.soldOut}
             </span>
           )}
