@@ -20,10 +20,19 @@ const sponsorPageUrl = getRelativeLocaleUrl(Astro.props.locale, "sponsors/");
 const mentorsPageUrl = getRelativeLocaleUrl(Astro.props.locale, "mentors/");
 const heroButton =
   "cta-plaque min-h-11 w-full animate-hero-enter text-xs motion-reduce:animate-none sm:text-sm lg:w-56 lg:flex-none lg:text-base xl:w-64 xl:text-lg";
+// The building and its banner are two layers with the same box, so the fade at
+// the foot of the hero can sit between them and never wash the banner out.
+const sceneBox =
+  "absolute bottom-0 left-1/2 aspect-1123/501 h-full max-h-(--building) w-auto max-w-(--building) -translate-x-1/2 animate-hero-scene [animation-delay:100ms] motion-reduce:animate-none";
+// Phones on their side: tighten everything so the building still fits.
+const short = "max-lg:[@media(max-height:30rem)]";
 ---
 
 <section
-  class="relative isolate flex min-h-svh flex-col items-center overflow-hidden bg-linear-to-b from-blue via-blue to-cream px-5 pt-[clamp(11rem,27svh,15rem)] text-center max-lg:pt-[clamp(10.5rem,23svh,13rem)] [--building:90vw] [--mobile-logo-width:min(78vw,24rem)] sm:[--building:72vw] lg:[--building:min(62vw,62rem)]"
+  class:list={[
+    `${short}:pt-28`,
+    "relative isolate flex min-h-svh flex-col items-center overflow-hidden bg-linear-to-b from-blue via-blue to-cream px-5 pt-[clamp(11rem,27svh,15rem)] text-center max-lg:pt-[clamp(10.5rem,23svh,13rem)] [--building:90vw] [--mobile-logo-width:min(78vw,24rem)] sm:[--building:72vw] lg:[--building:min(62vw,62rem)] lg:portrait:[--building:min(80vw,62rem)]",
+  ]}
   id="top"
   data-loop
   aria-labelledby="hero-title"
@@ -75,14 +84,14 @@ const heroButton =
         <span class="sr-only">{t.title}</span>
       </h1>
 
-      <p class="mt-5 animate-hero-enter text-sm font-black tracking-wide text-ink [animation-delay:140ms] motion-reduce:animate-none sm:mt-7 sm:text-base">
+      <p class="mt-5 animate-hero-enter text-sm font-black tracking-wide text-ink [animation-delay:140ms] motion-reduce:animate-none sm:mt-7 sm:text-base max-lg:[@media(max-height:30rem)]:mt-3">
         {t.eventDates}
       </p>
       <p class="sr-only">{t.signupShort}</p>
     </div>
 
     <div
-      class="mt-8 grid w-[min(84vw,28rem)] grid-cols-2 items-center gap-x-3 gap-y-4 sm:mt-10 sm:gap-x-4 lg:mt-10 lg:flex lg:w-auto lg:gap-6"
+      class="mt-8 grid w-[min(84vw,28rem)] grid-cols-2 items-center gap-x-3 gap-y-4 sm:mt-10 sm:gap-x-4 lg:mt-10 lg:flex lg:w-auto lg:gap-6 max-lg:[@media(max-height:30rem)]:mt-4"
       id="signup"
     >
       <a
@@ -103,10 +112,10 @@ const heroButton =
   </div>
 
   {/* Fills the height left below the CTAs so the hero is always one viewport tall. */}
-  <div class="relative z-1 -mx-5 mt-2 min-h-40 flex-1 self-stretch">
+  <div class="relative z-1 -mx-5 mt-2 min-h-40 flex-1 max-lg:[@media(max-height:30rem)]:min-h-28 self-stretch">
     <div
       aria-hidden="true"
-      class="absolute top-[45%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:220ms] motion-reduce:animate-none sm:top-[52%] lg:text-lg"
+      class="absolute top-[50%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:220ms] motion-reduce:animate-none sm:top-[58%] lg:text-lg max-lg:[@media(max-height:30rem)]:top-[74%] max-lg:[@media(max-height:30rem)]:py-1.5"
     >
       <div class="flex w-max animate-ticker motion-reduce:animate-none">
         <span class="shrink-0 whitespace-nowrap">{t.marquee.repeat(2)}</span>
@@ -130,10 +139,7 @@ const heroButton =
         decoding="async"
       />
     </a>
-    <div
-      aria-hidden="true"
-      class="absolute bottom-0 left-1/2 z-2 aspect-1123/501 h-full max-h-(--building) w-auto max-w-(--building) -translate-x-1/2 animate-hero-scene [animation-delay:100ms] motion-reduce:animate-none"
-    >
+    <div aria-hidden="true" class={`${sceneBox} z-1`}>
       <Image
         class="h-full w-full object-cover object-top"
         src={assetCompassBg}
@@ -142,16 +148,44 @@ const heroButton =
         height="1121"
         loading="eager"
       />
-      <div
-        class="absolute top-[8%] left-1/2 grid aspect-3/1 w-[58%] -translate-x-1/2 place-content-center @container bg-contain bg-center bg-no-repeat px-5 pb-1 text-red"
-        style={`background-image: url(${assetSoldOutBanner})`}
-      >
-        <span class="sold-out-text inline-flex items-baseline gap-[0.18em] leading-none whitespace-nowrap uppercase">
-          <strong class="font-bold">Sold out</strong>
-        </span>
-      </div>
     </div>
-    <div class="absolute inset-x-0 bottom-0 z-3 h-[clamp(14rem,34svh,26rem)] bg-linear-to-b from-transparent to-cream"></div>
+    <div class="absolute inset-x-0 bottom-0 z-2 h-[clamp(14rem,34svh,26rem)] bg-linear-to-b from-transparent to-cream"></div>
+    <div aria-hidden="true" class={`${sceneBox} @container z-3`}>
+      <!-- Hung from the cornice: measured on the building's width, because its
+           height is cropped differently on every screen. -->
+      <svg
+        class="sold-out absolute left-1/2 -translate-x-1/2 fill-red"
+        viewBox="45 24 210 70"
+      >
+        <image
+          href={assetSoldOutBanner}
+          x="45"
+          y="24"
+          width="210"
+          height="70"
+        />
+        <!-- Follows the wave of the hem. -->
+        <path
+          id="sold-out-curve"
+          d="M54 67.5C92 66.5 126 63 158 63.5S222 67 246 68.5"
+          fill="none"
+        ></path>
+        <text class="sold-out-text" text-anchor="middle">
+          <textPath href="#sold-out-curve" startOffset="50%">
+            SOLD OUT
+          </textPath>
+        </text>
+      </svg>
+      <!-- The cornice again, in front, so the cloth comes out from behind it. -->
+      <Image
+        class="cornice absolute inset-0 h-full w-full object-cover object-top"
+        src={assetCompassBg}
+        alt=""
+        width="1123"
+        height="1121"
+        loading="eager"
+      />
+    </div>
   </div>
 </section>
 
@@ -203,10 +237,21 @@ const heroButton =
     font-display: swap;
   }
 
+  /* `cqw` is the building's width. */
+  .sold-out {
+    top: 4.65cqw;
+    width: 56cqw;
+  }
+
   .sold-out-text {
     font-family: "Roboto banner", sans-serif;
-    font-size: 11cqw;
-    transform: translateY(-12%);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .cornice {
+    clip-path: polygon(0 0, 100% 0, 100% 6.2cqw, 0 6.2cqw);
   }
 
   .hero-gull {
