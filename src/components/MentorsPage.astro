@@ -26,7 +26,7 @@ const localeUrls: Record<Locale, string> = {
 // Match the hacker signup flow while selecting the mentor application.
 const applyUrl = "https://os.hackudc.com/signup?next=%2Fmy-applications%2F2";
 const buttonBase =
-  "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-full py-3 ps-6 pe-5.5 text-center text-sm leading-snug font-bold tracking-normal transition-[background-color,transform] duration-150 ease-out active:scale-[0.96] motion-reduce:transform-none motion-reduce:transition-none";
+  "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-full py-3 ps-6 pe-5.5 text-center text-sm leading-snug font-bold tracking-normal transition-[background-color,scale] duration-150 ease-out active:scale-[0.96] motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none";
 ---
 
 <PageHeader
@@ -91,7 +91,11 @@ const buttonBase =
     <div class="page-wrap py-10 sm:py-12 lg:py-20">
       <div class="grid items-center gap-6 sm:gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div>
-          <h2 id="role-title" class="display-heading max-w-[15ch]">
+          <h2
+            id="role-title"
+            class="display-heading reveal max-w-[15ch]"
+            data-reveal
+          >
             {m.roleTitle}
           </h2>
           <p class="mt-4 max-w-lg text-base leading-relaxed text-pretty sm:mt-6 sm:text-lg">
@@ -111,7 +115,7 @@ const buttonBase =
       </div>
       <ul class="mt-7 grid gap-6 sm:mt-10 sm:gap-7 border-t border-ink/30 pt-7 lg:mt-14 lg:grid-cols-3 lg:gap-10 lg:pt-9">
         {m.tasks.map(([title, body]) => (
-          <li>
+          <li class="reveal" data-reveal>
             <h3 class="font-serif text-2xl leading-tight tracking-[-0.015em] sm:text-3xl">
               {title}
             </h3>
@@ -128,12 +132,19 @@ const buttonBase =
     class="mentor-benefits relative bg-ink text-cream"
   >
     <div class="page-wrap pt-12 pb-28 lg:grid lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:pt-20 lg:pb-24">
-      <h2 id="why-title" class="display-heading max-w-[12ch]">
+      <h2
+        id="why-title"
+        class="display-heading reveal max-w-[12ch]"
+        data-reveal
+      >
         {m.whyTitle}
       </h2>
       <div class="mt-8 lg:mt-0">
         {m.reasons.map(([title, body]) => (
-          <div class="border-t border-cream/25 py-5 first:border-t-0 first:pt-0">
+          <div
+            class="reveal border-t border-cream/25 py-5 first:border-t-0 first:pt-0"
+            data-reveal
+          >
             <h3 class="font-serif text-2xl leading-tight tracking-[-0.015em] text-blue">
               {title}
             </h3>
@@ -157,12 +168,12 @@ const buttonBase =
     aria-labelledby="mentor-faq-title"
     class="page-wrap grid gap-6 py-10 sm:gap-8 sm:py-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-20"
   >
-    <h2 id="mentor-faq-title" class="display-heading">
+    <h2 id="mentor-faq-title" class="display-heading reveal" data-reveal>
       {m.faqTitle}
     </h2>
     <div class="border-b border-ink/15" data-faq-accordion>
       {m.faq.map(([question, answer]) => (
-        <FaqItem question={question}>
+        <FaqItem question={question} reveal>
           <p class="mt-4 mr-11 max-w-xl text-[0.95rem] leading-[1.6]">
             {answer}
           </p>
@@ -174,7 +185,11 @@ const buttonBase =
   <section id="apply" aria-labelledby="apply-title" class="bg-cream text-ink">
     <div class="page-wrap pt-4 pb-20 sm:pt-6 sm:pb-24 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:pt-8 lg:pb-28">
       <div>
-        <h2 id="apply-title" class="display-heading max-w-xl">
+        <h2
+          id="apply-title"
+          class="display-heading reveal max-w-xl"
+          data-reveal
+        >
           {m.contactTitle}
         </h2>
         <p class="mt-4 max-w-md leading-relaxed text-pretty">{m.contactBody}</p>

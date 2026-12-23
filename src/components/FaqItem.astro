@@ -10,10 +10,7 @@ const { question, reveal = false } = Astro.props;
 ---
 
 <details
-  class:list={[
-    "group border-t border-ink/15 motion-reduce:animate-none",
-    { reveal },
-  ]}
+  class:list={["group border-t border-ink/15", { reveal }]}
   data-reveal={reveal || undefined}
   data-faq-item
 >
@@ -87,8 +84,11 @@ const { question, reveal = false } = Astro.props;
       item.style.overflow = "hidden";
       const animation = item.animate(
         { height: [`${startHeight}px`, `${endHeight}px`] },
-        { duration: 200, easing },
+        { duration: 250, easing },
       );
+      if (open) {
+        answer.animate({ opacity: [0, 1] }, { duration: 250, easing });
+      }
       animations.set(item, animation);
       animation.onfinish = () => {
         item.open = open;
@@ -112,13 +112,6 @@ const { question, reveal = false } = Astro.props;
                   ? item.dataset.expanded !== "true"
                   : !item.open;
                 const animate = event.detail > 0;
-                if (open) {
-                  accordion
-                    .querySelectorAll<HTMLDetailsElement>("details[open]")
-                    .forEach((other) => {
-                      if (other !== item) setOpen(other, false, animate);
-                    });
-                }
                 setOpen(item, open, animate);
               },
               { signal },

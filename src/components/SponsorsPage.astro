@@ -260,7 +260,7 @@ const features = [
   />
 
   <section class="page-wrap pt-4 pb-24" aria-labelledby="sponsors-title">
-    <p class="eyebrow text-sm text-red">{t.kicker}</p>
+    <p class="eyebrow text-red">{t.kicker}</p>
     <div class="mt-6 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
       <div>
         <h1 id="sponsors-title" class="display-heading max-w-[14ch]">
@@ -272,7 +272,7 @@ const features = [
       </div>
       <div class="grid gap-3">
         <button
-          class="flex min-h-14 items-center justify-between gap-5 rounded-full border-2 border-ink px-6 py-3 text-left transition duration-200 ease-out hover:-translate-y-0.5 hover:border-red hover:text-red"
+          class="flex min-h-14 items-center justify-between gap-5 rounded-full border-2 border-ink px-6 py-3 text-left transition duration-200 ease-out hover:-translate-y-0.5 motion-reduce:translate-none motion-reduce:transition-none hover:border-red hover:text-red"
           type="button"
           data-copy-email="hackudc@gpul.org"
           data-copy-label={siteCopy.sponsorCopyEmail}
@@ -284,7 +284,7 @@ const features = [
           <Mail class="size-5 shrink-0" aria-hidden="true" />
         </button>
         <a
-          class="group flex min-h-14 items-center justify-between gap-5 rounded-full bg-ink px-6 py-3 text-cream transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-red"
+          class="group flex min-h-14 items-center justify-between gap-5 rounded-full bg-ink px-6 py-3 text-cream transition duration-200 ease-out hover:-translate-y-0.5 motion-reduce:translate-none motion-reduce:transition-none hover:bg-red"
           href="/assets/documents/HackUDC2027-Dossier.pdf"
           download
         >
@@ -293,7 +293,7 @@ const features = [
             <span class="mt-0.5 block text-xs">{t.downloadNote}</span>
           </span>
           <Download
-            class="size-5 shrink-0 transition group-hover:translate-y-0.5"
+            class="size-5 shrink-0 transition group-hover:translate-y-0.5 motion-reduce:translate-none"
             aria-hidden="true"
           />
         </a>
@@ -307,12 +307,16 @@ const features = [
   >
     <div class="page-wrap py-20 lg:py-28">
       <p class="eyebrow text-blue">{t.stats}</p>
-      <h2 id="why-title" class="display-heading mt-5 max-w-[12ch]">
+      <h2
+        id="why-title"
+        class="display-heading reveal mt-5 max-w-[12ch]"
+        data-reveal
+      >
         {t.why}
       </h2>
       <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {t.benefits.map(([number, label]) => (
-          <div class="border-t-4 border-blue pt-4">
+          <div class="reveal border-t-4 border-blue pt-4" data-reveal>
             <strong class="block font-serif text-5xl leading-none text-blue tabular-nums">
               {number}
             </strong>
@@ -324,7 +328,7 @@ const features = [
       </div>
       <div class="mt-20 grid gap-10 lg:grid-cols-3">
         {t.reasons.map(([title, body]) => (
-          <article>
+          <article class="reveal" data-reveal>
             <h3 class="font-serif text-2xl text-blue">{title}</h3>
             <p class="mt-4 max-w-sm text-pretty leading-snug">{body}</p>
           </article>
@@ -338,18 +342,20 @@ const features = [
     class="page-wrap pt-20 pb-[clamp(7rem,calc(18vw+1rem),13rem)] lg:pt-28 min-[96rem]:pb-28"
     aria-labelledby="packages-title"
   >
-    <p class="eyebrow text-sm text-red">HackUDC 2027</p>
-    <h2 id="packages-title" class="display-heading mt-5">
+    <p class="eyebrow text-red">HackUDC 2027</p>
+    <h2 id="packages-title" class="display-heading reveal mt-5" data-reveal>
       {t.packages}
     </h2>
     <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
       {packages.map((pkg) => (
-        <article class="group relative flex flex-col border-2 border-ink p-6">
+        <article
+          class="reveal group relative flex flex-col border-2 border-ink p-6"
+          data-reveal
+        >
           {pkg.soldOut && (
             <span class="absolute -top-4 right-4 inline-flex rotate-3 items-center gap-2 rounded-full border-2 border-ink bg-red px-4 py-1.5 text-xs font-black tracking-widest text-cream uppercase shadow-[3px_3px_0_var(--color-ink)] transition duration-200 ease-out group-hover:-rotate-2 motion-reduce:transition-none">
-              <span class="relative flex size-2" aria-hidden="true">
-                <span class="absolute inline-flex size-full animate-ping rounded-full bg-cream opacity-75 motion-reduce:animate-none" />
-                <span class="relative inline-flex size-2 rounded-full bg-cream" />
+              <span class="flex size-2" aria-hidden="true">
+                <span class="size-2 rounded-full bg-cream" />
               </span>
               {t.soldOut}
             </span>
@@ -424,7 +430,7 @@ const features = [
         </p>
       </div>
       <a
-        class="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-black text-cream transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-red"
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-black text-cream transition duration-200 ease-out hover:-translate-y-0.5 motion-reduce:translate-none motion-reduce:transition-none hover:bg-red"
         href="mailto:hackudc@gpul.org"
       >
         {siteCopy.sponsorWriteEmail}

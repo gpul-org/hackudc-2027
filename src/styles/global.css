@@ -25,9 +25,9 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --animate-hero-logo: hero-logo-in 800ms var(--ease-out) both;
-  --animate-hero-enter: hero-enter 650ms var(--ease-out) both;
-  --animate-hero-scene: hero-scene-in 900ms var(--ease-out) both;
+  --animate-hero-logo: hero-logo-in 600ms var(--ease-out) both;
+  --animate-hero-enter: hero-enter 500ms var(--ease-out) both;
+  --animate-hero-scene: hero-scene-in 700ms var(--ease-out) both;
   --animate-ticker: ticker 168s linear infinite;
 
   @keyframes hero-logo-in {
@@ -106,10 +106,17 @@
   padding-right: max(clamp(1.25rem, 6vw, 7rem), env(safe-area-inset-right));
 }
 
-/* Paired with `data-reveal`, which the scroll observer in HomePage toggles. */
+/* Paired with `data-reveal`, which the scroll observer in Layout toggles. */
 @utility reveal {
-  @apply translate-y-6 opacity-0 transition duration-700 ease-out data-visible:translate-y-0 data-visible:opacity-100;
+  @apply translate-y-3 opacity-0 transition-[opacity,translate] duration-500 ease-out data-visible:translate-y-0 data-visible:opacity-100;
+  transition-delay: var(--reveal-delay, 0ms);
   @media (scripting: none) {
+    @apply translate-y-0 opacity-100;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @apply translate-y-0 opacity-100 transition-none;
+  }
+  @media print {
     @apply translate-y-0 opacity-100;
   }
 }
@@ -130,7 +137,7 @@
   text-indent: 0;
 }
 
-.display-heading:is([data-reveal], [data-stats-heading]) {
+.display-heading[data-reveal] {
   /* Leave room for overhanging glyphs when WebKit composites the heading. */
   padding-block-start: 0.125em;
 }
@@ -140,7 +147,7 @@
 }
 
 @utility cta-outline {
-  @apply border-2 border-cream text-cream transition-[border-color,color,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue hover:text-blue active:scale-[0.96] motion-reduce:translate-y-0 motion-reduce:transition-none;
+  @apply border-2 border-cream text-cream transition-[border-color,color,translate,scale] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue hover:text-blue active:scale-[0.96] motion-reduce:translate-y-0 motion-reduce:transition-none;
 }
 
 @utility cta-plaque {
@@ -154,6 +161,12 @@
 
 @utility plaque-frame-secondary {
   @apply rounded-[1.5rem] border-4 border-cream bg-cream;
+}
+
+/* Set by the loop observer in Layout. */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
 }
 
 /* A compact translucent lens keeps floating controls distinct over light sections. */

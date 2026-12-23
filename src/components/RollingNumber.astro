@@ -3,9 +3,9 @@ interface Props {
   value: string;
 }
 
-// Each digit is a reel of three 0–9 runs, so a roll can spin past a full
-// turn before landing on it. The owner's script drives the reels.
-const reel = Array.from({ length: 30 }, (_, index) => index % 10);
+// Each digit is a reel of two 0–9 runs, so a roll makes a full turn
+// before landing on it. `rollNumber` drives the reels.
+const reel = Array.from({ length: 20 }, (_, index) => index % 10);
 const characters = [...Astro.props.value].map((character) => ({
   character,
   digit: /^\d$/.test(character) ? Number(character) : undefined,
@@ -17,10 +17,8 @@ const characters = [...Astro.props.value].map((character) => ({
     character
   ) : (
     <span class="stat-digit">
-      <span class="stat-digit-static" data-stat-static>
-        {character}
-      </span>
-      <span class="stat-reel-window" aria-hidden="true" data-stat-window>
+      <span class="stat-digit-static">{character}</span>
+      <span class="stat-reel-window" aria-hidden="true">
         <span class="stat-reel" data-stat-reel data-stat-digit={digit}>
           {reel.map((reelDigit) => (
             <span class="stat-reel-row">{reelDigit}</span>
@@ -53,6 +51,14 @@ const characters = [...Astro.props.value].map((character) => ({
     display: block;
     overflow: hidden;
     clip-path: inset(0);
+    visibility: hidden;
+  }
+
+  :global([data-rolling]) .stat-reel-window {
+    visibility: visible;
+  }
+
+  :global([data-rolling]) .stat-digit-static {
     visibility: hidden;
   }
 

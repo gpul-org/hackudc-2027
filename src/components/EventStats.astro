@@ -44,22 +44,18 @@ const stats = t.stats.map(([value, label], index) => {
 >
   <div class="page-wrap z-1">
     <div class="stats-content">
-      <h2
-        class="display-heading motion-reduce:animate-none"
-        data-stats-heading
-        id="stats-title"
-      >
+      <h2 class="reveal display-heading" data-reveal id="stats-title">
         {t.statsTitle}
       </h2>
 
       <dl
         class="mt-6 grid gap-2 sm:grid-cols-(--stats-cols) sm:gap-4 lg:mt-10 lg:gap-6"
         style={`--stats-cols: repeat(${stats.length}, minmax(0, 1fr))`}
-        data-stats-trigger
       >
         {stats.map(({ value, label, Icon }) => (
           <div
-            class="flex items-center gap-3 rounded-2xl border border-cream bg-cream/90 px-4 py-2.5 motion-reduce:animate-none sm:flex-col sm:gap-2 sm:px-4 sm:py-5"
+            class="flex items-center gap-3 rounded-2xl border border-cream bg-cream/90 px-4 py-2.5 reveal sm:flex-col sm:gap-2 sm:px-4 sm:py-5"
+            data-reveal
             data-stat-card
           >
             <dt class="order-last ml-auto eyebrow text-ink/60 sm:ml-0">
@@ -76,7 +72,6 @@ const stats = t.stats.map(([value, label], index) => {
               <span
                 class="font-sans text-[2rem] leading-[1.1] font-bold tracking-[-0.03em] tabular-nums lg:text-[clamp(2.25rem,2.8vw,2.75rem)]"
                 aria-hidden="true"
-                data-stat-value
               >
                 <RollingNumber value={value} />
               </span>
@@ -146,153 +141,23 @@ const stats = t.stats.map(([value, label], index) => {
 </style>
 
 <script>
-  import { gsap } from "gsap";
+  import { rollNumber } from "@/lib/rollNumber";
 
-  let observer: IntersectionObserver | undefined;
   let controller: AbortController | undefined;
-  let timeline: gsap.core.Timeline | undefined;
 
+  // Each number rolls as its own card is revealed, so none spins off screen.
   document.addEventListener("astro:page-load", () => {
-    observer?.disconnect();
-    timeline?.kill();
     controller?.abort();
     controller = new AbortController();
+    const { signal } = controller;
 
-    const section = document.querySelector<HTMLElement>("[data-stats]");
-    const heading = section?.querySelector<HTMLElement>("[data-stats-heading]");
-    const trigger = section?.querySelector<HTMLElement>("[data-stats-trigger]");
-    const cards = Array.from(
-      section?.querySelectorAll<HTMLElement>("[data-stat-card]") ?? [],
-    );
-    const values = Array.from(
-      section?.querySelectorAll<HTMLElement>("[data-stat-value]") ?? [],
-    );
-    const reels = Array.from(
-      section?.querySelectorAll<HTMLElement>("[data-stat-reel]") ?? [],
-    );
-    const windows = Array.from(
-      section?.querySelectorAll<HTMLElement>("[data-stat-window]") ?? [],
-    );
-    const staticDigits = Array.from(
-      section?.querySelectorAll<HTMLElement>("[data-stat-static]") ?? [],
-    );
-
-    if (!section || !heading || !trigger || !cards.length) return;
-
-    const animatedElements = [heading, ...cards];
-    const showStaticValues = () => {
-      values.forEach((value) => {
-        value.removeAttribute("data-rolling");
-      });
-      gsap.set([...animatedElements, ...reels, ...windows, ...staticDigits], {
-        clearProps: "opacity,transform,visibility",
-      });
-    };
-    const clearAnimation = () => {
-      observer?.disconnect();
-      observer = undefined;
-      timeline?.kill();
-      timeline = undefined;
-      showStaticValues();
-    };
-    const finishAnimation = () => {
-      showStaticValues();
-      timeline = undefined;
-    };
-    const motionPreference = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
-
-    document.addEventListener("astro:before-swap", clearAnimation, {
-      signal: controller.signal,
-    });
-    motionPreference.addEventListener(
-      "change",
-      () => {
-        if (motionPreference.matches) clearAnimation();
-      },
-      { signal: controller.signal },
-    );
-    document.addEventListener(
-      "visibilitychange",
-      () => {
-        if (!document.hidden) timeline?.progress(1);
-      },
-      { signal: controller.signal },
-    );
-
-    if (motionPreference.matches || !("IntersectionObserver" in window)) return;
-
-    observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer?.disconnect();
-        observer = undefined;
-
-        timeline = gsap.timeline({ onComplete: finishAnimation });
-        timeline
-          .fromTo(
-            heading,
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" },
-          )
-          .fromTo(
-            cards,
-            { opacity: 0, y: 18 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-              stagger: 0.1,
-              ease: "power2.out",
-            },
-            "-=0.3",
-          );
-
-        values.forEach((value, index) => {
-          const valueReels = Array.from(
-            value.querySelectorAll<HTMLElement>("[data-stat-reel]"),
-          );
-          const valueWindows = Array.from(
-            value.querySelectorAll<HTMLElement>("[data-stat-window]"),
-          );
-          const valueStaticDigits = Array.from(
-            value.querySelectorAll<HTMLElement>("[data-stat-static]"),
-          );
-
-          gsap.set(valueReels, { y: 0 });
-          gsap.set(valueWindows, { visibility: "visible" });
-          gsap.set(valueStaticDigits, { visibility: "hidden" });
-          value.toggleAttribute("data-rolling", true);
-
-          valueReels.forEach((reel, digitIndex) => {
-            const digit = Number(reel.dataset.statDigit);
-            const rowHeight =
-              reel.firstElementChild?.getBoundingClientRect().height ?? 0;
-
-            if (
-              !Number.isInteger(digit) ||
-              digit < 0 ||
-              digit > 9 ||
-              !rowHeight
-            )
-              return;
-
-            timeline?.to(
-              reel,
-              {
-                y: -(20 + digit) * rowHeight,
-                duration: 1.35,
-                ease: "power3.out",
-                force3D: false,
-              },
-              0.42 + index * 0.1 + digitIndex * 0.045,
-            );
-          });
+    document
+      .querySelectorAll<HTMLElement>("[data-stat-card]")
+      .forEach((card) => {
+        card.addEventListener("reveal", () => rollNumber(card, signal), {
+          once: true,
+          signal,
         });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-    observer.observe(trigger);
+      });
   });
 </script>

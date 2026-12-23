@@ -171,6 +171,11 @@ const buttonClass =
     if (count < 2) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let paused = false;
+    // Autoplay also waits while off screen or while someone is looking closer.
+    let onScreen = false;
+    let hovered = false;
+    let focused = false;
+    const isHeld = () => !onScreen || hovered || focused;
     const isPaused = () => paused || reduced.matches;
     let index = count;
     let animation: Animation | undefined;
@@ -213,7 +218,8 @@ const buttonClass =
       gallery
         .querySelector<SVGElement>("[data-pause-icon]")!
         .toggleAttribute("hidden", isPaused());
-      if (!isPaused()) timer = setTimeout(() => move(1, false), 5000);
+      if (!isPaused() && !isHeld())
+        timer = setTimeout(() => move(1, false), 5000);
     };
     const settle = () => {
       animation?.cancel();
@@ -229,7 +235,7 @@ const buttonClass =
       if (!reduced.matches) {
         animation = track.animate(
           [{ transform: start }, { transform: track.style.transform }],
-          { duration: 400, easing: "ease-out" },
+          { duration: 500, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
         );
         animation.onfinish = settle;
       } else settle();
@@ -262,6 +268,26 @@ const buttonClass =
       },
       { signal },
     );
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      refresh();
+    });
+    visibility.observe(viewport);
+    signal.addEventListener("abort", () => visibility.disconnect());
+    const hover = (event: PointerEvent) => {
+      // Touch has no hover: a tap would leave the gallery held.
+      if (event.pointerType === "touch") return;
+      hovered = event.type === "pointerenter";
+      refresh();
+    };
+    viewport.addEventListener("pointerenter", hover, { signal });
+    viewport.addEventListener("pointerleave", hover, { signal });
+    const focus = () => {
+      focused = gallery.querySelector(":focus-visible") !== null;
+      refresh();
+    };
+    gallery.addEventListener("focusin", focus, { signal });
+    gallery.addEventListener("focusout", () => setTimeout(focus), { signal });
     let touchStart = 0;
     viewport.addEventListener(
       "touchstart",

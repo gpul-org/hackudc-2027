@@ -201,6 +201,62 @@ const structuredData = {
   </body>
 </html>
 
+<script>
+  const staggerMs = 60;
+  const maxSteps = 4;
+
+  let revealObserver: IntersectionObserver | undefined;
+  let loopObserver: IntersectionObserver | undefined;
+
+  document.addEventListener("astro:page-load", () => {
+    revealObserver?.disconnect();
+    loopObserver?.disconnect();
+
+    const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const show = (element: Element) => element.setAttribute("data-visible", "");
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      reveals.forEach(show);
+    } else {
+      // Fades content in the first time it scrolls into view. Blocks arriving
+      // together follow one another; anything already scrolled past (a jump to
+      // an anchor, a restored position) is simply there.
+      revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          let step = 0;
+          entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+            const passed = boundingClientRect.bottom <= 0;
+            if (!isIntersecting && !passed) return;
+            observer.unobserve(target);
+            if (!passed) {
+              const delay = Math.min(step++, maxSteps) * staggerMs;
+              (target as HTMLElement).style.setProperty(
+                "--reveal-delay",
+                `${delay}ms`,
+              );
+              target.dispatchEvent(new CustomEvent("reveal"));
+            }
+            show(target);
+          });
+        },
+        // The tall top margin also reports blocks that a jump skipped over.
+        { rootMargin: "100000px 0px -10% 0px" },
+      );
+      reveals.forEach((element) => revealObserver?.observe(element));
+    }
+
+    // Endless CSS loops rest while they are off screen.
+    loopObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) =>
+        target.toggleAttribute("data-offscreen", !isIntersecting),
+      );
+    });
+    document
+      .querySelectorAll("[data-loop]")
+      .forEach((element) => loopObserver?.observe(element));
+  });
+</script>
+
 <style>
   html,
   body {

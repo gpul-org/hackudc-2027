@@ -26,12 +26,16 @@ const editions = [
   class="bg-blue pt-16 pb-24 lg:pb-6"
 >
   <div class="page-wrap">
-    <h2 id="previous-editions-title" class="display-heading text-center">
+    <h2
+      id="previous-editions-title"
+      class="display-heading reveal text-center"
+      data-reveal
+    >
       {t.previousEditions}
     </h2>
     <ul class="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-8 sm:mt-14 sm:grid-cols-4 sm:gap-8 lg:mt-20">
       {editions.map(({ year, image }) => (
-        <li>
+        <li class="reveal" data-reveal>
           <a
             href={`https://hackudc${year}.gpul.org`}
             class="relative block aspect-[1550/1850] bg-contain bg-no-repeat [container-type:inline-size] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red"

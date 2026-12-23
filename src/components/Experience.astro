@@ -109,7 +109,7 @@ const deckStickers = [
   },
 ];
 const stickerImage =
-  "absolute max-w-none scale-75 opacity-0 transition-[opacity,scale] duration-700 ease-out group-data-visible/stickers:scale-100 group-data-visible/stickers:opacity-100 motion-reduce:transition-none";
+  "absolute max-w-none scale-90 opacity-0 transition-[opacity,scale] duration-500 ease-out group-data-visible/stickers:scale-100 group-data-visible/stickers:opacity-100 motion-reduce:transition-none";
 const controlButton =
   "flex size-11 cursor-pointer items-center justify-center rounded-full bg-cream/15 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";
 ---
@@ -136,7 +136,7 @@ const controlButton =
       {stickers.map((sticker, index) => (
         <Image
           class={`${stickerImage} ${sticker.class}`}
-          style={`transition-delay: ${index * 180}ms`}
+          style={`transition-delay: ${index * 70}ms`}
           src={sticker.src}
           widths={
             typeof sticker.src === "string" ? undefined : [128, 256, 416, 539]
@@ -270,7 +270,7 @@ const controlButton =
       {deckStickers.map((sticker, index) => (
         <Image
           class={`${stickerImage} ${sticker.class}`}
-          style={`transition-delay: ${index * 180}ms`}
+          style={`transition-delay: ${index * 70}ms`}
           src={sticker.src}
           alt=""
           width={sticker.width}
@@ -293,9 +293,8 @@ const controlButton =
       color-mix(in oklab, var(--color-blue) 14%, transparent);
   }
 
-  /* Desktop only: the card fades and grows in as the section scrolls into
-     view, rests at full size mid-screen and eases smaller on the way out; the
-     title follows. Phones and tablets get everything as-is, with no motion. */
+  /* Desktop only: the card settles into place as the section scrolls into
+     view and the title follows, both done well before the section is centred. Phones and tablets get everything as-is, with no motion. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
       .experience {
@@ -305,29 +304,21 @@ const controlButton =
       .experience-card {
         animation: experience-card linear both;
         animation-timeline: --experience;
-        animation-range: cover 0% cover 100%;
+        animation-range: cover 0% cover 35%;
       }
 
       .experience-overlay {
         animation: experience-fade linear both;
         animation-timeline: --experience;
-        animation-range: cover 30% cover 50%;
+        animation-range: cover 20% cover 35%;
       }
     }
   }
 
   @keyframes experience-card {
-    0% {
+    from {
       opacity: 0;
-      scale: 0.9;
-    }
-    40%,
-    60% {
-      opacity: 1;
-      scale: 1;
-    }
-    100% {
-      scale: 0.94;
+      scale: 0.95;
     }
   }
 

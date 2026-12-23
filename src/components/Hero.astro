@@ -25,6 +25,7 @@ const heroButton =
 <section
   class="relative isolate flex min-h-svh flex-col items-center overflow-hidden bg-linear-to-b from-blue via-blue to-cream px-5 pt-[clamp(11rem,27svh,15rem)] text-center max-lg:pt-[clamp(10.5rem,23svh,13rem)] [--building:90vw] [--mobile-logo-width:min(78vw,24rem)] sm:[--building:72vw] lg:[--building:min(62vw,62rem)]"
   id="top"
+  data-loop
   aria-labelledby="hero-title"
 >
   <button
@@ -55,7 +56,7 @@ const heroButton =
 
   <div class="relative z-2 flex flex-col items-center">
     <div class="relative flex flex-col items-center">
-      <span class="absolute right-0 bottom-full mb-3 animate-hero-enter bg-red py-1.5 pr-5 pl-6 text-sm font-black tracking-wide text-cream [animation-delay:140ms] [clip-path:polygon(0_0,calc(100%-0.75rem)_0,100%_50%,calc(100%-0.75rem)_100%,0_100%,0.75rem_50%)] motion-reduce:animate-none sm:text-base lg:text-xl">
+      <span class="absolute right-0 bottom-full mb-3 animate-hero-enter bg-red py-1.5 pr-5 pl-6 text-sm font-black tracking-wide text-cream [animation-delay:80ms] [clip-path:polygon(0_0,calc(100%-0.75rem)_0,100%_50%,calc(100%-0.75rem)_100%,0_100%,0.75rem_50%)] motion-reduce:animate-none sm:text-base lg:text-xl">
         {t.edition}
       </span>
       <h1 id="hero-title">
@@ -74,7 +75,7 @@ const heroButton =
         <span class="sr-only">{t.title}</span>
       </h1>
 
-      <p class="mt-5 animate-hero-enter text-sm font-black tracking-wide text-ink [animation-delay:260ms] motion-reduce:animate-none sm:mt-7 sm:text-base">
+      <p class="mt-5 animate-hero-enter text-sm font-black tracking-wide text-ink [animation-delay:140ms] motion-reduce:animate-none sm:mt-7 sm:text-base">
         {t.eventDates}
       </p>
       <p class="sr-only">{t.signupShort}</p>
@@ -86,14 +87,14 @@ const heroButton =
     >
       <a
         style={`background-image: url(${assetButtonSecondary})`}
-        class={`${heroButton} text-ink [animation-delay:460ms] lg:order-1`}
+        class={`${heroButton} text-ink [animation-delay:200ms] lg:order-1`}
         href={mentorsPageUrl}
       >
         {t.mentors.label}
       </a>
       <a
         style={`background-image: url(${assetButtonSecondary})`}
-        class={`${heroButton} text-ink [animation-delay:530ms] lg:order-3`}
+        class={`${heroButton} text-ink [animation-delay:260ms] lg:order-3`}
         href={sponsorPageUrl}
       >
         {t.sponsor}
@@ -105,7 +106,7 @@ const heroButton =
   <div class="relative z-1 -mx-5 mt-2 min-h-40 flex-1 self-stretch">
     <div
       aria-hidden="true"
-      class="absolute top-[45%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:500ms] motion-reduce:animate-none sm:top-[52%] lg:text-lg"
+      class="absolute top-[45%] left-[-4%] z-4 w-[108%] -rotate-5 animate-hero-enter overflow-hidden bg-cream py-3 text-sm font-black whitespace-nowrap text-ink [animation-delay:220ms] motion-reduce:animate-none sm:top-[52%] lg:text-lg"
     >
       <div class="flex w-max animate-ticker motion-reduce:animate-none">
         <span class="shrink-0 whitespace-nowrap">{t.marquee.repeat(2)}</span>
@@ -115,7 +116,7 @@ const heroButton =
       </div>
     </div>
     <a
-      class="absolute right-5 bottom-5 z-4 block w-14 transition-transform duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.96] motion-reduce:transform-none motion-reduce:transition-none sm:right-8 sm:bottom-8 sm:w-20"
+      class="absolute right-5 bottom-5 z-4 block w-14 transition-transform duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.96] motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none sm:right-8 sm:bottom-8 sm:w-20"
       href="https://gpul.org"
       aria-label="GPUL"
     >
