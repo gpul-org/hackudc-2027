@@ -21,7 +21,6 @@ const content = {
   es: {
     back: "Volver a HackUDC",
     backShort: "Volver",
-    kicker: "Patrocinio · HackUDC 2027",
     title: "Patrocina 36 horas de software libre en A Coruña.",
     intro:
       "En nuestra quinta edición, del 26 al 28 de febrero de 2027, reuniremos a 500 hackers en la Facultad de Informática de A Coruña. Con mentores, patrocinadores y organización seremos unas 600 personas.",
@@ -72,7 +71,6 @@ const content = {
   en: {
     back: "Back to HackUDC",
     backShort: "Back",
-    kicker: "Sponsorship · HackUDC 2027",
     title: "Sponsor 36 hours of open source in A Coruña.",
     intro:
       "For our fifth edition, on February 26–28, 2027, we will bring 500 hackers together at the Faculty of Computer Science in A Coruña. With mentors, sponsors and organizers, there will be about 600 of us.",
@@ -123,7 +121,6 @@ const content = {
   gl: {
     back: "Volver a HackUDC",
     backShort: "Volver",
-    kicker: "Patrocinio · HackUDC 2027",
     title: "Patrocina 36 horas de software libre na Coruña.",
     intro:
       "Na nosa quinta edición, do 26 ao 28 de febreiro de 2027, reuniremos 500 hackers na Facultade de Informática da Coruña. Con mentores, patrocinadores e organización seremos unhas 600 persoas.",
@@ -260,8 +257,7 @@ const features = [
   />
 
   <section class="page-wrap pt-4 pb-24" aria-labelledby="sponsors-title">
-    <p class="eyebrow text-red">{t.kicker}</p>
-    <div class="mt-6 grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+    <div class="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
       <div>
         <h1 id="sponsors-title" class="display-heading max-w-[14ch]">
           {t.title}
@@ -342,8 +338,7 @@ const features = [
     class="page-wrap pt-20 pb-[clamp(7rem,calc(18vw+1rem),13rem)] lg:pt-28 min-[96rem]:pb-28"
     aria-labelledby="packages-title"
   >
-    <p class="eyebrow text-red">HackUDC 2027</p>
-    <h2 id="packages-title" class="display-heading reveal mt-5" data-reveal>
+    <h2 id="packages-title" class="display-heading reveal" data-reveal>
       {t.packages}
     </h2>
     <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
