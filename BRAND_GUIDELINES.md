@@ -1,74 +1,75 @@
 # HackUDC 2027 brand guidelines
 
-This is the working rulebook for HackUDC 2027. It defines the visual and
-verbal system for digital, editorial, event, and partner communications.
+Rules for anyone designing or writing for HackUDC 2027, on the website and off
+it. The public version, with downloads, is the [brand page](https://hackudc.com/brand/).
 
-## Brand character
-
-HackUDC is open, technically capable, collaborative, and rooted in community.
-The identity balances clear engineering structure with warm, energetic cultural
-references.
-
-- Be direct, optimistic, and inclusive.
-- Favour clarity over decoration and confidence over hype.
-- Make participation, making, and collaboration feel accessible.
-- Use playful details as accents; keep information architecture practical.
+The HackUDC and GPUL names, logos, and illustrations belong to GPUL. Other
+events may not use them. For anything not covered here, write to
+hackudc@gpul.org.
 
 ## Logo
 
-Use only the supplied files in `src/assets/brand/`.
+There are three shapes in five colors, each as SVG and PNG. The files are in
+`public/brand/`, named `hackudc-2027-<shape>-<color>`, and
+`hackudc-2027-logos.zip` holds all of them. The website itself imports its own
+copies from `src/assets/brand/`.
 
-| Variant          | Use                                                 |
-| ---------------- | --------------------------------------------------- |
-| Navy horizontal  | Default mark on cream or light-blue surfaces.       |
-| Cream horizontal | Mark on ink or black surfaces.                      |
-| Navy vertical    | Narrow or stacked formats on light surfaces.        |
-| Cream vertical   | Narrow or stacked formats on ink or black surfaces. |
-| Mobile navy      | Compact light-surface layouts only.                 |
+| Shape        | Use                                                             |
+| ------------ | --------------------------------------------------------------- |
+| `horizontal` | Default.                                                        |
+| `compact`    | When the horizontal one doesn't fit or its text gets too small. |
+| `vertical`   | Narrow surfaces such as bottles. Prefer `compact` when it fits. |
 
-Horizontal is the general-use version. Use compact horizontal when fitting the
-horizontal name would make the text too small. Vertical is for narrow surfaces
-such as bottles or other merchandise; prefer compact horizontal when it fits.
+| Color   | Backgrounds                                                             |
+| ------- | ----------------------------------------------------------------------- |
+| `navy`  | Cream, white, or sky blue. Default.                                     |
+| `cream` | Navy or black.                                                          |
+| `blue`  | Navy. On other dark backgrounds, check that it reads well.              |
+| `red`   | Cream or white preferred; sky blue is allowed.                          |
+| `black` | Cream or white, only when navy clashes, e.g. next to other black logos. |
 
-All three formats (horizontal, compact horizontal, and vertical) follow these
-logo/background combinations:
+Leave clear space around the logo. On a photo, place it on an even area.
 
-| Logo colour | Backgrounds                                                                      |
-| ----------- | -------------------------------------------------------------------------------- |
-| Navy        | Sky blue or white. Primary version.                                              |
-| Cream       | Navy or black.                                                                   |
-| Red         | White preferred; light blue is also allowed.                                     |
-| Black       | White. Exceptional use when navy clashes with the composition.                   |
-| Sky blue    | Navy or other dark surfaces if the combination works and contrast is sufficient. |
+## Color palette
 
-Keep the logo intact, legible, and surrounded by clear space. Do not stretch,
-crop, rotate, redraw, add effects, place it on a low-contrast surface, or
-combine it with another wordmark.
-
-## Colour palette
-
-Use the named tokens from `src/styles/global.css` in all product work. Do not
-introduce raw colours into components.
+Use the tokens from `src/styles/global.css`. Do not put raw colors in
+components.
 
 |                                                     Swatch                                                      | Token    | Hex       | Role                                                       |
 | :-------------------------------------------------------------------------------------------------------------: | -------- | --------- | ---------------------------------------------------------- |
 | <span style="display:inline-block;width:4rem;height:1.5rem;background:#030846;border:1px solid #030846"></span> | `ink`    | `#030846` | Primary text, borders, and dark surfaces.                  |
-| <span style="display:inline-block;width:4rem;height:1.5rem;background:#bf2100;border:1px solid #bf2100"></span> | `red`    | `#bf2100` | High-attention accent and sponsorship identity.            |
-| <span style="display:inline-block;width:4rem;height:1.5rem;background:#a3d5ff;border:1px solid #030846"></span> | `blue`   | `#a3d5ff` | Open, light surface and secondary accent.                  |
+| <span style="display:inline-block;width:4rem;height:1.5rem;background:#bf2100;border:1px solid #bf2100"></span> | `red`    | `#bf2100` | Accent for what must stand out; sponsorship.               |
+| <span style="display:inline-block;width:4rem;height:1.5rem;background:#a3d5ff;border:1px solid #030846"></span> | `blue`   | `#a3d5ff` | Light surface, used less than `cream`.                     |
 | <span style="display:inline-block;width:4rem;height:1.5rem;background:#fafafa;border:1px solid #030846"></span> | `cream`  | `#fafafa` | Default light surface and text on dark/red surfaces.       |
 | <span style="display:inline-block;width:4rem;height:1.5rem;background:#f5dc8f;border:1px solid #030846"></span> | `yellow` | `#f5dc8f` | Reserved decorative highlight; use sparingly.              |
 | <span style="display:inline-block;width:4rem;height:1.5rem;background:#000000;border:1px solid #030846"></span> | `black`  | `#000000` | Technical exception only; prefer `ink` for interface text. |
 
+`gold`, `gold-deep`, and `gold-dark` also exist in the theme. They are only for the
+award details in the project deck and are not brand colors.
+
+### Text contrast
+
+Ratios are rounded down. WCAG AA asks for 4.5 for normal text and 3 for large text.
+
+| Text     | Background | Ratio | Use             |
+| -------- | ---------- | ----- | --------------- |
+| `ink`    | `cream`    | 17.8  | Any text        |
+| `ink`    | `blue`     | 11.9  | Any text        |
+| `cream`  | `ink`      | 17.8  | Any text        |
+| `cream`  | `red`      | 5.8   | Any text        |
+| `red`    | `cream`    | 5.8   | Any text        |
+| `red`    | `blue`     | 3.9   | Large text only |
+| `blue`   | `cream`    | 1.4   | Not for text    |
+| `yellow` | `cream`    | 1.2   | Not for text    |
+
+The red logo on sky blue is allowed, but small red text on sky blue is not.
+
 ### Alternative tones from hackOS
 
-The event software uses these sRGB mixes of brand tokens. They are acceptable
-for surfaces, secondary text and interface states; logo colours remain unchanged.
-The hex values below are rounded to 8-bit sRGB. Mix percentages total 100%.
-Cream means `#FAFAFA`, not pure white. Use the resulting HEX at 100% opacity
-in design tools, or `color-mix(in srgb, <colour> <percentage>, <colour>
-<percentage>)` in CSS. Element opacity depends on the background and is not
-a substitute for a solid mix. To derive other shades, adjust the ratio of the
-same two colours and check text contrast on the final surface.
+The event platform uses these mixes for surfaces, secondary text, and interface
+states. Do not use them in logos. Use the resulting hex at full opacity, or
+`color-mix(in srgb, …)` in CSS: lowering an element's opacity gives a different
+color on each background.
 
 | Tone        | Hex       | Mix                      | Use                                         |
 | ----------- | --------- | ------------------------ | ------------------------------------------- |
@@ -79,94 +80,68 @@ same two colours and check text contrast on the final surface.
 | Blue navy   | `#3B5087` | 65% `ink` + 35% `blue`   | Informational icons/text on light surfaces. |
 | Soft red    | `#DF988A` | 45% `red` + 55% `cream`  | Notices and actions on dark surfaces.       |
 
-### Colour application
+### Using color
 
-- `cream` is the default background; `ink` is the default text colour.
-- White and sky blue can both be background colours; use sky blue sparingly.
-- Use `blue` for spacious, light surfaces and `red` for high-attention brand
-  moments, especially sponsorship.
-- Use one dominant surface colour per composition. Let `ink`, `cream`, or a
-  single accent create the hierarchy.
-- On light surfaces, use `ink` borders and dividers, optionally with reduced
-  opacity. On ink or red surfaces, use `cream` borders and dividers.
-- Yellow is an accent signal, never a general-purpose text or background
-  colour.
-- Keep transitions between colour surfaces flat. Do not use gradients as a
-  general separator.
-
-### Red and light blue
-
-The red logo may appear on white (preferred) or light blue. This logo rule
-is separate from text accessibility: check contrast for each text/background
-combination and prefer ink for body text on light blue.
+- `cream` is the default background and `ink` the default text color.
+- Use one main background color and one accent per design.
+- Borders are `ink` on light surfaces and `cream` on `ink` or `red`.
+- `yellow` is for small details, never for text or large backgrounds.
+- Prefer flat color. The hero's fade to `cream` and the floating navigation's
+  glass are the exceptions; do not add more.
 
 ## Typography
 
-| Role               | Typeface                                           | Direction                                               |
-| ------------------ | -------------------------------------------------- | ------------------------------------------------------- |
-| Display            | Arvo, with the supplied serif fallback stack       | Major headlines, section titles, and prominent numbers. |
-| Interface and body | Inter, with the supplied sans-serif fallback stack | Navigation, labels, CTAs, metadata, and paragraphs.     |
+| Typeface | Use                                                          |
+| -------- | ------------------------------------------------------------ |
+| Arvo     | Headings and large numbers. Not for paragraphs or small text |
+| Inter    | Paragraphs, navigation, buttons, and labels.                 |
 
-- Use serif display type for hierarchy, not dense interface text.
-- Headlines are compact and balanced with tight leading. Body copy has
-  generous line-height and a limited reading measure.
-- Small labels may be uppercase, black weight, and widely tracked. Store copy
-  in natural case and apply uppercase in presentation.
-- Use tabular figures for prices, counts, dates, or values that may change.
-- Do not introduce additional typefaces, decorative display fonts, or thin
-  weights for small text.
+- Do not add typefaces. The "Sold out" banner in the hero is lettering drawn
+  with Roboto, not a third brand typeface.
+- Write copy in natural case and apply uppercase with CSS.
+- Use tabular figures for prices, counts, and dates that may change.
 
-## Layout and graphic language
+## Layout and illustration
 
-- Build compositions from confident colour blocks, generous whitespace, and
-  strong horizontal or vertical alignment.
-- Use `ink` outlines to give frames and illustrated objects a clear,
-  engineered edge.
-- Rounded pills are for compact controls and labels. Larger content surfaces
-  stay square or lightly framed rather than becoming soft cards.
-- Use coastal and technical motifs—navigation, light, buildings, tools, and
-  making—as supporting illustration, never as a substitute for information.
-- Keep imagery graphic and purposeful: flat brand colours, clear silhouettes,
-  and limited visual layers.
-- Avoid decorative gradients, glass effects, glow, photorealistic stock
-  imagery, or a mix of unrelated illustration styles.
+- Buttons, frames, and large sections are square. Rounded corners are for
+  controls, labels, and cards that hold photos or figures.
+- Illustrations are drawn with flat brand colors and clear outlines. Do not mix
+  in stock imagery or another illustration style.
+- Check every design on a phone.
 
-## Buttons and interaction
+## Motion
 
-- Primary actions use an `ink` surface with `cream` text; an optional hover
-  state may use `red`.
-- Secondary actions use a `cream` surface with `ink` text; an optional hover
-  state may use `blue`.
-- Use a clear verb for every action label. Keep labels short and specific.
-- Interaction feedback should be subtle and quick. It must never be the only
-  indication of state.
-- Focus indicators are required and use the red brand accent.
+- Content appears once, with the shared `reveal` utility. Do not write a
+  separate entrance animation for each section.
+- Endless loops carry `data-loop`, so they stop off screen.
+- With reduced motion on, everything is visible and still.
 
-## Voice and copy
+## Writing
 
-- Write in plain, active language. Prefer concrete verbs: “Join”, “Build”,
-  “Create”, “Download”, and “Contact”.
-- Be welcoming to newcomers without talking down to experienced participants.
-- Keep instructions short, practical, and free of unnecessary jargon.
-- Use the same term for the same thing across a journey.
-- Avoid corporate filler, exclusionary language, and exaggerated claims.
+- Write HackUDC and hackOS with this capitalization.
+- Use American English. In Spanish and Galician, "hackathon" is masculine.
+- Headings give information: "Arvo for headings, Inter for everything else",
+  not "Typography".
+- Say what people can do and how. "Form a team of up to four people" says more
+  than "enjoy a unique experience".
+- Start button labels with a verb.
+- Do not repeat "HackUDC" as a label next to the logo.
 
-## Accessibility and quality checks
+## Accessibility
 
-- Check every text/background pair for readable contrast, especially small
-  labels and text placed on coloured surfaces.
-- Do not encode essential information through colour alone.
-- Preserve semantic headings, descriptive links, keyboard access, and visible
-  focus states.
-- Respect reduced-motion preferences. Motion should support hierarchy, not
-  distract from content.
-- Test brand applications at narrow and wide sizes before release.
+- Do not rely on color, motion, or hover alone to give information.
+- Everything works with a keyboard and has a visible focus state.
+- Images that carry information have alt text; decorative ones are hidden from
+  screen readers.
 
-## Do and do not
+## Do and don't
 
-| Do                                                        | Do not                                              |
-| --------------------------------------------------------- | --------------------------------------------------- |
-| Use the supplied logo variant with a contrasting surface. | Distort, or decorate the logo.                      |
-| Create hierarchy with `ink`, `cream`, and one accent.     | Combine several accent colours in one view.         |
-| Use bold labels and restrained graphic motifs.            | Add gradients, glows, or ornamental effects.        |
-| Keep interfaces clear, direct, and keyboard-accessible.   | Depend on colour or animation to communicate state. |
+| Do                                                      | Don't                                                   |
+| ------------------------------------------------------- | ------------------------------------------------------- |
+| Leave space around the logo.                            | Push it against text, edges, or other logos.            |
+| Keep its proportions.                                   | Stretch, crop, or rotate it.                            |
+| Place it on one of the backgrounds listed above.        | Place it on a color where it barely shows.              |
+| Use the supplied files.                                 | Redraw it, change its colors, or add shadows.           |
+| Use the HackUDC logo for the event, hackOS for the app. | Join the logo with another one to make a new mark.      |
+| Use a single accent color in each design.               | Use yellow for text or large backgrounds.               |
+| Ask at hackudc@gpul.org when a case isn't covered.      | Use the name, logo, or illustrations for another event. |

@@ -36,12 +36,16 @@ export type Copy = {
     shapes: [string, string][];
     colorVariants: [string, string][];
     backgrounds: [string, string][];
-    logoColor: string;
     previewBackground: string;
     shapeDescriptions: [string, string][];
     get: string;
     usage: string;
-    rules: [string, string][];
+    doLabel: string;
+    dontLabel: string;
+    /** What to do and what to avoid, drawn side by side. */
+    logoPairs: [string, string][];
+    dos: string[];
+    donts: string[];
     colors: string;
     colorIntro: string;
     mixTitle: string;
@@ -58,6 +62,14 @@ export type Copy = {
     voiceBody: string;
     access: string;
     accessBody: string;
+    contrastTitle: string;
+    contrastIntro: string;
+    contrastSample: string;
+    contrastOn: string;
+    /** Any text, large text only, not for text. */
+    contrastLevels: [string, string, string];
+    copyHex: string;
+    copiedHex: string;
   };
 
   legalContents: string;
@@ -226,22 +238,21 @@ export const copy: Record<Locale, Copy> = {
       contact: "Tengo una duda",
     },
     brand: {
-      logoColor: "Color del logo",
       previewBackground: "Fondo de la vista previa",
       shapeDescriptions: [
-        ["horizontal", "La versión de uso general."],
+        ["horizontal", "Es la versión habitual."],
         [
           "compact",
-          "Úsalo cuando ajustar el nombre en horizontal al espacio disponible haga que el texto quede demasiado pequeño.",
+          "Para cuando el horizontal no cabe o el nombre queda demasiado pequeño.",
         ],
         [
           "vertical",
-          "Para superficies estrechas, como botellas u otros artículos de merchandising. Si cabe, utiliza el horizontal compacto.",
+          "Para superficies estrechas, como una botella. Si cabe el horizontal compacto, usa ese.",
         ],
       ],
       backgrounds: [
-        ["blue", "Fondo azul claro"],
-        ["cream", "Fondo blanco"],
+        ["blue", "Fondo azul cielo"],
+        ["cream", "Fondo crema"],
         ["ink", "Fondo azul marino"],
         ["black", "Fondo negro"],
       ],
@@ -251,43 +262,61 @@ export const copy: Record<Locale, Copy> = {
         ["vertical", "Vertical"],
       ],
       colorVariants: [
-        ["navy", "Azul marino · Opción habitual. Sobre blanco o azul claro."],
+        [
+          "navy",
+          "Azul marino · La opción habitual. Sobre crema, blanco o azul cielo.",
+        ],
         ["cream", "Crema · Sobre azul marino o negro."],
         [
           "blue",
           "Azul cielo · Sobre azul marino. En otros fondos oscuros, comprueba que se lea bien.",
         ],
-        [
-          "red",
-          "Rojo · Preferiblemente sobre blanco. También sobre azul claro.",
-        ],
+        ["red", "Rojo · Mejor sobre crema o blanco. También sobre azul cielo."],
         [
           "black",
-          "Negro · Sobre blanco. Solo si el azul marino desentona, por ejemplo junto a otras marcas negras.",
+          "Negro · Sobre crema o blanco. Solo si el azul marino desentona, por ejemplo junto a otras marcas negras.",
         ],
       ],
       title: "Guía de marca",
       intro: "Logos y pautas de uso para publicar sobre HackUDC 2027.",
-      download: "Descargar todos los logos",
-      logos: "Logotipos",
+      download: "Descargar los 15 logos",
+      logos: "15 versiones del logo, en SVG y PNG",
       formats:
-        "SVG para impresión y diseño; PNG para presentaciones y redes. Descarga el logo sin fondo. Los círculos cambian solo el fondo de la vista previa.",
+        "Usa SVG para imprenta y diseño, y PNG para presentaciones y redes. Todos se descargan con fondo transparente: los círculos solo cambian el fondo de la vista previa.",
       get: "Descargar",
-      usage: "Uso del logotipo",
-      rules: [
-        ["Deja margen", "Separa el logo de textos, bordes y otras marcas."],
+      usage: "Qué hacer y qué evitar con la marca",
+      doLabel: "Sí",
+      dontLabel: "No",
+      logoPairs: [
         [
-          "No modifiques el logo",
-          "Mantén las proporciones y usa los colores de estos archivos. No lo recortes, gires ni añadas sombras.",
+          "Deja espacio alrededor del logo.",
+          "No lo pegues a textos, bordes u otras marcas.",
+        ],
+        ["Mantén sus proporciones.", "No lo estires, recortes ni gires."],
+        [
+          "Ponlo sobre uno de los fondos indicados arriba.",
+          "No lo pongas sobre un color con el que apenas se vea.",
         ],
         [
-          "Comprueba el fondo",
-          "Usa las combinaciones indicadas. Si lo colocas sobre una fotografía, busca una zona uniforme donde se lea completo.",
+          "Usa el archivo tal como lo descargas.",
+          "No cambies sus colores ni añadas sombras.",
         ],
       ],
-      colors: "Colores",
+      dos: [
+        "Sobre una foto, coloca el logo en una zona uniforme donde se lea completo.",
+        "Destaca con un solo color en cada diseño.",
+        "Usa el logo de HackUDC para el evento y el de hackOS para la plataforma.",
+        "Si tu caso no aparece aquí, escribe a hackudc@gpul.org.",
+      ],
+      donts: [
+        "No uses el nombre, el logo ni las ilustraciones de HackUDC para otro evento. Son de GPUL.",
+        "No juntes el logo con otro para crear una marca nueva.",
+        "No redibujes el logo ni las ilustraciones.",
+        "No uses el amarillo para textos ni para fondos grandes.",
+      ],
+      colors: "Azul marino para el texto, rojo para destacar",
       colorIntro:
-        "Usa azul marino para texto. Blanco y azul cielo pueden usarse como fondos, pero evita abusar del azul cielo. El rojo sirve para destacar y el amarillo para pequeños detalles. Reserva el negro para los casos en que el azul marino no encaje.",
+        "Crema y azul cielo son los colores de fondo; el crema es el habitual. El amarillo queda para detalles pequeños y el negro, para cuando el azul marino no encaje. Pulsa un código para copiarlo.",
       colorNames: [
         "Azul marino",
         "Crema",
@@ -296,48 +325,63 @@ export const copy: Record<Locale, Copy> = {
         "Amarillo",
         "Negro",
       ],
-      type: "Tipografía",
+      type: "Arvo para títulos, Inter para el resto",
       fonts: [
-        ["Arvo", "Para títulos. No la uses en párrafos ni textos pequeños."],
+        [
+          "Arvo",
+          "Para títulos y cifras grandes. En párrafos y textos pequeños cuesta leerla.",
+        ],
         ["Inter", "Para párrafos, botones y etiquetas."],
       ],
       voice: "Cómo escribir sobre HackUDC",
       voiceBody:
-        "Escribe HackUDC, con esta capitalización. Explica qué puede hacer la gente y cómo participar. «Forma un equipo de hasta cuatro personas» dice más que «vive una experiencia única».",
-      access: "Una marca para todo el mundo",
+        "Escribe HackUDC y hackOS con estas mayúsculas. En español, «hackathon» va en masculino: un hackathon. Explica qué puede hacer la gente y cómo participar: «Forma un equipo de hasta cuatro personas» dice más que «vive una experiencia única».",
+      access: "Antes de publicar, comprueba que se puede leer",
       accessBody:
-        "HackUDC es un evento para todo el mundo. Su marca también debe serlo. Usa texto que se lea bien, con suficiente contraste y sin depender solo del color. Revisa el diseño en móvil y añade texto alternativo a las imágenes informativas. En medios digitales, permite navegar con teclado y respeta las preferencias de movimiento reducido.",
-      whoTitle: "Quiénes somos",
+        "Mira el diseño en un móvil y revisa el contraste con la tabla de colores. No uses solo el color para dar información y añade texto alternativo a las imágenes que la contengan. En una web, tiene que poder usarse con teclado y respetar la opción de reducir el movimiento.",
+      whoTitle: "HackUDC es el hackathon de software libre de GPUL",
       whoIntro:
-        "HackUDC es un hackathon organizado por la comunidad de GPUL y hecho posible gracias a sus patrocinadores. Se celebra en los espacios cedidos por la Facultad de Informática de la Universidade da Coruña. Después de participar en hackathones fuera y ver lo que otras personas construían, sentimos que Galicia necesitaba un lugar así. Aquí hay mucho talento esperando una oportunidad para mostrar lo que puede hacer.",
+        "HackUDC dura 36 horas y lo organiza GPUL, una asociación de software libre con sede en la Facultad de Informática de la Universidade da Coruña. La facultad cede el espacio y los patrocinadores ayudan a pagarlo. Lo empezamos porque habíamos participado en hackathones fuera y queríamos uno en Galicia.",
       whoBody:
-        "Queremos que HackUDC ayude a aprender, construir los primeros proyectos y abrirse camino profesionalmente. GPUL es una asociación de software libre, y creemos que se avanza mejor en comunidad. Por eso los proyectos se publican como software libre: para compartir lo aprendido y que otras personas puedan continuar el trabajo. Lo que empieza aquí puede llevar a una comunidad, un primer trabajo o algo propio, desde Galicia.",
-      alternativeTitle: "Variaciones de color",
+        "Mucha gente viene a aprender y a hacer su primer proyecto. Todos se publican con licencia libre, para que otras personas puedan usarlos y continuarlos. En la primera edición, en 2023, hubo 53 hackers; en la de 2026, 437.",
+      alternativeTitle: "Tonos para fondos e interfaces",
       alternativeIntro:
-        "Los tonos más claros pueden usarse como fondos; las variaciones de navy y rojo, en interfaces. Mantén los colores originales en los logos.",
+        "Salen de mezclar los colores principales. No los uses en los logos.",
       alternatives: [
         ["Azul cielo · 35%", "Para controles y zonas seleccionadas."],
         ["Azul cielo · 15%", "Para fondos secundarios."],
         ["Azul cielo · 12%", "Para fondos de página."],
-        ["Navy · 72%", "Para texto secundario sobre fondos claros."],
+        ["Azul marino · 72%", "Para texto secundario sobre fondos claros."],
         [
-          "Navy · 65% + azul cielo",
+          "Azul marino · 65%",
           "Para iconos y textos informativos sobre fondos claros.",
         ],
         ["Rojo · 45%", "Para avisos y acciones sobre fondos oscuros."],
       ],
       mixTitle: "Cómo mezclarlos",
       mixBody:
-        "Mezcla los dos colores en las proporciones indicadas o usa el HEX con opacidad al 100%. Ajusta la proporción para otros tonos y comprueba el contraste. Mantén los colores de los logos.",
+        "Usa el código HEX tal cual, sin bajarle la opacidad. Si necesitas otro tono, cambia la proporción de la mezcla y comprueba el contraste.",
       mixCss: "Ejemplo CSS",
       recipes: [
         ["Azul cielo", "35% azul cielo + 65% crema"],
         ["Azul cielo", "15% azul cielo + 85% crema"],
         ["Azul cielo", "12% azul cielo + 88% crema"],
-        ["Navy", "72% navy + 28% crema"],
-        ["Navy + azul cielo", "65% navy + 35% azul cielo"],
+        ["Azul marino", "72% azul marino + 28% crema"],
+        ["Azul marino", "65% azul marino + 35% azul cielo"],
         ["Rojo", "45% rojo + 55% crema"],
       ],
+      contrastTitle: "Qué texto se lee sobre cada fondo",
+      contrastIntro:
+        "La cifra es el contraste entre los dos colores. Las pautas de accesibilidad WCAG (nivel AA) piden al menos 4,5 para texto normal y 3 para texto grande.",
+      contrastSample: "Texto",
+      contrastOn: "sobre",
+      contrastLevels: [
+        "Sirve para cualquier texto",
+        "Solo para texto grande",
+        "No lo uses para texto",
+      ],
+      copyHex: "Copiar",
+      copiedHex: "Copiado",
     },
     legalContents: "En esta página",
     homeDescription:
@@ -657,22 +701,21 @@ export const copy: Record<Locale, Copy> = {
       contact: "I have a question",
     },
     brand: {
-      logoColor: "Logo color",
       previewBackground: "Preview background",
       shapeDescriptions: [
-        ["horizontal", "The general-use version."],
+        ["horizontal", "The usual version."],
         [
           "compact",
-          "Use it when fitting the horizontal name into the available space would make the text too small.",
+          "For when the horizontal one doesn’t fit or the name gets too small.",
         ],
         [
           "vertical",
-          "For narrow surfaces, such as bottles or other merchandise. Prefer compact horizontal when it fits.",
+          "For narrow surfaces, such as a bottle. If the compact horizontal fits, use that instead.",
         ],
       ],
       backgrounds: [
-        ["blue", "Light blue background"],
-        ["cream", "White background"],
+        ["blue", "Sky blue background"],
+        ["cream", "Cream background"],
         ["ink", "Navy background"],
         ["black", "Black background"],
       ],
@@ -682,83 +725,116 @@ export const copy: Record<Locale, Copy> = {
         ["vertical", "Vertical"],
       ],
       colorVariants: [
-        ["navy", "Navy · The default. On white or light blue."],
+        ["navy", "Navy · The usual choice. On cream, white or sky blue."],
         ["cream", "Cream · On navy or black."],
         [
           "blue",
-          "Sky blue · On navy. Check readability before using other dark backgrounds.",
+          "Sky blue · On navy. On other dark backgrounds, check that it reads well.",
         ],
-        ["red", "Red · Prefer white. Light blue also works."],
+        ["red", "Red · Best on cream or white. Sky blue also works."],
         [
           "black",
-          "Black · On white. Only when navy clashes, for example alongside other black logos.",
+          "Black · On cream or white. Only when navy clashes, for example next to other black logos.",
         ],
       ],
       title: "Brand guidelines",
       intro: "Logos and usage guidelines for publishing about HackUDC 2027.",
-      download: "Download all logos",
-      logos: "Logos",
+      download: "Download all 15 logos",
+      logos: "15 versions of the logo, in SVG and PNG",
       formats:
-        "SVG for print and design; PNG for presentations and social posts. Downloads have transparent backgrounds. The circles change only the preview background.",
+        "Use SVG for print and design, and PNG for presentations and social posts. Every file has a transparent background: the circles only change the preview.",
       get: "Download",
-      usage: "Using the logo",
-      rules: [
-        ["Leave space", "Keep the logo clear of text, edges and other logos."],
+      usage: "Brand do’s and don’ts",
+      doLabel: "Do",
+      dontLabel: "Don’t",
+      logoPairs: [
         [
-          "Keep the logo intact",
-          "Preserve its proportions and use the colors in these files. Do not crop, rotate or add shadows.",
+          "Leave space around the logo.",
+          "Don’t push it against text, edges or other logos.",
+        ],
+        ["Keep its proportions.", "Don’t stretch, crop or rotate it."],
+        [
+          "Place it on one of the backgrounds listed above.",
+          "Don’t place it on a color where it barely shows.",
         ],
         [
-          "Check the background",
-          "Use the combinations shown. On photographs, choose an even area where the whole logo is readable.",
+          "Use the file as you download it.",
+          "Don’t change its colors or add shadows.",
         ],
       ],
-      colors: "Colors",
+      dos: [
+        "On a photo, place the logo on an even area where all of it can be read.",
+        "Use a single accent color in each design.",
+        "Use the HackUDC logo for the event and the hackOS one for the platform.",
+        "If your case isn’t here, write to hackudc@gpul.org.",
+      ],
+      donts: [
+        "Don’t use the HackUDC name, logo or illustrations for another event. They belong to GPUL.",
+        "Don’t join the logo with another one to make a new mark.",
+        "Don’t redraw the logo or the illustrations.",
+        "Don’t use yellow for text or large backgrounds.",
+      ],
+      colors: "Navy for text, red for emphasis",
       colorIntro:
-        "Use navy for text. White and sky blue can both be background colors, but use sky blue sparingly. Red adds emphasis; yellow is for small details. Reserve black for cases where navy does not fit.",
+        "Cream and sky blue are the background colors, and cream is the default. Yellow is for small details, and black for when navy doesn’t fit. Click a code to copy it.",
       colorNames: ["Navy", "Cream", "Sky blue", "Red", "Yellow", "Black"],
-      type: "Typography",
+      type: "Arvo for headings, Inter for everything else",
       fonts: [
-        ["Arvo", "For headings. Avoid it in paragraphs and small text."],
+        [
+          "Arvo",
+          "For headings and large numbers. It is hard to read in paragraphs and small text.",
+        ],
         ["Inter", "For paragraphs, buttons and labels."],
       ],
       voice: "Writing about HackUDC",
       voiceBody:
-        "Write HackUDC with this capitalization. Explain what people can do and how to take part. “Form a team of up to four people” says more than “enjoy a unique experience”.",
-      access: "A brand for everyone",
+        "Write HackUDC and hackOS with this capitalization, and use American English. Explain what people can do and how to take part: “Form a team of up to four people” says more than “enjoy a unique experience.”",
+      access: "Before publishing, check that people can read it",
       accessBody:
-        "HackUDC is an event for everyone. Its brand should be too. Make text readable, use sufficient contrast and do not rely on color alone. Check designs on mobile and add alt text to informative images. In digital media, support keyboard navigation and respect reduced-motion preferences.",
-      whoTitle: "Who we are",
+        "Look at the design on a phone and check its contrast against the color table. Don’t rely on color alone to give information, and add alt text to images that contain any. A website has to work with a keyboard and respect the reduced-motion setting.",
+      whoTitle: "HackUDC is GPUL’s open source hackathon",
       whoIntro:
-        "HackUDC is a hackathon organized by the GPUL community and made possible by its sponsors. It takes place in spaces provided by the Faculty of Computer Science of the Universidade da Coruña. After taking part in hackathons elsewhere and seeing what people were building, we felt Galicia needed a place like that too. There is a lot of talent here waiting for a chance to show what it can do.",
+        "HackUDC lasts 36 hours and is organized by GPUL, a free software association based at the Faculty of Computer Science of the Universidade da Coruña. The faculty provides the space and sponsors help pay for it. We started it because we had taken part in hackathons elsewhere and wanted one in Galicia.",
       whoBody:
-        "We want HackUDC to help people learn, build their first projects and find a path into a career. GPUL is a free and open-source software association, and we believe progress is better made in community. That is why projects are published as free software: to share what we learn and let others continue the work. What starts here can lead to a community, a first job or something of your own, from Galicia.",
-      alternativeTitle: "Color variations",
+        "Many people come to learn and build their first project. Every project is published under an open source license, so others can use it and carry it on. The first edition, in 2023, had 53 hackers; 2026 had 437.",
+      alternativeTitle: "Shades for backgrounds and interfaces",
       alternativeIntro:
-        "Lighter shades can be used for backgrounds; adjusted navy and red tones can be used in interfaces. Keep the original colors in logos.",
+        "They are mixes of the main colors. Don’t use them in the logos.",
       alternatives: [
         ["Sky blue · 35%", "For controls and selected areas."],
         ["Sky blue · 15%", "For secondary backgrounds."],
         ["Sky blue · 12%", "For page backgrounds."],
         ["Navy · 72%", "For secondary text on light backgrounds."],
         [
-          "Navy · 65% + sky blue",
-          "For information icons and text on light backgrounds.",
+          "Navy · 65%",
+          "For informational icons and text on light backgrounds.",
         ],
         ["Red · 45%", "For notices and actions on dark backgrounds."],
       ],
       mixTitle: "How to mix them",
       mixBody:
-        "Mix the two colors in the proportions shown, or use the HEX code at 100% opacity. Adjust the ratio for other shades and check contrast. Keep logo colors unchanged.",
+        "Use the HEX code as it is, without lowering its opacity. If you need another shade, change the ratio of the mix and check the contrast.",
       mixCss: "CSS example",
       recipes: [
         ["Sky blue", "35% sky blue + 65% cream"],
         ["Sky blue", "15% sky blue + 85% cream"],
         ["Sky blue", "12% sky blue + 88% cream"],
         ["Navy", "72% navy + 28% cream"],
-        ["Navy + sky blue", "65% navy + 35% sky blue"],
+        ["Navy", "65% navy + 35% sky blue"],
         ["Red", "45% red + 55% cream"],
       ],
+      contrastTitle: "Which text is readable on each background",
+      contrastIntro:
+        "The number is the contrast between the two colors. The WCAG accessibility guidelines (level AA) ask for at least 4.5 for normal text and 3 for large text.",
+      contrastSample: "Text",
+      contrastOn: "on",
+      contrastLevels: [
+        "Fine for any text",
+        "Large text only",
+        "Don’t use for text",
+      ],
+      copyHex: "Copy",
+      copiedHex: "Copied",
     },
     legalContents: "On this page",
     homeDescription:
@@ -1075,22 +1151,21 @@ export const copy: Record<Locale, Copy> = {
       contact: "Teño unha dúbida",
     },
     brand: {
-      logoColor: "Cor do logo",
       previewBackground: "Fondo da vista previa",
       shapeDescriptions: [
-        ["horizontal", "A versión de uso xeral."],
+        ["horizontal", "É a versión habitual."],
         [
           "compact",
-          "Úsao cando axustar o nome en horizontal ao espazo dispoñible faga que o texto quede demasiado pequeno.",
+          "Para cando o horizontal non cabe ou o nome queda demasiado pequeno.",
         ],
         [
           "vertical",
-          "Para superficies estreitas, como botellas ou outros artigos de merchandising. Se cabe, utiliza o horizontal compacto.",
+          "Para superficies estreitas, como unha botella. Se cabe o horizontal compacto, usa ese.",
         ],
       ],
       backgrounds: [
-        ["blue", "Fondo azul claro"],
-        ["cream", "Fondo branco"],
+        ["blue", "Fondo azul ceo"],
+        ["cream", "Fondo crema"],
         ["ink", "Fondo azul mariño"],
         ["black", "Fondo negro"],
       ],
@@ -1100,7 +1175,10 @@ export const copy: Record<Locale, Copy> = {
         ["vertical", "Vertical"],
       ],
       colorVariants: [
-        ["navy", "Azul mariño · Opción habitual. Sobre branco ou azul claro."],
+        [
+          "navy",
+          "Azul mariño · A opción habitual. Sobre crema, branco ou azul ceo.",
+        ],
         ["cream", "Crema · Sobre azul mariño ou negro."],
         [
           "blue",
@@ -1108,35 +1186,53 @@ export const copy: Record<Locale, Copy> = {
         ],
         [
           "red",
-          "Vermello · Preferiblemente sobre branco. Tamén sobre azul claro.",
+          "Vermello · Mellor sobre crema ou branco. Tamén sobre azul ceo.",
         ],
         [
           "black",
-          "Negro · Sobre branco. Só se o azul mariño desentoa, por exemplo xunto a outras marcas negras.",
+          "Negro · Sobre crema ou branco. Só se o azul mariño desentoa, por exemplo xunto a outras marcas negras.",
         ],
       ],
       title: "Guía de marca",
       intro: "Logos e pautas de uso para publicar sobre HackUDC 2027.",
-      download: "Descargar todos os logos",
-      logos: "Logotipos",
+      download: "Descargar os 15 logos",
+      logos: "15 versións do logo, en SVG e PNG",
       formats:
-        "SVG para impresión e deseño; PNG para presentacións e redes. Descarga o logo sen fondo. Os círculos cambian só o fondo da vista previa.",
+        "Usa SVG para imprenta e deseño, e PNG para presentacións e redes. Todos se descargan con fondo transparente: os círculos só cambian o fondo da vista previa.",
       get: "Descargar",
-      usage: "Uso do logotipo",
-      rules: [
-        ["Deixa marxe", "Separa o logo de textos, bordos e outras marcas."],
+      usage: "Que facer e que evitar coa marca",
+      doLabel: "Si",
+      dontLabel: "Non",
+      logoPairs: [
         [
-          "Non modifiques o logo",
-          "Mantén as proporcións e usa as cores destes ficheiros. Non o recortes, xires nin engadas sombras.",
+          "Deixa espazo arredor do logo.",
+          "Non o pegues a textos, bordos ou outras marcas.",
+        ],
+        ["Mantén as súas proporcións.", "Non o estires, recortes nin xires."],
+        [
+          "Pono sobre un dos fondos indicados arriba.",
+          "Non o poñas sobre unha cor coa que apenas se vexa.",
         ],
         [
-          "Comproba o fondo",
-          "Usa as combinacións indicadas. Se o colocas sobre unha fotografía, busca unha zona uniforme onde se lea completo.",
+          "Usa o ficheiro tal como o descargas.",
+          "Non cambies as súas cores nin engadas sombras.",
         ],
       ],
-      colors: "Cores",
+      dos: [
+        "Sobre unha foto, coloca o logo nunha zona uniforme onde se lea completo.",
+        "Destaca cunha soa cor en cada deseño.",
+        "Usa o logo de HackUDC para o evento e o de hackOS para a plataforma.",
+        "Se o teu caso non aparece aquí, escribe a hackudc@gpul.org.",
+      ],
+      donts: [
+        "Non uses o nome, o logo nin as ilustracións de HackUDC para outro evento. Son de GPUL.",
+        "Non xuntes o logo con outro para crear unha marca nova.",
+        "Non redebuxes o logo nin as ilustracións.",
+        "Non uses o amarelo para textos nin para fondos grandes.",
+      ],
+      colors: "Azul mariño para o texto, vermello para destacar",
       colorIntro:
-        "Usa azul mariño para texto. Branco e azul ceo poden usarse como fondos, pero evita abusar do azul ceo. O vermello serve para destacar e o amarelo para pequenos detalles. Reserva o negro para os casos en que o azul mariño non encaixe.",
+        "Crema e azul ceo son as cores de fondo; o crema é o habitual. O amarelo queda para detalles pequenos e o negro, para cando o azul mariño non encaixe. Preme un código para copialo.",
       colorNames: [
         "Azul mariño",
         "Crema",
@@ -1145,48 +1241,63 @@ export const copy: Record<Locale, Copy> = {
         "Amarelo",
         "Negro",
       ],
-      type: "Tipografía",
+      type: "Arvo para títulos, Inter para o resto",
       fonts: [
-        ["Arvo", "Para títulos. Non a uses en parágrafos nin textos pequenos."],
+        [
+          "Arvo",
+          "Para títulos e cifras grandes. En parágrafos e textos pequenos custa lela.",
+        ],
         ["Inter", "Para parágrafos, botóns e etiquetas."],
       ],
       voice: "Como escribir sobre HackUDC",
       voiceBody:
-        "Escribe HackUDC, con esta capitalización. Explica que pode facer a xente e como participar. «Forma un equipo de ata catro persoas» di máis que «vive unha experiencia única».",
-      access: "Unha marca para todo o mundo",
+        "Escribe HackUDC e hackOS con estas maiúsculas. En galego, «hackathon» vai en masculino: un hackathon. Explica que pode facer a xente e como participar: «Forma un equipo de ata catro persoas» di máis que «vive unha experiencia única».",
+      access: "Antes de publicar, comproba que se pode ler",
       accessBody:
-        "HackUDC é un evento para todo o mundo. A súa marca tamén debe selo. Usa texto que se lea ben, con contraste suficiente e sen depender só da cor. Revisa o deseño no móbil e engade texto alternativo ás imaxes informativas. En medios dixitais, permite navegar co teclado e respecta as preferencias de movemento reducido.",
-      whoTitle: "Quen somos",
+        "Mira o deseño nun móbil e revisa o contraste coa táboa de cores. Non uses só a cor para dar información e engade texto alternativo ás imaxes que a conteñan. Nunha web, ten que poder usarse co teclado e respectar a opción de reducir o movemento.",
+      whoTitle: "HackUDC é o hackathon de software libre de GPUL",
       whoIntro:
-        "HackUDC é un hackathon organizado pola comunidade de GPUL e feito posible grazas aos seus patrocinadores. Celébrase nos espazos cedidos pola Facultade de Informática da Universidade da Coruña. Despois de participar en hackathones fóra e ver o que outras persoas construían, sentimos que Galicia necesitaba un lugar así. Aquí hai moito talento agardando unha oportunidade para mostrar o que pode facer.",
+        "HackUDC dura 36 horas e organízao GPUL, unha asociación de software libre con sede na Facultade de Informática da Universidade da Coruña. A facultade cede o espazo e os patrocinadores axudan a pagalo. Empezámolo porque participaramos en hackathons fóra e queriamos un en Galicia.",
       whoBody:
-        "Queremos que HackUDC axude a aprender, construír os primeiros proxectos e abrirse camiño profesionalmente. GPUL é unha asociación de software libre, e cremos que se avanza mellor en comunidade. Por iso os proxectos publícanse como software libre: para compartir o aprendido e que outras persoas poidan continuar o traballo. O que comeza aquí pode levar a unha comunidade, un primeiro traballo ou algo propio, desde Galicia.",
-      alternativeTitle: "Variacións de cor",
+        "Moita xente vén aprender e facer o seu primeiro proxecto. Todos se publican con licenza libre, para que outras persoas poidan usalos e continualos. Na primeira edición, en 2023, houbo 53 hackers; na de 2026, 437.",
+      alternativeTitle: "Tons para fondos e interfaces",
       alternativeIntro:
-        "Os tons máis claros poden usarse como fondos; as variacións de navy e vermello, en interfaces. Mantén as cores orixinais nos logos.",
+        "Saen de mesturar as cores principais. Non os uses nos logos.",
       alternatives: [
         ["Azul ceo · 35%", "Para controis e zonas seleccionadas."],
         ["Azul ceo · 15%", "Para fondos secundarios."],
         ["Azul ceo · 12%", "Para fondos de páxina."],
-        ["Navy · 72%", "Para texto secundario sobre fondos claros."],
+        ["Azul mariño · 72%", "Para texto secundario sobre fondos claros."],
         [
-          "Navy · 65% + azul ceo",
+          "Azul mariño · 65%",
           "Para iconas e textos informativos sobre fondos claros.",
         ],
         ["Vermello · 45%", "Para avisos e accións sobre fondos escuros."],
       ],
       mixTitle: "Como mesturalos",
       mixBody:
-        "Mestura as dúas cores nas proporcións indicadas ou usa o HEX con opacidade ao 100%. Axusta a proporción para outros tons e comproba o contraste. Mantén as cores dos logos.",
+        "Usa o código HEX tal cal, sen baixarlle a opacidade. Se precisas outro ton, cambia a proporción da mestura e comproba o contraste.",
       mixCss: "Exemplo CSS",
       recipes: [
         ["Azul ceo", "35% azul ceo + 65% crema"],
         ["Azul ceo", "15% azul ceo + 85% crema"],
         ["Azul ceo", "12% azul ceo + 88% crema"],
-        ["Navy", "72% navy + 28% crema"],
-        ["Navy + azul ceo", "65% navy + 35% azul ceo"],
+        ["Azul mariño", "72% azul mariño + 28% crema"],
+        ["Azul mariño", "65% azul mariño + 35% azul ceo"],
         ["Vermello", "45% vermello + 55% crema"],
       ],
+      contrastTitle: "Que texto se le sobre cada fondo",
+      contrastIntro:
+        "A cifra é o contraste entre as dúas cores. As pautas de accesibilidade WCAG (nivel AA) piden polo menos 4,5 para texto normal e 3 para texto grande.",
+      contrastSample: "Texto",
+      contrastOn: "sobre",
+      contrastLevels: [
+        "Serve para calquera texto",
+        "Só para texto grande",
+        "Non o uses para texto",
+      ],
+      copyHex: "Copiar",
+      copiedHex: "Copiado",
     },
     legalContents: "Nesta páxina",
     homeDescription:

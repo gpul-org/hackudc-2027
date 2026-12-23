@@ -4,7 +4,9 @@ import { copy, type Locale } from "@/i18n/copy";
 import Layout from "@/layouts/Layout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
+import Check from "@lucide/astro/icons/check";
 import Download from "@lucide/astro/icons/download";
+import X from "@lucide/astro/icons/x";
 interface Props {
   locale: Locale;
 }
@@ -42,6 +44,44 @@ const palette = [
   { hex: "#f5dc8f", class: "bg-yellow" },
   { hex: "#000000", class: "bg-black" },
 ];
+const channels = (hex: string) =>
+  [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+// WCAG 2 contrast, worked out from the palette so the figures can't drift.
+const luminance = (hex: string) => {
+  const [r, g, b] = channels(hex).map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const [ink, cream, blue, red, yellow] = palette.map(({ hex }) => hex);
+const contrasts = [
+  [ink, cream],
+  [ink, blue],
+  [cream, ink],
+  [cream, red],
+  [red, cream],
+  [red, blue],
+  [blue, cream],
+  [yellow, cream],
+].map(([text, background]) => {
+  const [dark, light] = [luminance(text), luminance(background)].sort(
+    (a, b) => a - b,
+  );
+  const ratio = (light + 0.05) / (dark + 0.05);
+  const nameOf = (hex: string) =>
+    b.colorNames[palette.findIndex((color) => color.hex === hex)];
+  return {
+    text,
+    background,
+    name: `${nameOf(text)} ${b.contrastOn} ${nameOf(background).toLocaleLowerCase(locale)}`,
+    // Rounded down: 4.49 must not read as a pass.
+    ratio: (Math.floor(ratio * 10) / 10).toLocaleString(locale, {
+      minimumFractionDigits: 1,
+    }),
+    level: b.contrastLevels[ratio >= 4.5 ? 0 : ratio >= 3 ? 1 : 2],
+  };
+});
 const alternativePalette = [
   {
     hex: "#DCEDFC",
@@ -68,7 +108,35 @@ const alternativePalette = [
     mix: "color-mix(in srgb, var(--color-red) 45%, var(--color-cream))",
   },
 ];
+// Background and logo classes for each pair in `logoPairs`, right then wrong.
+const navyLogo = "/brand/hackudc-2027-compact-navy.svg";
+const creamLogo = "/brand/hackudc-2027-compact-cream.svg";
+const pairTiles = [
+  [
+    { tile: "bg-blue", logo: "w-3/4", src: navyLogo },
+    { tile: "bg-blue", logo: "w-3/4", src: navyLogo, crowded: true },
+  ],
+  [
+    { tile: "bg-cream", logo: "w-3/4", src: navyLogo },
+    { tile: "bg-cream", logo: "w-1/2 scale-y-170", src: navyLogo },
+  ],
+  [
+    { tile: "bg-ink", logo: "w-3/4", src: creamLogo },
+    { tile: "bg-blue", logo: "w-3/4", src: creamLogo },
+  ],
+  [
+    { tile: "bg-cream", logo: "w-3/4", src: navyLogo },
+    {
+      tile: "bg-cream",
+      logo: "w-3/4 hue-rotate-180 drop-shadow-[0_6px_3px_var(--color-ink)]",
+      src: "/brand/hackudc-2027-compact-red.svg",
+    },
+  ],
+];
+const zipSize = `${(3.4).toLocaleString(locale)} MB`;
 const sectionClass = "border-t border-ink/20 py-10 sm:py-12";
+const hexButton =
+  "-ms-1 inline-flex min-h-8 cursor-pointer items-center px-1 font-mono text-sm underline decoration-ink/30 underline-offset-4 hover:text-red";
 const downloadClass =
   "inline-flex min-h-11 items-center gap-1.5 border border-ink px-2.5 py-2 text-xs font-bold hover:bg-ink hover:text-cream";
 ---
@@ -88,12 +156,9 @@ const downloadClass =
         aria-labelledby="brand-title"
         class="pt-8 pb-10 sm:pt-12 sm:pb-14"
       >
-        <h1 id="brand-title" class="sr-only">
+        <h1 id="brand-title" class="display-heading max-w-3xl">
           {b.title}
         </h1>
-        <p aria-hidden="true" class="display-heading max-w-3xl">
-          {b.title}
-        </p>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed">{b.intro}</p>
         <a
           class="mt-8 inline-flex min-h-12 items-center gap-3 bg-ink px-6 py-3 font-bold text-cream hover:bg-red"
@@ -101,89 +166,11 @@ const downloadClass =
           download
         >
           <Download class="size-5" aria-hidden="true" />
-          {b.download} <span class="text-xs">SVG + PNG</span>
+          {b.download}
+          <span class="text-xs whitespace-nowrap">ZIP · {zipSize}</span>
         </a>
       </section>
-      <section id="who-we-are" aria-labelledby="who-title" class={sectionClass}>
-        <h2
-          id="who-title"
-          class="font-serif text-2xl leading-tight sm:text-3xl"
-        >
-          {b.whoTitle}
-        </h2>
-        <div class="mt-5 grid gap-5 lg:grid-cols-2">
-          <p class="leading-relaxed">{b.whoIntro}</p>
-          <p class="leading-relaxed">{b.whoBody}</p>
-        </div>
-        <a
-          class="small-link mt-5 inline-flex min-h-11 items-center underline underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "manifesto")}
-        >
-          {t.manifestoCta}
-        </a>
-      </section>
-      <section
-        id="colours"
-        aria-labelledby="colours-title"
-        class={sectionClass}
-      >
-        <h2
-          id="colours-title"
-          class="font-serif text-2xl leading-tight sm:text-3xl"
-        >
-          {b.colors}
-        </h2>
-        <p class="mt-5 max-w-2xl leading-relaxed">{b.colorIntro}</p>
-        <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-3">
-          {palette.map((color, index) => (
-            <li>
-              <div
-                class:list={["h-28 border border-ink/20", color.class]}
-                aria-hidden="true"
-              />
-              <p class="mt-3 font-bold">{b.colorNames[index]}</p>
-              <p class="mt-1 font-mono text-sm">{color.hex.toUpperCase()}</p>
-            </li>
-          ))}
-        </ul>
-        <div class="mt-10">
-          <h3 class="font-serif text-xl sm:text-2xl">{b.alternativeTitle}</h3>
-          <p class="mt-4 max-w-2xl leading-relaxed">{b.alternativeIntro}</p>
-          <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-3">
-            {alternativePalette.map((color, index) => (
-              <li>
-                <div
-                  class="h-20 border border-ink/20"
-                  style={{ background: color.mix }}
-                  aria-hidden="true"
-                />
-                <h4 class="mt-3 text-sm font-bold">
-                  {b.alternatives[index][0]}
-                </h4>
-                <p class="mt-1 font-mono text-sm">{color.hex}</p>
-                <p class="mt-2 text-xs leading-relaxed font-bold">
-                  {b.recipes[index][1]}
-                </p>
-                <p class="mt-2 text-sm leading-relaxed">
-                  {b.alternatives[index][1]}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <div class="mt-8 max-w-2xl space-y-4">
-            <h4 class="text-lg font-bold">{b.mixTitle}</h4>
-            <p class="leading-relaxed">{b.mixBody}</p>
-            <details class="border border-ink/20 p-4">
-              <summary class="cursor-pointer font-bold">{b.mixCss}</summary>
-              <pre class="mt-4 overflow-x-auto text-sm"><code>{`background: color-mix(
-  in srgb,
-  #A3D5FF 35%,
-  #FAFAFA 65%
-);`}</code></pre>
-            </details>
-          </div>
-        </div>
-      </section>
+
       <section id="logos" aria-labelledby="logos-title" class={sectionClass}>
         <h2
           id="logos-title"
@@ -211,7 +198,7 @@ const downloadClass =
                     >
                       <img
                         src={`/brand/hackudc-2027-${logo.shape}-${color.color}.svg`}
-                        alt={`HackUDC 2027 — ${logo.title} · ${color.label}`}
+                        alt={`HackUDC 2027, ${logo.title}, ${color.label}`}
                         class="h-full w-full object-contain"
                         loading="lazy"
                       />
@@ -220,7 +207,7 @@ const downloadClass =
                     <div
                       class="mt-2 flex flex-wrap gap-1"
                       role="group"
-                      aria-label={`${b.previewBackground} — ${logo.title} · ${color.label}`}
+                      aria-label={`${b.previewBackground}: ${logo.title}, ${color.label}`}
                     >
                       {color.backgrounds.map((background, index) => (
                         <button
@@ -256,7 +243,7 @@ const downloadClass =
                           class={downloadClass}
                           href={`/brand/hackudc-2027-${logo.shape}-${color.color}.${format}`}
                           download
-                          aria-label={`${b.get} ${logo.title} — ${color.label} (${format.toUpperCase()})`}
+                          aria-label={`${b.get} ${logo.title}, ${color.label} (${format.toUpperCase()})`}
                         >
                           <Download class="size-3.5" aria-hidden="true" />
                           {format.toUpperCase()}
@@ -277,16 +264,186 @@ const downloadClass =
         >
           {b.usage}
         </h2>
-        <div class="mt-8 grid gap-8 lg:grid-cols-3">
-          {b.rules.map(([title, body]) => (
+        <ul class="mt-8 grid gap-x-10 gap-y-10 lg:grid-cols-2">
+          {b.logoPairs.map((captions, index) => (
+            <li class="grid grid-cols-2 gap-3 sm:gap-4">
+              {captions.map((caption, side) => {
+                const example = pairTiles[index][side];
+                return (
+                  <div>
+                    <div
+                      class:list={[
+                        "relative flex h-32 items-center justify-center overflow-hidden border border-ink/20 sm:h-44",
+                        example.tile,
+                      ]}
+                      aria-hidden="true"
+                    >
+                      {example.crowded ? (
+                        <div class="absolute bottom-0 left-0 w-3/4 text-ink">
+                          <p class="text-sm leading-none font-bold whitespace-nowrap sm:text-xl sm:leading-none">
+                            26–28.02.2027
+                          </p>
+                          <img
+                            class="block w-full"
+                            src={example.src}
+                            alt=""
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : (
+                        <img
+                          class={example.logo}
+                          src={example.src}
+                          alt=""
+                          loading="lazy"
+                        />
+                      )}
+                    </div>
+                    <p class="mt-3 leading-snug max-sm:text-sm">
+                      {side === 0 ? (
+                        <Check
+                          class="me-1 inline size-4 align-[-0.2em]"
+                          stroke-width="3"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <X
+                          class="me-1 inline size-4 align-[-0.2em] text-red"
+                          stroke-width="3"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {caption}
+                    </p>
+                  </div>
+                );
+              })}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-12 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          {[
+            { label: b.doLabel, items: b.dos, Icon: Check, tone: "text-ink" },
+            { label: b.dontLabel, items: b.donts, Icon: X, tone: "text-red" },
+          ].map(({ label, items, Icon, tone }) => (
             <div>
-              <h3 class="text-lg font-bold">{title}</h3>
-              <p class="mt-3 leading-relaxed">{body}</p>
+              <h3 class="text-lg font-bold">{label}</h3>
+              <ul class="mt-3 border-t border-ink/20">
+                {items.map((item) => (
+                  <li class="flex gap-3 border-b border-ink/20 py-3 leading-relaxed">
+                    <Icon
+                      class:list={["mt-1 size-4 shrink-0", tone]}
+                      stroke-width="3"
+                      aria-hidden="true"
+                    />
+                    <span class="min-w-0 wrap-break-word">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
       </section>
-
+      <section id="colors" aria-labelledby="colors-title" class={sectionClass}>
+        <h2
+          id="colors-title"
+          class="font-serif text-2xl leading-tight sm:text-3xl"
+        >
+          {b.colors}
+        </h2>
+        <p class="mt-5 max-w-2xl leading-relaxed">{b.colorIntro}</p>
+        <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-3">
+          {palette.map((color, index) => (
+            <li>
+              <div
+                class:list={["h-28 border border-ink/20", color.class]}
+                aria-hidden="true"
+              />
+              <p class="mt-3 font-bold">{b.colorNames[index]}</p>
+              <button
+                class={hexButton}
+                type="button"
+                data-copy-hex={color.hex.toUpperCase()}
+                aria-label={`${b.copyHex} ${color.hex.toUpperCase()}`}
+              >
+                {color.hex.toUpperCase()}
+              </button>
+              <p class="font-mono text-xs text-ink/70">
+                RGB {channels(color.hex).join(" ")}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p class="sr-only" role="status" data-copy-status={b.copiedHex}></p>
+        <div class="mt-10">
+          <h3 class="font-serif text-xl sm:text-2xl">{b.contrastTitle}</h3>
+          <p class="mt-4 max-w-2xl leading-relaxed">{b.contrastIntro}</p>
+          <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+            {contrasts.map((pair) => (
+              <li>
+                <div
+                  class="flex h-20 items-center justify-between gap-2 border border-ink/20 px-4"
+                  style={{ background: pair.background, color: pair.text }}
+                  aria-hidden="true"
+                >
+                  <span class="font-serif text-2xl">{b.contrastSample}</span>
+                  <span class="text-sm font-bold tabular-nums">
+                    {pair.ratio}
+                  </span>
+                </div>
+                <h4 class="mt-3 text-sm font-bold">{pair.name}</h4>
+                <p class="mt-1 text-sm leading-relaxed">
+                  <span class="tabular-nums">{pair.ratio}</span> · {pair.level}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="mt-10">
+          <h3 class="font-serif text-xl sm:text-2xl">{b.alternativeTitle}</h3>
+          <p class="mt-4 max-w-2xl leading-relaxed">{b.alternativeIntro}</p>
+          <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-3">
+            {alternativePalette.map((color, index) => (
+              <li>
+                <div
+                  class="h-20 border border-ink/20"
+                  style={{ background: color.mix }}
+                  aria-hidden="true"
+                />
+                <h4 class="mt-3 text-sm font-bold">
+                  {b.alternatives[index][0]}
+                </h4>
+                <button
+                  class={hexButton}
+                  type="button"
+                  data-copy-hex={color.hex}
+                  aria-label={`${b.copyHex} ${color.hex}`}
+                >
+                  {color.hex}
+                </button>
+                <p class="mt-2 text-xs leading-relaxed font-bold">
+                  {b.recipes[index][1]}
+                </p>
+                <p class="mt-2 text-sm leading-relaxed">
+                  {b.alternatives[index][1]}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 max-w-2xl space-y-4">
+            <h4 class="text-lg font-bold">{b.mixTitle}</h4>
+            <p class="leading-relaxed">{b.mixBody}</p>
+            <details class="border border-ink/20 p-4">
+              <summary class="cursor-pointer font-bold">{b.mixCss}</summary>
+              <pre class="mt-4 overflow-x-auto text-sm"><code>{`background: color-mix(
+  in srgb,
+  #A3D5FF 35%,
+  #FAFAFA 65%
+);`}</code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
       <section
         id="typography"
         aria-labelledby="type-title"
@@ -338,6 +495,24 @@ const downloadClass =
           <p class="mt-5 max-w-2xl leading-relaxed">{b.accessBody}</p>
         </section>
       </div>
+      <section id="who-we-are" aria-labelledby="who-title" class={sectionClass}>
+        <h2
+          id="who-title"
+          class="font-serif text-2xl leading-tight sm:text-3xl"
+        >
+          {b.whoTitle}
+        </h2>
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+          <p class="leading-relaxed">{b.whoIntro}</p>
+          <p class="leading-relaxed">{b.whoBody}</p>
+        </div>
+        <a
+          class="small-link mt-5 inline-flex min-h-11 items-center underline underline-offset-4"
+          href={getRelativeLocaleUrl(locale, "manifesto")}
+        >
+          {t.manifestoCta}
+        </a>
+      </section>
     </main>
     <SiteFooter locale={locale} />
   </div>
@@ -371,6 +546,33 @@ const downloadClass =
     controller?.abort();
     controller = new AbortController();
     const { signal } = controller;
+    const status = document.querySelector<HTMLElement>("[data-copy-status]");
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-copy-hex]")
+      .forEach((button) => {
+        const hex = button.dataset.copyHex!;
+        let timer: number | undefined;
+        button.addEventListener(
+          "click",
+          async () => {
+            try {
+              await navigator.clipboard.writeText(hex);
+            } catch {
+              // Clipboard blocked: the code stays on screen to copy by hand.
+              return;
+            }
+            const copied = status?.dataset.copyStatus ?? "";
+            button.textContent = copied;
+            if (status) status.textContent = `${copied}: ${hex}`;
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+              button.textContent = hex;
+              if (status) status.textContent = "";
+            }, 1500);
+          },
+          { signal },
+        );
+      });
     document
       .querySelectorAll<HTMLElement>("[data-logo-picker]")
       .forEach((picker) => {
