@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Mail from "@lucide/astro/icons/mail";
 import shrimp from "@/assets/scene/shrimp-sunglasses.webp";
 import crab from "@/assets/scene/crab-laptop.webp";
 import photo from "@/assets/gallery/conversations.webp";
@@ -26,7 +27,7 @@ const localeUrls: Record<Locale, string> = {
 // Match the hacker signup flow while selecting the mentor application.
 const applyUrl = "https://os.hackudc.com/signup?next=%2Fmy-applications%2F2";
 const buttonBase =
-  "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-full py-3 ps-6 pe-5.5 text-center text-sm leading-snug font-bold tracking-normal transition-[background-color,scale] duration-150 ease-out active:scale-[0.96] motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none";
+  "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-full py-3 ps-6 pe-5.5 text-center text-sm leading-snug font-bold tracking-normal transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.96] motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none";
 ---
 
 <PageHeader
@@ -183,7 +184,8 @@ const buttonBase =
   </section>
 
   <section id="apply" aria-labelledby="apply-title" class="bg-cream text-ink">
-    <div class="page-wrap pt-4 pb-20 sm:pt-6 sm:pb-24 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:pt-8 lg:pb-28">
+    <!-- The desktop bottom padding keeps the buttons clear of the footer gull. -->
+    <div class="page-wrap pt-4 pb-20 sm:pt-6 sm:pb-24 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:pt-8 lg:pb-48">
       <div>
         <h2
           id="apply-title"
@@ -194,7 +196,7 @@ const buttonBase =
         </h2>
         <p class="mt-4 max-w-md leading-relaxed text-pretty">{m.contactBody}</p>
       </div>
-      <div class="mt-7 flex shrink-0 flex-col items-start gap-3 lg:mt-0 lg:items-center">
+      <div class="mt-7 flex shrink-0 flex-wrap gap-3 lg:mt-0 lg:flex-col">
         <a
           class={`${buttonBase} bg-ink text-cream hover:bg-red`}
           href={applyUrl}
@@ -208,9 +210,10 @@ const buttonBase =
         </a>
         <a
           href="mailto:hackudc@gpul.org"
-          class="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-red"
+          class={`${buttonBase} border-2 border-ink hover:border-red hover:text-red`}
         >
           {m.contact}
+          <Mail class="size-4 shrink-0" stroke-width="2" aria-hidden="true" />
         </a>
       </div>
     </div>
